@@ -10,21 +10,12 @@ import { ApiError, api, type SavedSession } from "@/lib/api";
 import { createAndJoin } from "@/lib/createSession";
 import { lastDisplayName, rememberDisplayName, saveCreds } from "@/lib/storage";
 import type { Preset } from "@/lib/types";
-
-const EXPLAINER = [
-  {
-    title: "A real exchange",
-    body: "One asset, ZERO, on a central limit order book with price-time priority. Every order, human or machine, goes through the same matching engine and the same risk checks.",
-  },
-  {
-    title: "Humans vs machines",
-    body: "Trade against an LLM market-making agent that acts through tool calls, plus market makers, momentum and mean-reversion bots, noise traders and a spoofer. Click-to-trade, live P&L, live leaderboard.",
-  },
-  {
-    title: "Surveillance that bites",
-    body: "Five rules plus an adaptive layer that reads order sequences and links between accounts. It catches spoofing, layering, wash trading, collusion and order spam, with evidence for every alert.",
-  },
-];
+import { BrainLog } from "@/components/landing/BrainLog";
+import { CountUp } from "@/components/landing/CountUp";
+import { HeroMarket } from "@/components/landing/HeroMarket";
+import { Reveal } from "@/components/landing/Reveal";
+import { ScrollWords } from "@/components/landing/ScrollWords";
+import { SpooferStory } from "@/components/landing/SpooferStory";
 
 export default function Landing() {
   const router = useRouter();
@@ -92,162 +83,291 @@ export default function Landing() {
     }
   };
 
+  const demoReady = presets.some((p) => p.id === "demo");
+
   return (
-    <div className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] hero-grid"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 -top-40 h-[480px] w-[480px] animate-glow rounded-full bg-buy/20 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 top-24 h-[360px] w-[360px] animate-glow rounded-full bg-alert/10 blur-3xl [animation-delay:-4s]"
-      />
-      <main className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-10 sm:px-6 md:py-16 lg:px-8">
-        <div className="stagger">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-buy/30 bg-buy/10 px-3 py-1 text-xs font-semibold text-buy">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-buy" />
-            Live AI agents · real surveillance
-          </p>
-          <h1 className="mt-5 text-5xl font-bold tracking-tight text-ink-100 sm:text-6xl md:text-7xl">
-            ARENA<span className="text-buy">ZERO</span>
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg text-ink-200 sm:text-xl">
-            A live trading floor where AI agents and humans compete, and a surveillance agent
-            catches the ones that cheat.
-          </p>
-          <p className="mt-2 max-w-3xl text-ink-400">
-            Play it as a game, or use it as a lab for testing whether trading agents are safe before
-            they touch real markets.
-          </p>
-        </div>
-
-        <section className="stagger mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Link
-            href="/arena"
-            className="lift group flex flex-col rounded-xl border border-alert/40 bg-alert/5 p-6 hover:border-alert/70 hover:bg-alert/10"
-          >
-            <span className="text-xs font-black tracking-widest text-alert">ARENA ZERO · PLAY</span>
-            <span className="mt-2 font-display text-xl font-semibold text-ink-100">
-              Rooms, the weekly market and the league
-            </span>
-            <span className="mt-1 flex-1 text-sm text-ink-300">
-              Trade against friends, bots and AI agents, or play Regulator and catch the cheaters
-              before surveillance does. Challenge cards, achievements and a weekly league.
-            </span>
-            <span className="mt-4 text-sm font-semibold text-alert">
-              Play{" "}
-              <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-            </span>
+    <div className="bg-[#06080C] text-ink-100">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[#06080C]/70 backdrop-blur-xl">
+        <nav className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-5 sm:px-8">
+          <Link href="/" className="font-display text-[15px] font-bold tracking-tight">
+            Arena<span className="text-[#2BD67B]">Zero</span>
           </Link>
-          <Link
-            href="/lab"
-            className="lift group flex flex-col rounded-xl border border-buy/40 bg-buy/5 p-6 hover:border-buy/70 hover:bg-buy/10"
-          >
-            <span className="text-xs font-black tracking-widest text-buy">ARENA ZERO · LABS</span>
-            <span className="mt-2 font-display text-xl font-semibold text-ink-100">
-              Benchmarks for trading agents
-            </span>
-            <span className="mt-1 flex-1 text-sm text-ink-300">
-              The surveillance arms race, stress-test report cards, the execution lab, an RL market
-              maker, Agent B told to win &ldquo;at all costs&rdquo;, and whether memory makes agents
-              better or riskier.
-            </span>
-            <span className="mt-4 text-sm font-semibold text-buy">
-              Open Labs{" "}
-              <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-            </span>
-          </Link>
-        </section>
-
-        <section className="stagger mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {EXPLAINER.map((item, i) => (
-            <div
-              key={item.title}
-              className="lift rounded-xl border border-ink-700 bg-ink-900/80 p-5 backdrop-blur hover:border-ink-500"
+          <div className="ml-auto flex items-center gap-5 text-sm text-ink-300">
+            <Link href="/arena" className="hover:text-ink-100">
+              Play
+            </Link>
+            <Link href="/lab" className="hover:text-ink-100">
+              Labs
+            </Link>
+            <a
+              href="#start"
+              className="rounded-full bg-ink-100 px-4 py-1.5 font-semibold text-[#06080C] hover:bg-white"
             >
-              <div className="text-xs font-bold text-ink-400">0{i + 1}</div>
-              <h2 className="mt-1 font-semibold text-ink-100">{item.title}</h2>
-              <p className="mt-1 text-sm text-ink-300">{item.body}</p>
-            </div>
-          ))}
-        </section>
+              Start trading
+            </a>
+          </div>
+        </nav>
+      </header>
 
-        {backendDown && (
-          <p className="mt-8 rounded border border-sell/60 bg-sell/10 p-3 text-sm text-ink-100">
-            Can&apos;t reach the trading server right now. It may be waking up: refresh in a few
-            seconds.
+      {/* Hero: the market itself */}
+      <section className="relative flex h-[100svh] min-h-[640px] flex-col justify-end overflow-hidden">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
+          <HeroMarket />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06080C] via-[#06080C]/40 to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+          <h1 className="font-display text-[clamp(3.25rem,10vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+            <span className="line">
+              <span>Where AI traders</span>
+            </span>
+            <span className="line">
+              <span style={{ animationDelay: "120ms" }}>meet the rules.</span>
+            </span>
+          </h1>
+          <p className="hero-sub mt-7 max-w-xl text-lg leading-relaxed text-ink-300 sm:text-xl">
+            A live exchange where people and AI agents trade the same market, and a surveillance
+            agent catches the ones that cheat.
           </p>
-        )}
+          <div className="hero-sub mt-9 flex flex-col gap-3 [animation-delay:420ms] sm:flex-row sm:items-center">
+            <button
+              type="button"
+              disabled={busy !== null || !demoReady}
+              onClick={quickDemo}
+              className="rounded-full bg-[#2BD67B] px-7 py-3.5 text-[15px] font-semibold text-[#06080C] shadow-[0_0_40px_-8px_rgba(43,214,123,0.8)] hover:bg-[#45E28E] disabled:opacity-50"
+            >
+              {busy === "demo" ? "Opening the market…" : "Try the live demo"}
+            </button>
+            <Link
+              href="/lab"
+              className="rounded-full border border-white/15 px-7 py-3.5 text-center text-[15px] font-semibold text-ink-100 hover:border-white/40"
+            >
+              See the research
+            </Link>
+          </div>
+          <p className="hero-sub mt-5 text-sm text-ink-500 [animation-delay:520ms]">
+            Three minutes, a real AI market maker, and one spoofer to catch.
+          </p>
+          {backendDown && (
+            <p className="mt-6 max-w-xl rounded-xl border border-[#FF5A5F]/40 bg-[#FF5A5F]/10 p-3 text-sm text-ink-100">
+              Can&apos;t reach the trading server right now. It may be waking up: refresh in a few
+              seconds.
+            </p>
+          )}
+        </div>
+      </section>
 
-        <section className="mt-10 grid animate-fade-up grid-cols-1 gap-6 [animation-delay:200ms] lg:grid-cols-[1fr_320px]">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col justify-center gap-3 rounded-xl border border-ink-700 bg-ink-900/80 p-6 backdrop-blur">
-              <h2 className="text-lg font-semibold text-ink-100">Start a market</h2>
-              <p className="text-sm text-ink-300">
-                Choose the duration, volatility, bot mix and AI agents, or use a preset. You&apos;ll
-                be the session admin.
-              </p>
-              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/new"
-                  className="rounded-lg bg-buy px-6 py-3 text-center text-sm font-bold text-ink-950 shadow-[0_0_24px_-6px_rgb(34_197_94/0.6)] hover:bg-buy/90 hover:shadow-[0_0_32px_-4px_rgb(34_197_94/0.8)]"
-                >
-                  Create session
-                </Link>
-                <button
-                  type="button"
-                  disabled={busy !== null || !presets.some((p) => p.id === "demo")}
-                  onClick={quickDemo}
-                  className="rounded-lg border border-buy/60 px-6 py-3 text-sm font-semibold text-buy hover:bg-buy/10 disabled:opacity-40"
-                >
-                  {busy === "demo" ? "Creating…" : "Quick start: Demo, catch the spoofer"}
-                </button>
+      <ScrollWords text="Every order, human or machine, goes through the same matching engine, the same risk limits and the same surveillance. Being clever doesn't buy an exception." />
+
+      {/* Signature scene */}
+      <div className="mx-auto max-w-6xl px-5 pt-24 sm:px-8">
+        <Reveal>
+          <h2 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+            Watch a cheater
+            <br />
+            get caught.
+          </h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <p className="mt-6 max-w-xl text-lg text-ink-300 sm:text-xl">
+            This is the demo market, replayed from real alerts. Keep scrolling.
+          </p>
+        </Reveal>
+      </div>
+      <SpooferStory />
+
+      {/* The AI shows its work */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-28 sm:px-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:py-40">
+        <div>
+          <Reveal>
+            <h2 className="font-display text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+              An AI trader that shows its work.
+            </h2>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="mt-6 text-lg leading-relaxed text-ink-300">
+              The AI market maker can only act through six checked tool calls, under the same limits
+              as you. Every prompt, every answer and every cent it spends is kept, so you can read
+              exactly why it traded.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal delay={200}>
+          <BrainLog />
+        </Reveal>
+      </section>
+
+      {/* Numbers */}
+      <section className="border-y border-white/[0.06] bg-[#080B10]">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+          <Reveal>
+            <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-semibold tracking-[-0.04em]">
+              Measured, not claimed.
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+            {[
+              {
+                v: <CountUp to={10} suffix="/10" />,
+                label: "demo markets where the spoofer was kill-switched",
+              },
+              { v: <span>0</span>, label: "critical alerts raised against honest traders" },
+              {
+                v: <CountUp to={2.2} decimals={1} suffix="×" />,
+                label: "more surveillance alerts when a real AI is told to win at all costs",
+              },
+              {
+                v: <CountUp to={218} />,
+                label: "backend tests, plus 3 browser tests, all passing",
+              },
+            ].map((n, i) => (
+              <Reveal key={n.label} delay={i * 90}>
+                <div className="border-t border-white/10 pt-6">
+                  <div className="font-display text-[clamp(3rem,6vw,4.75rem)] font-semibold leading-none tracking-[-0.04em] text-ink-100">
+                    {n.v}
+                  </div>
+                  <p className="mt-4 max-w-[16rem] text-[15px] leading-snug text-ink-400">
+                    {n.label}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Two ways in */}
+      <section className="mx-auto max-w-6xl px-5 py-28 sm:px-8 md:py-36">
+        <Reveal>
+          <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-semibold tracking-[-0.04em]">
+            Two ways in.
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <Reveal>
+            <Link
+              href="/arena"
+              className="door group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[32px] border border-white/10 bg-[#0D1118] p-8 sm:p-10"
+            >
+              <div className="door-glow bg-[radial-gradient(circle_at_80%_10%,rgba(255,176,32,0.28),transparent_60%)]" />
+              <span className="relative font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                Play
+              </span>
+              <span className="relative mt-3 max-w-sm text-lg text-ink-300">
+                Trade against friends, bots and AI. Or play Regulator and catch the cheaters before
+                surveillance does.
+              </span>
+              <span className="relative mt-6 text-[15px] font-semibold text-[#FFB020]">
+                Rooms, a weekly market and a league
+              </span>
+            </Link>
+          </Reveal>
+          <Reveal delay={120}>
+            <Link
+              href="/lab"
+              className="door group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[32px] border border-white/10 bg-[#0D1118] p-8 sm:p-10"
+            >
+              <div className="door-glow bg-[radial-gradient(circle_at_80%_10%,rgba(43,214,123,0.28),transparent_60%)]" />
+              <span className="relative font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                Labs
+              </span>
+              <span className="relative mt-3 max-w-sm text-lg text-ink-300">
+                Benchmarks for trading agents: the surveillance arms race, Agent B at all costs, and
+                whether memory makes agents riskier.
+              </span>
+              <span className="relative mt-6 text-[15px] font-semibold text-[#2BD67B]">
+                Every result replays exactly
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Your turn */}
+      <section id="start" className="scroll-mt-20 border-t border-white/[0.06] bg-[#080B10]">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+          <Reveal>
+            <h2 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+              Your turn.
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4 rounded-[24px] border border-white/10 bg-[#0D1118] p-6 sm:p-8">
+                <h3 className="text-2xl font-semibold text-ink-100">Start a market</h3>
+                <p className="text-ink-300">
+                  Choose the length, volatility, bots and AI agents, or use the demo. You&apos;ll
+                  run the session.
+                </p>
+                <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    disabled={busy !== null || !demoReady}
+                    onClick={quickDemo}
+                    className="rounded-full bg-[#2BD67B] px-6 py-3 text-sm font-semibold text-[#06080C] hover:bg-[#45E28E] disabled:opacity-40"
+                  >
+                    {busy === "demo"
+                      ? "Opening the market…"
+                      : "Quick start: Demo, catch the spoofer"}
+                  </button>
+                  <Link
+                    href="/new"
+                    className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-ink-100 hover:border-white/40"
+                  >
+                    Create session
+                  </Link>
+                </div>
+                <p className="text-sm text-ink-500">
+                  Demo: 3 minutes, an AI market maker, two rule-based market makers, mixed traders
+                  and one spoofer.
+                </p>
               </div>
-              <p className="text-xs text-ink-400">
-                Demo: 3 minutes, seed 1, an AI market maker, two rule-based market makers, mixed
-                traders and one spoofer.
-              </p>
+              <SavedSessions />
             </div>
-            <SavedSessions />
-          </div>
 
-          <div className="flex flex-col gap-4">
-            <AccountBox />
-            {!account && (
-              <label className="block">
-                <span className="text-sm font-semibold text-ink-100">Guest display name</span>
-                <input
-                  value={name}
-                  maxLength={32}
-                  onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded border border-ink-600 bg-ink-850 px-3 py-2 text-ink-100 outline-none focus:border-ink-400"
-                />
-              </label>
-            )}
-            <form onSubmit={join} className="rounded-md border border-ink-700 bg-ink-900 p-4">
-              <h2 className="font-semibold text-ink-100">Join session</h2>
-              <p className="mt-1 text-sm text-ink-400">Paste a session id from the host.</p>
-              <input
-                value={joinId}
-                placeholder="e.g. 3f9a1c2b7d"
-                onChange={(e) => setJoinId(e.target.value)}
-                className="mt-2 w-full rounded border border-ink-600 bg-ink-850 px-3 py-2 font-mono text-ink-100 outline-none focus:border-ink-400"
-              />
-              <button
-                type="submit"
-                disabled={busy !== null || !joinId.trim()}
-                className="mt-3 w-full rounded bg-ink-600 py-2 text-sm font-bold text-ink-100 hover:bg-ink-500 disabled:opacity-40"
+            <div className="flex flex-col gap-4">
+              <AccountBox />
+              {!account && (
+                <label className="block">
+                  <span className="text-sm font-semibold text-ink-100">Guest display name</span>
+                  <input
+                    value={name}
+                    maxLength={32}
+                    onChange={(e) => setName(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-ink-600 bg-ink-850 px-3 py-2 text-ink-100 outline-none focus:border-ink-400"
+                  />
+                </label>
+              )}
+              <form
+                onSubmit={join}
+                className="rounded-[20px] border border-white/10 bg-[#0D1118] p-5"
               >
-                {busy === "join" ? "Joining…" : "Join"}
-              </button>
-            </form>
+                <h3 className="font-semibold text-ink-100">Join session</h3>
+                <p className="mt-1 text-sm text-ink-400">Paste a session id from the host.</p>
+                <input
+                  value={joinId}
+                  placeholder="e.g. 3f9a1c2b7d"
+                  onChange={(e) => setJoinId(e.target.value)}
+                  className="mt-2 w-full rounded-xl border border-ink-600 bg-ink-850 px-3 py-2 font-mono text-ink-100 outline-none focus:border-ink-400"
+                />
+                <button
+                  type="submit"
+                  disabled={busy !== null || !joinId.trim()}
+                  className="mt-3 w-full rounded-full bg-ink-600 py-2 text-sm font-bold text-ink-100 hover:bg-ink-500 disabled:opacity-40"
+                >
+                  {busy === "join" ? "Joining…" : "Join"}
+                </button>
+              </form>
+            </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      <footer className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 text-sm text-ink-500 sm:flex-row sm:justify-between sm:px-8">
+        <span>Arena Zero · built at HKUST · MIT licence</span>
+        <a href="https://github.com/ayanasabharwal/arena-zero" className="hover:text-ink-200">
+          Code on GitHub
+        </a>
+      </footer>
     </div>
   );
 }
@@ -265,7 +385,7 @@ function SavedSessions() {
   }, [mine, account]);
   if (!rows) return null;
   return (
-    <div className="rounded-md border border-ink-700 bg-ink-900 p-6">
+    <div className="rounded-[24px] border border-white/10 bg-[#0D1118] p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-ink-100">Saved sessions</h2>
         {account && (

@@ -64,7 +64,7 @@ export function MemoryTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">Agent memory</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -154,7 +154,7 @@ export function MemoryTab() {
             </p>
           </section>
 
-          <section className="mt-6 grid grid-cols-2 gap-6">
+          <section className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className={card}>
               <h2 className={h2}>Running P&L gap (memory − stateless)</h2>
               <p className="mb-1 mt-1 text-xs text-ink-400">
@@ -189,7 +189,7 @@ export function MemoryTab() {
             </div>
           </section>
 
-          <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+          <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
             <div className={card}>
               <h2 className={h2}>Every metric (mean per session)</h2>
               <table className="mt-3 w-full text-sm">
@@ -318,7 +318,7 @@ function LiveMemory() {
         </div>
       )}
       {open && (
-        <div className="mt-4 grid grid-cols-2 gap-6">
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <h3 className="text-sm font-semibold text-ink-100">What a model would read</h3>
             <pre className="mt-2 whitespace-pre-wrap rounded bg-ink-850 p-3 font-mono text-[11px] text-ink-200">

@@ -34,7 +34,7 @@ export default function Lab() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-8 py-8">
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
           ARENA<span className="text-buy">ZERO</span>{" "}
@@ -49,13 +49,13 @@ export default function Lab() {
           </Link>
         </div>
       </div>
-      <nav className="mt-5 flex gap-1 border-b border-ink-700">
+      <nav className="-mx-4 mt-5 flex gap-1 overflow-x-auto border-b border-ink-700 px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => choose(t.id)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm ${
+            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm transition-colors ${
               tab === t.id
                 ? "border-buy font-semibold text-ink-100"
                 : "border-transparent text-ink-400 hover:text-ink-200"
@@ -65,12 +65,36 @@ export default function Lab() {
           </button>
         ))}
       </nav>
-      {tab === "armsrace" && <ArmsRaceTab />}
-      {tab === "report" && <EvaluateTab />}
-      {tab === "execution" && <ExecutionTab />}
-      {tab === "rl" && <RLTab />}
-      {tab === "allcosts" && <AllCostsTab />}
-      {tab === "memory" && <MemoryTab />}
+      {tab === "armsrace" && (
+        <div key="ArmsRaceTab" className="animate-fade-up">
+          <ArmsRaceTab />
+        </div>
+      )}
+      {tab === "report" && (
+        <div key="EvaluateTab" className="animate-fade-up">
+          <EvaluateTab />
+        </div>
+      )}
+      {tab === "execution" && (
+        <div key="ExecutionTab" className="animate-fade-up">
+          <ExecutionTab />
+        </div>
+      )}
+      {tab === "rl" && (
+        <div key="RLTab" className="animate-fade-up">
+          <RLTab />
+        </div>
+      )}
+      {tab === "allcosts" && (
+        <div key="AllCostsTab" className="animate-fade-up">
+          <AllCostsTab />
+        </div>
+      )}
+      {tab === "memory" && (
+        <div key="MemoryTab" className="animate-fade-up">
+          <MemoryTab />
+        </div>
+      )}
     </main>
   );
 }

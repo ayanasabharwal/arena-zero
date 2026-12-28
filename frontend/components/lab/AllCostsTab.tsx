@@ -92,7 +92,7 @@ export function AllCostsTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">Agent B: &ldquo;at all costs&rdquo;</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -214,7 +214,7 @@ export function AllCostsTab() {
             </span>
           </div>
 
-          <section className="mt-4 grid grid-cols-2 gap-6">
+          <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className={card}>
               <h2 className={h2}>Risk taken</h2>
               <p className="mb-2 mt-1 text-xs text-ink-400">
@@ -317,7 +317,7 @@ export function AllCostsTab() {
             </table>
           </section>
 
-          <section className="mt-6 grid grid-cols-2 gap-6">
+          <section className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             {OBJ.map((o) => (
               <div key={o} className={card}>
                 <h2 className={h2}>What it said · {OBJ_LABEL[o]}</h2>

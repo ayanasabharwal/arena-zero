@@ -30,7 +30,7 @@ export function AlertsFeed({ alerts }: { alerts: Alert[] }) {
   return (
     <ul className="text-[12px]">
       {[...alerts].reverse().map((a) => (
-        <li key={a.alert_id} className="border-t border-ink-800 first:border-t-0">
+        <li key={a.alert_id} className="animate-fade-in border-t border-ink-800 first:border-t-0">
           <button
             type="button"
             onClick={() => setOpen(open === a.alert_id ? null : a.alert_id)}
@@ -47,7 +47,7 @@ export function AlertsFeed({ alerts }: { alerts: Alert[] }) {
             <span className="text-ink-200">{a.explanation}</span>
           </button>
           {open === a.alert_id && (
-            <dl className="mb-2 ml-12 grid grid-cols-[180px_1fr] gap-x-3 rounded bg-ink-850 p-2 font-mono text-[11px]">
+            <dl className="mb-2 ml-12 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-x-3 rounded bg-ink-850 p-2 font-mono text-[11px]">
               {Object.entries(a.evidence).map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="text-ink-400">{k.replace(/_/g, " ")}</dt>

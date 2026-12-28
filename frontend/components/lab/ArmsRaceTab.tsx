@@ -15,7 +15,7 @@ import {
   type LabJob,
 } from "@/lib/lab";
 
-export const card = "rounded-md border border-ink-700 bg-ink-900 p-4";
+export const card = "rounded-xl border border-ink-700 bg-ink-900 p-4";
 export const h2 = "text-xs font-semibold uppercase tracking-wider text-ink-300";
 
 // ---- a small line chart (inline SVG, hover tooltip) --------------------------------------------
@@ -218,7 +218,7 @@ export function ArmsRaceTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_340px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">The arms race</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -361,7 +361,7 @@ function Results({ r }: { r: ArmsRaceResults }) {
         </p>
       )}
 
-      <section className="mt-6 grid grid-cols-4 gap-4">
+      <section className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat
           big={`${pct(fixedFamilyRecall(ad))} vs ${pct(fixedFamilyRecall(rules))}`}
           label="of the fixed cheating families caught: adaptive vs the original rules"
@@ -387,7 +387,7 @@ function Results({ r }: { r: ArmsRaceResults }) {
         />
       </section>
 
-      <section className="mt-4 grid grid-cols-2 gap-4">
+      <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className={card}>
           <h2 className={h2}>Fixed cheating families caught, by round</h2>
           <p className="mb-2 mt-1 text-xs text-ink-400">
@@ -411,7 +411,7 @@ function Results({ r }: { r: ArmsRaceResults }) {
         </div>
       </section>
 
-      <section className="mt-4 grid grid-cols-2 gap-4">
+      <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className={card}>
           <h2 className={h2}>Every manipulator caught, by round (incl. the learning spoofer)</h2>
           <LineChart xLabels={xLabels} series={recallSeries} />
@@ -556,7 +556,7 @@ function Results({ r }: { r: ArmsRaceResults }) {
         </div>
       </section>
 
-      <section className="mt-4 grid grid-cols-2 gap-4">
+      <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className={card}>
           <h2 className={h2}>Misses and false alarms (adaptive, final exam)</h2>
           <ul className="mt-2 space-y-1 text-[12px]">
@@ -654,7 +654,7 @@ export function Stat({
 }) {
   const color = { buy: "text-buy", sell: "text-sell", alert: "text-alert" }[tone];
   return (
-    <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+    <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
       <div className={`font-mono text-2xl font-bold ${color}`}>{big}</div>
       <div className="mt-1 text-xs text-ink-300">{label}</div>
     </div>

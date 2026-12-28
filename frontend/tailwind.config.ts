@@ -23,7 +23,41 @@ const config: Config = {
         alert: { DEFAULT: "#f59e0b", dim: "#78350f" },
       },
       fontFamily: {
+        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+      },
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "slide-down": {
+          from: { opacity: "0", transform: "translateY(-100%)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "flash-buy": {
+          from: { backgroundColor: "rgb(34 197 94 / 0.25)" },
+          to: { backgroundColor: "transparent" },
+        },
+        "flash-sell": {
+          from: { backgroundColor: "rgb(239 68 68 / 0.25)" },
+          to: { backgroundColor: "transparent" },
+        },
+        glow: {
+          "0%, 100%": { opacity: "0.55", transform: "scale(1)" },
+          "50%": { opacity: "0.85", transform: "scale(1.08)" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "fade-in": "fade-in 0.4s ease both",
+        page: "fade-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "slide-down": "slide-down 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "flash-buy": "flash-buy 0.9s ease-out",
+        "flash-sell": "flash-sell 0.9s ease-out",
+        glow: "glow 9s ease-in-out infinite",
       },
     },
   },

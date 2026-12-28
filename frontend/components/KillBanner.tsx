@@ -38,7 +38,7 @@ export function KillBanner({
   if (nowMs !== undefined) {
     if (!latest || nowMs - latest.ts_ms > SHOW_MS) return null;
     return (
-      <div className="flex h-9 shrink-0 items-center justify-center gap-2 bg-sell text-sm font-bold text-ink-950">
+      <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center gap-2 bg-sell text-sm font-bold text-ink-950">
         <span>KILL SWITCH at {fmtClock(latest.ts_ms)}:</span>
         <span>
           {latest.display_name} blocked for {latest.rule.replace(/_/g, " ")}
@@ -48,14 +48,14 @@ export function KillBanner({
   }
   if (meKilled) {
     return (
-      <div className="flex h-9 shrink-0 items-center justify-center bg-sell text-sm font-bold text-ink-950">
+      <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center bg-sell text-sm font-bold text-ink-950">
         KILL SWITCH: surveillance has cancelled your orders and blocked new ones.
       </div>
     );
   }
   if (!latest || visibleId !== latest.alert_id) return null;
   return (
-    <div className="flex h-9 shrink-0 items-center justify-center gap-2 bg-sell text-sm font-bold text-ink-950">
+    <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center gap-2 bg-sell text-sm font-bold text-ink-950">
       <span>KILL SWITCH at {fmtClock(latest.ts_ms)}:</span>
       <span>
         {latest.display_name} blocked for {latest.rule.replace(/_/g, " ")}

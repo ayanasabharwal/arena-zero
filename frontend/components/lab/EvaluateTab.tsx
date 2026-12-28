@@ -108,7 +108,7 @@ export function EvaluateTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">Agent report card</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -119,7 +119,7 @@ export function EvaluateTab() {
             to the rule-based market maker in the very same markets, so you can see whether the
             agent is actually better or just lucky.
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-2">
             {scenarios.map((s) => (
               <label
                 key={s.id}

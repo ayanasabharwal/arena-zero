@@ -340,7 +340,7 @@ export default function NewSession() {
     `rounded px-3 py-1.5 text-sm font-semibold ${on ? "bg-ink-500 text-ink-100" : "bg-ink-800 text-ink-300 hover:bg-ink-700"}`;
 
   return (
-    <main className="mx-auto max-w-5xl px-8 py-10">
+    <main className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
           ARENA<span className="text-buy">ZERO</span>
@@ -349,12 +349,14 @@ export default function NewSession() {
           ← Back
         </Link>
       </div>
-      <h1 className="mt-6 text-3xl font-bold text-ink-100">New session</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink-100 sm:text-4xl">
+        New session
+      </h1>
       <p className="mt-1 text-ink-400">
         Pick a preset or build your own market. You&apos;ll be the admin.
       </p>
 
-      <section className="mt-6 grid grid-cols-3 gap-2">
+      <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-2">
         {presets.map((p) => (
           <button
             key={p.id}
@@ -375,7 +377,7 @@ export default function NewSession() {
         ))}
       </section>
 
-      <form onSubmit={submit} className="mt-6 grid grid-cols-2 gap-6">
+      <form onSubmit={submit} className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
             <span className="text-sm text-ink-300">Session name</span>
@@ -428,7 +430,7 @@ export default function NewSession() {
               {REGIMES.find((r) => r.id === form.regime)?.help}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label className="flex flex-col gap-1">
               <span className="text-sm text-ink-300">Starting price</span>
               <input
@@ -460,7 +462,7 @@ export default function NewSession() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+          <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
             <h2 className="font-semibold text-ink-100">Honest traders</h2>
             {HONEST_TYPES.map((t) => botRow(t))}
           </div>
@@ -486,12 +488,12 @@ export default function NewSession() {
             ))}
           </div>
 
-          <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+          <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
             <h2 className="font-semibold text-ink-100">
               Challenge cards{" "}
               <span className="text-xs font-normal text-ink-400">(Arena: +10 points each)</span>
             </h2>
-            <div className="mt-2 grid grid-cols-2 gap-1">
+            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-1">
               {Object.entries(cards).map(([id, c]) => (
                 <label key={id} className="flex items-start gap-2 text-xs" title={c.goal}>
                   <input
@@ -516,7 +518,7 @@ export default function NewSession() {
             </div>
           </div>
 
-          <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+          <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
             <h2 className="font-semibold text-ink-100">Stress scenario</h2>
             <select
               value={form.scenario}
@@ -536,7 +538,7 @@ export default function NewSession() {
             </p>
           </div>
 
-          <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+          <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
             <h2 className="font-semibold text-ink-100">Surveillance</h2>
             <div className="mt-2 flex gap-1">
               {(
@@ -562,7 +564,7 @@ export default function NewSession() {
             </p>
           </div>
 
-          <div className="rounded-md border border-ink-700 bg-ink-900 p-4">
+          <div className="rounded-xl border border-ink-700 bg-ink-900 p-4">
             <div className="flex items-center gap-2">
               <span className="rounded bg-buy/20 px-1.5 text-[10px] font-bold text-buy">AI</span>
               <h2 className="font-semibold text-ink-100">LLM agents</h2>

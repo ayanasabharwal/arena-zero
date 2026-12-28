@@ -55,11 +55,13 @@ export function TopBar({ sessionId, session, adminToken, connection }: Props) {
   const btn = "rounded px-3 py-1 text-xs font-semibold disabled:opacity-30";
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-4 border-b border-ink-700 bg-ink-900 px-4">
+    <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink-700 bg-ink-900 px-3 py-2 sm:px-4">
       <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
         ARENA<span className="text-buy">ZERO</span>
       </Link>
-      <span className="truncate text-sm text-ink-200">{session?.name ?? "Loading session…"}</span>
+      <span className="min-w-0 max-w-[50vw] truncate text-sm text-ink-200 sm:max-w-none">
+        {session?.name ?? "Loading session…"}
+      </span>
       <button
         type="button"
         onClick={copyId}
@@ -75,7 +77,9 @@ export function TopBar({ sessionId, session, adminToken, connection }: Props) {
         {status}
       </span>
       {session && (
-        <span className="text-[11px] uppercase text-ink-400">regime · {session.regime}</span>
+        <span className="hidden text-[11px] uppercase text-ink-400 sm:inline">
+          regime · {session.regime}
+        </span>
       )}
       <div className="ml-auto flex items-center gap-4">
         <span className="font-mono text-lg tabular-nums text-ink-100" title="Time remaining">

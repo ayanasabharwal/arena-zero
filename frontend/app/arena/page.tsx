@@ -10,7 +10,7 @@ import { createAndJoin } from "@/lib/createSession";
 import { fmtClock } from "@/lib/format";
 import { lastDisplayName } from "@/lib/storage";
 
-const card = "rounded-md border border-ink-700 bg-ink-900 p-4";
+const card = "rounded-xl border border-ink-700 bg-ink-900 p-4";
 const h2 = "text-xs font-semibold uppercase tracking-wider text-ink-300";
 
 export default function Arena() {
@@ -90,7 +90,7 @@ export default function Arena() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-8 py-8">
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
           ARENA<span className="text-buy">ZERO</span>{" "}
@@ -109,9 +109,9 @@ export default function Arena() {
         </div>
       </div>
 
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-ink-100">Play</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-ink-100 sm:text-4xl">Play</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
             Trade against friends, bots and AI agents, or play{" "}
             <b className="text-alert">Regulator</b> and try to catch the cheaters before
@@ -234,7 +234,7 @@ export default function Arena() {
         )}
       </section>
 
-      <section className="mt-6 grid grid-cols-[1fr_360px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
         <div className={card}>
           <div className="flex items-center justify-between">
             <h2 className={h2}>League · {league?.season ?? "…"}</h2>

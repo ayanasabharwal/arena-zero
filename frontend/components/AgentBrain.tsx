@@ -226,7 +226,7 @@ function RecordModal({ record, onClose }: { record: ModelCallRecord; onClose: ()
       onClick={onClose}
     >
       <div
-        className="max-h-full w-[900px] overflow-auto rounded-md border border-ink-600 bg-ink-900 p-5"
+        className="max-h-full w-[min(900px,calc(100vw-2rem))] overflow-auto rounded-md border border-ink-600 bg-ink-900 p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

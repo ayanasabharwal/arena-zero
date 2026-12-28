@@ -151,7 +151,7 @@ export default function Replay({ params }: { params: { id: string } }) {
 
   const btn = "rounded px-3 py-1 text-xs font-semibold";
   return (
-    <div className="flex h-screen min-w-[1280px] flex-col overflow-hidden bg-ink-950">
+    <div className="flex min-h-screen flex-col bg-ink-950 lg:h-screen lg:overflow-hidden">
       <header className="flex h-12 shrink-0 items-center gap-4 border-b border-ink-700 bg-ink-900 px-4">
         <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
           ARENA<span className="text-buy">ZERO</span>
@@ -171,9 +171,11 @@ export default function Replay({ params }: { params: { id: string } }) {
         </div>
       </header>
       <KillBanner alerts={view.alerts} meKilled={false} nowMs={t} />
-      <div className="grid min-h-0 flex-1 grid-cols-[280px_1fr_300px] grid-rows-[minmax(0,1fr)] gap-2 p-2">
-        <OrderBook book={view.book} myOrders={[]} onPick={() => undefined} />
-        <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_210px] grid-rows-[minmax(0,1fr)] gap-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 p-2 md:grid-cols-[260px_1fr] lg:grid-cols-[280px_1fr_300px] lg:grid-rows-[minmax(0,1fr)]">
+        <div className="order-last flex h-[480px] min-h-0 flex-col md:order-none md:h-[560px] lg:h-auto">
+          <OrderBook book={view.book} myOrders={[]} onPick={() => undefined} />
+        </div>
+        <div className="order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
           <PriceChart candles={view.candles} version={view.candleVersion} />
           <TradeTape trades={view.trades} />
         </div>
@@ -250,14 +252,14 @@ export default function Replay({ params }: { params: { id: string } }) {
           </ul>
         </section>
       </div>
-      <section className="flex h-[250px] shrink-0 flex-col border-t border-ink-700 bg-ink-900">
-        <nav className="flex gap-1 border-b border-ink-700 px-2 pt-1">
+      <section className="flex h-[380px] shrink-0 flex-col border-t border-ink-700 bg-ink-900 lg:h-[250px]">
+        <nav className="flex gap-1 overflow-x-auto border-b border-ink-700 px-2 pt-1 [scrollbar-width:none]">
           {(["leaderboard", "surveillance", "brain"] as const).map((x) => (
             <button
               key={x}
               type="button"
               onClick={() => setTab(x)}
-              className={`rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ${
+              className={`shrink-0 whitespace-nowrap rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 tab === x ? "bg-ink-800 text-ink-100" : "text-ink-400 hover:text-ink-200"
               }`}
             >

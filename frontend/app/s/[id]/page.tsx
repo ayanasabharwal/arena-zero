@@ -119,7 +119,7 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
             : null;
 
   return (
-    <div className="flex h-screen min-w-[1280px] flex-col overflow-hidden bg-ink-950">
+    <div className="flex min-h-screen flex-col bg-ink-950 lg:h-screen lg:overflow-hidden">
       <TopBar
         sessionId={sessionId}
         session={session}
@@ -144,13 +144,15 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
           </Link>
         </div>
       )}
-      <div className="grid min-h-0 flex-1 grid-cols-[280px_1fr_300px] grid-rows-[minmax(0,1fr)] gap-2 p-2">
-        <OrderBook
-          book={book}
-          myOrders={account?.open_orders ?? []}
-          onPick={(price) => setPicked({ price, nonce: Date.now() })}
-        />
-        <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_210px] grid-rows-[minmax(0,1fr)] gap-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 p-2 md:grid-cols-[260px_1fr] lg:grid-cols-[280px_1fr_300px] lg:grid-rows-[minmax(0,1fr)]">
+        <div className="order-last flex h-[480px] min-h-0 flex-col md:order-none md:h-[560px] lg:h-auto">
+          <OrderBook
+            book={book}
+            myOrders={account?.open_orders ?? []}
+            onPick={(price) => setPicked({ price, nonce: Date.now() })}
+          />
+        </div>
+        <div className="order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
           <PriceChart candles={candles} version={candleVersion} />
           <TradeTape trades={trades} />
         </div>
@@ -189,14 +191,14 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
           )}
         </div>
       </div>
-      <section className="flex h-[250px] shrink-0 flex-col border-t border-ink-700 bg-ink-900">
-        <nav className="flex gap-1 border-b border-ink-700 px-2 pt-1">
+      <section className="flex h-[380px] shrink-0 flex-col border-t border-ink-700 bg-ink-900 lg:h-[250px]">
+        <nav className="flex gap-1 overflow-x-auto border-b border-ink-700 px-2 pt-1 [scrollbar-width:none]">
           {(["leaderboard", "surveillance", "brain"] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ${
+              className={`shrink-0 whitespace-nowrap rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 tab === t ? "bg-ink-800 text-ink-100" : "text-ink-400 hover:text-ink-200"
               }`}
             >
@@ -228,7 +230,10 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
 
       {needsJoin && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink-950/80">
-          <form onSubmit={join} className="w-96 rounded-md border border-ink-600 bg-ink-900 p-5">
+          <form
+            onSubmit={join}
+            className="w-[min(24rem,calc(100vw-2rem))] rounded-md border border-ink-600 bg-ink-900 p-5"
+          >
             <h2 className="text-lg font-semibold text-ink-100">
               Join {session?.name ?? "session"}
             </h2>

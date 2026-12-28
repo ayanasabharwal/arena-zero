@@ -20,7 +20,10 @@ export function TradeTape({ trades }: { trades: TapeTrade[] }) {
           <p className="px-3 py-2 text-ink-500">No trades yet</p>
         ) : (
           trades.map((t) => (
-            <div key={t.id} className="flex h-5 items-center px-3">
+            <div
+              key={t.id}
+              className={`flex h-5 items-center px-3 ${t.aggressor === "BUY" ? "animate-flash-buy" : "animate-flash-sell"}`}
+            >
               <span className="w-14 text-ink-400">{fmtClock(t.ts_ms)}</span>
               <span
                 className={`w-20 text-right ${t.aggressor === "BUY" ? "text-buy" : "text-sell"}`}

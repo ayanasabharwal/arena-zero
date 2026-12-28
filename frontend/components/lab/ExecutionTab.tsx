@@ -208,7 +208,7 @@ export function ExecutionTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">Execution lab</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -219,7 +219,7 @@ export function ExecutionTab() {
             <b className="text-ink-100">without you in it</b>, so the difference is your real market
             impact.
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2">
             {all.map((s) => (
               <label
                 key={s.id}
@@ -356,7 +356,7 @@ export function ExecutionTab() {
               {results.config.regimes.join(" + ")})
             </span>
           </p>
-          <section className="mt-4 grid grid-cols-2 gap-4">
+          <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className={card}>
               <h2 className={h2}>Cost against risk</h2>
               <p className="mb-1 mt-1 text-xs text-ink-400">

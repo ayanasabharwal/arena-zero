@@ -152,7 +152,7 @@ export function RLTab() {
 
   return (
     <>
-      <section className="mt-6 grid grid-cols-[1fr_380px] gap-6">
+      <section className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
         <div>
           <h1 className="text-3xl font-bold text-ink-100">RL market maker</h1>
           <p className="mt-2 max-w-3xl text-ink-300">
@@ -246,7 +246,7 @@ export function RLTab() {
               Showing the example run that ships with the code. Train your own above.
             </p>
           )}
-          <section className="mt-4 grid grid-cols-2 gap-4">
+          <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className={card}>
               <h2 className={h2}>Learning curve</h2>
               <p className="mb-1 mt-1 text-xs text-ink-400">
@@ -337,7 +337,7 @@ export function RLTab() {
               </tbody>
             </table>
           </section>
-          <section className="mt-4 grid grid-cols-2 gap-4">
+          <section className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className={card}>
               <h2 className={h2}>What it learned</h2>
               <p className="mb-2 mt-1 text-xs text-ink-400">

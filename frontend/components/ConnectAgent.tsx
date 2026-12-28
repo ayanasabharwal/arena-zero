@@ -45,7 +45,7 @@ export function ConnectAgent({ sessionId }: { sessionId: string }) {
           onClick={() => setOpen(false)}
         >
           <div
-            className="max-h-[90vh] w-[640px] overflow-y-auto rounded-md border border-ink-600 bg-ink-900 p-5"
+            className="max-h-[90vh] w-[min(640px,calc(100vw-2rem))] overflow-y-auto rounded-md border border-ink-600 bg-ink-900 p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">

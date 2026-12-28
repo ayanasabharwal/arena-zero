@@ -81,10 +81,10 @@ export default function Results({ params }: { params: { id: string } }) {
   const s = report.session;
   const sv = report.surveillance;
   const fills = new Map(report.leaderboard.map((r) => [r.participant_id, r]));
-  const card = "rounded-md border border-ink-700 bg-ink-900 p-4";
+  const card = "rounded-xl border border-ink-700 bg-ink-900 p-4";
 
   return (
-    <main className="mx-auto max-w-6xl px-8 py-8">
+    <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex items-center gap-4">
         <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
           ARENA<span className="text-buy">ZERO</span>
@@ -111,7 +111,7 @@ export default function Results({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      <h1 className="mt-6 text-3xl font-bold text-ink-100">{s.name}</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink-100 sm:text-4xl">{s.name}</h1>
       <p className="mt-1 text-sm text-ink-400">
         {s.status === "ended"
           ? `Ended at ${fmtClock(s.clock_ms)}`
@@ -303,7 +303,7 @@ function ReportCardSection({
       .catch((e: Error) => setErr(e.message));
   }, [sessionId, pid]);
   return (
-    <section className="mt-4 rounded-md border border-ink-700 bg-ink-900 p-4">
+    <section className="mt-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
       <div className="mb-3 flex items-center gap-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-300">Report card</h2>
         <select
@@ -346,7 +346,7 @@ function ArenaResults({ sessionId }: { sessionId: string }) {
           League table →
         </Link>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-3">
+      <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3">
         {a.players.map((p) => (
           <div
             key={p.participant_id}

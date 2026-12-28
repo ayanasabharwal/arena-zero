@@ -5,7 +5,7 @@ import { DIMENSIONS, fmtMetric, type ScoreCard } from "@/lib/lab";
 /** The five-dimension report card for one participant. */
 export function ScoreCardView({ card }: { card: ScoreCard }) {
   return (
-    <div className="grid grid-cols-5 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
       {DIMENSIONS.map((d) => (
         <div key={d.id} className="rounded border border-ink-700 bg-ink-850 p-3">
           <div className="text-xs font-semibold uppercase tracking-wider text-ink-200">

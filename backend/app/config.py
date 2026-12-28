@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import secrets
 from functools import lru_cache
 from pathlib import Path
 
@@ -72,7 +73,34 @@ class Settings(BaseSettings):
         return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
 
 
+DEV_SECRET = "dev-only-change-me"
+SECRET_FILE = Path(__file__).resolve().parents[1] / "data" / "server_secret"
+
+
+def server_secret(path: Path | None = None) -> str:
+    """A random signing secret kept on disk: made on first start, readable only by the server."""
+    path = path or SECRET_FILE
+    if path.exists():
+        value = path.read_text().strip()
+        if len(value) >= 32:
+            return value
+    path.parent.mkdir(parents=True, exist_ok=True)
+    value = secrets.token_urlsafe(48)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(value)
+    tmp.chmod(0o600)
+    tmp.replace(path)
+    return value
+
+
 @lru_cache
 def get_settings() -> Settings:
-    """Cached settings instance."""
-    return Settings()
+    """Cached settings instance.
+
+    On a public deployment with no SESSION_TOKEN_SECRET set, the server generates its own secret
+    and keeps it in the data folder, so tokens stay valid across restarts.
+    """
+    settings = Settings()
+    if settings.public_deployment and settings.session_token_secret == DEV_SECRET:
+        settings.session_token_secret = server_secret()
+    return settings

@@ -44,11 +44,6 @@ settings = get_settings()
 manager = SessionManager(settings)
 lab = LabJobs()
 key_limiter = gateway.KeyRateLimiter()
-if settings.public_deployment and settings.session_token_secret == "dev-only-change-me":
-    raise RuntimeError(
-        "PUBLIC_DEPLOYMENT is on but SESSION_TOKEN_SECRET is the development default. "
-        "Set it to a long random string."
-    )
 accounts = AccountStore(settings.session_token_secret)
 
 

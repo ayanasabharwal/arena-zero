@@ -25,12 +25,13 @@ for the non-free model when you want it.
 2. **Volume:** add a volume mounted at `/app/data`. Saved sessions, accounts, memory and the league
    live there; without it they reset on every deploy.
 3. **Networking:** generate a public domain, e.g. `arena-zero-api.up.railway.app`.
-4. **Variables** (type the secret values yourself):
+4. **Variables** (paste the API key yourself). With `PUBLIC_DEPLOYMENT=true` and no
+   `SESSION_TOKEN_SECRET`, the server creates its own signing secret on the volume the first time it
+   starts and reuses it after every restart.
 
 | Variable | Value |
 |---|---|
 | `PUBLIC_DEPLOYMENT` | `true` |
-| `SESSION_TOKEN_SECRET` | a long random string (e.g. `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`) |
 | `ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://arena-zero.vercel.app` |
 | `REQUIRE_ACCOUNT_FOR_AI` | `true` (visitors must sign in before AI agents spend anything) |
 | `LLM_PROVIDER` | `openai` |

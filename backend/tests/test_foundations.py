@@ -331,3 +331,13 @@ def test_balance_without_a_provider_explains_itself(monkeypatch):
 
     monkeypatch.setattr(llmcheck, "get_settings", lambda: Fake())
     assert llmcheck.balance() == {"ok": False, "problem": "no real provider configured in .env"}
+
+
+def test_public_server_makes_and_keeps_its_own_secret(tmp_path):
+    from app.config import server_secret
+
+    path = tmp_path / "server_secret"
+    first = server_secret(path)
+    assert len(first) >= 32 and path.read_text() == first
+    assert oct(path.stat().st_mode & 0o777) == "0o600"
+    assert server_secret(path) == first  # survives restarts

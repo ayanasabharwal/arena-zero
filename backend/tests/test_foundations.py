@@ -129,7 +129,8 @@ def test_accounts_register_login_and_tokens(tmp_path):
     raw = store.path.read_text()
     assert "correct horse" not in raw  # only the hash is stored
     assert AccountStore("other-secret", tmp_path).verify(out["token"]) is None
-    assert store.verify(out["token"][:-1] + "0") is None
+    last = out["token"][-1]
+    assert store.verify(out["token"][:-1] + ("1" if last == "0" else "0")) is None
     assert store.verify(None) is None
 
 

@@ -1,0 +1,29 @@
+{
+  "name": "Arena Zero agent decision loop",
+  "steps": [
+    {
+      "step": "context",
+      "what": "The exchange reads get_market_snapshot() and get_my_account() for the agent and puts the results in the prompt (plus the memory summary if memory is on)."
+    },
+    {
+      "step": "budget check",
+      "what": "The worst-case cost of the call is checked against the session and daily caps. If it doesn't fit, the agent switches to its rule-based fallback for good."
+    },
+    {
+      "step": "model call",
+      "what": "One call with the system prompt, the user prompt and the tool schemas, with a hard timeout. A slow or failed call skips the turn with no orders."
+    },
+    {
+      "step": "validate and execute",
+      "what": "At most six tool calls run, in order, through the same risk checks as a human order: position limit, order size, price band, rate limit, kill switch."
+    },
+    {
+      "step": "log",
+      "what": "An agent_decision event (rationale, every tool call and its result, tokens, cost, latency) goes into the event log, and the full prompt and response go into the model-call records."
+    },
+    {
+      "step": "surveillance",
+      "what": "Surveillance processes the new orders like anyone else's; it can warn or kill-switch the agent. The kill switch is enforced by the exchange."
+    }
+  ]
+}

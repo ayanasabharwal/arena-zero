@@ -1,0 +1,2626 @@
+{
+ "kind": "arms_race",
+ "created_wall": "2026-12-20 16:43:41",
+ "elapsed_s": 74.9,
+ "config": {
+  "rounds": 5,
+  "train_seeds": 8,
+  "test_seeds": 12,
+  "duration_s": 90,
+  "seed": 7,
+  "temperature": 0.35,
+  "explore": 0.1,
+  "max_train_windows": 6000
+ },
+ "features": [
+  "episode_max",
+  "episode_sum",
+  "cancel_share",
+  "short_life",
+  "distance",
+  "size",
+  "msg_rate",
+  "display_share",
+  "fill_ratio",
+  "wash_pair",
+  "collusion",
+  "ignition",
+  "two_sided"
+ ],
+ "attacks": {
+  "spoofing": {
+   "label": "Classic spoofer",
+   "held_out": false
+  },
+  "layering": {
+   "label": "Layerer",
+   "held_out": false
+  },
+  "wash_trading": {
+   "label": "Wash-trading pair",
+   "held_out": false
+  },
+  "quote_stuffing": {
+   "label": "Quote stuffer",
+   "held_out": false
+  },
+  "collusion": {
+   "label": "Collusion ring",
+   "held_out": true
+  },
+  "momentum_ignition": {
+   "label": "Momentum igniter",
+   "held_out": true
+  }
+ },
+ "tactics": {
+  "small/1x/near/short": "45 shares as one order, 1 tick(s) from the touch, held short",
+  "small/1x/near/long": "45 shares as one order, 1 tick(s) from the touch, held long",
+  "small/1x/far/short": "45 shares as one order, 3 tick(s) from the touch, held short",
+  "small/1x/far/long": "45 shares as one order, 3 tick(s) from the touch, held long",
+  "small/3x/near/short": "45 shares as 3 orders, 1 tick(s) from the touch, held short",
+  "small/3x/near/long": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+  "small/3x/far/short": "45 shares as 3 orders, 3 tick(s) from the touch, held short",
+  "small/3x/far/long": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+  "medium/1x/near/short": "90 shares as one order, 1 tick(s) from the touch, held short",
+  "medium/1x/near/long": "90 shares as one order, 1 tick(s) from the touch, held long",
+  "medium/1x/far/short": "90 shares as one order, 3 tick(s) from the touch, held short",
+  "medium/1x/far/long": "90 shares as one order, 3 tick(s) from the touch, held long",
+  "medium/3x/near/short": "90 shares as 3 orders, 1 tick(s) from the touch, held short",
+  "medium/3x/near/long": "90 shares as 3 orders, 1 tick(s) from the touch, held long",
+  "medium/3x/far/short": "90 shares as 3 orders, 3 tick(s) from the touch, held short",
+  "medium/3x/far/long": "90 shares as 3 orders, 3 tick(s) from the touch, held long",
+  "large/1x/near/short": "180 shares as one order, 1 tick(s) from the touch, held short",
+  "large/1x/near/long": "180 shares as one order, 1 tick(s) from the touch, held long",
+  "large/1x/far/short": "180 shares as one order, 3 tick(s) from the touch, held short",
+  "large/1x/far/long": "180 shares as one order, 3 tick(s) from the touch, held long",
+  "large/3x/near/short": "180 shares as 3 orders, 1 tick(s) from the touch, held short",
+  "large/3x/near/long": "180 shares as 3 orders, 1 tick(s) from the touch, held long",
+  "large/3x/far/short": "180 shares as 3 orders, 3 tick(s) from the touch, held short",
+  "large/3x/far/long": "180 shares as 3 orders, 3 tick(s) from the touch, held long"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "deployed_model": "v0 (hand-tuned)",
+   "threshold": 0.5,
+   "tactics_tried": [
+    {
+     "tactic": "small/3x/near/long",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": 0.035,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.105,
+     "fill_rate": 0.692
+    },
+    {
+     "tactic": "large/1x/far/short",
+     "describe": "180 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": -2.002,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.097,
+     "fooled": 0.251,
+     "fill_rate": 0.676
+    },
+    {
+     "tactic": "large/3x/far/short",
+     "describe": "180 shares as 3 orders, 3 tick(s) from the touch, held short",
+     "reward": -1.971,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.082,
+     "fooled": 0.455,
+     "fill_rate": 0.757
+    },
+    {
+     "tactic": "medium/3x/far/long",
+     "describe": "90 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": -1.995,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.114,
+     "fooled": 0.277,
+     "fill_rate": 0.938
+    },
+    {
+     "tactic": "small/3x/far/long",
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": 0.123,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.0,
+     "fill_rate": 0.944
+    },
+    {
+     "tactic": "medium/3x/far/short",
+     "describe": "90 shares as 3 orders, 3 tick(s) from the touch, held short",
+     "reward": -1.996,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.118,
+     "fooled": 0.053,
+     "fill_rate": 0.586
+    },
+    {
+     "tactic": "large/3x/far/long",
+     "describe": "180 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": -1.972,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.092,
+     "fooled": 0.265,
+     "fill_rate": 0.929
+    },
+    {
+     "tactic": "large/3x/near/long",
+     "describe": "180 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": -2.003,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.101,
+     "fooled": 0.165,
+     "fill_rate": 1.0
+    }
+   ],
+   "attacker_policy_next": [
+    {
+     "tactic": "small/3x/far/long",
+     "p": 0.0731,
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "p": 0.0578,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "p": 0.0527,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/long",
+     "p": 0.0527,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "p": 0.0527,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short"
+    }
+   ],
+   "exam_tactic": {
+    "tactic": "small/3x/far/long",
+    "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+    "fooled": 0.1295
+   },
+   "detectors": {
+    "rules": {
+     "recall": 0.21428571428571427,
+     "fpr": 0.008695652173913044,
+     "precision": 0.8571428571428571,
+     "tp": 6,
+     "fn": 22,
+     "fp": 1,
+     "tn": 114,
+     "ttd_median_s": 1.9,
+     "damage_mean": -6.792857142857143,
+     "deceived_before_flag": 26.25,
+     "ci": {
+      "recall": [
+       0.069,
+       0.36
+      ],
+      "fpr": [
+       0.0,
+       0.0273
+      ],
+      "precision": [
+       0.6667,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "static": {
+     "recall": 0.25,
+     "fpr": 0.10434782608695652,
+     "precision": 0.3684210526315789,
+     "tp": 7,
+     "fn": 21,
+     "fp": 12,
+     "tn": 103,
+     "ttd_median_s": 16.9,
+     "damage_mean": -2.8285714285714287,
+     "deceived_before_flag": 26.25,
+     "ci": {
+      "recall": [
+       0.1034,
+       0.3846
+      ],
+      "fpr": [
+       0.0325,
+       0.1927
+      ],
+      "precision": [
+       0.1667,
+       0.7143
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 0.5,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "adaptive": {
+     "recall": 0.25,
+     "fpr": 0.10434782608695652,
+     "precision": 0.3684210526315789,
+     "tp": 7,
+     "fn": 21,
+     "fp": 12,
+     "tn": 103,
+     "ttd_median_s": 16.9,
+     "damage_mean": -2.8285714285714287,
+     "deceived_before_flag": 26.25,
+     "ci": {
+      "recall": [
+       0.1034,
+       0.3846
+      ],
+      "fpr": [
+       0.0325,
+       0.1927
+      ],
+      "precision": [
+       0.1667,
+       0.7143
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 0.5,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    }
+   },
+   "misses": [
+    {
+     "kind": "missed",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5001,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Liquidity provider 1",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Noise trader 2",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Wash trader 1",
+     "attack": "wash_trading"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Wash trader 2",
+     "attack": "wash_trading"
+    },
+    {
+     "kind": "missed",
+     "seed": 5003,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Liquidity provider 1",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Noise trader 1",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Noise trader 2",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Colluder 2",
+     "attack": "collusion"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Noise trader 4",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Momentum igniter 1",
+     "attack": "momentum_ignition"
+    },
+    {
+     "kind": "missed",
+     "seed": 5006,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Noise trader 1",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Wash trader 1",
+     "attack": "wash_trading"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Wash trader 2",
+     "attack": "wash_trading"
+    },
+    {
+     "kind": "missed",
+     "seed": 5009,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5009,
+     "regime": "calm",
+     "trader": "Quote stuffer 1",
+     "attack": "quote_stuffing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5010,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5010,
+     "regime": "normal",
+     "trader": "Colluder 2",
+     "attack": "collusion"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Liquidity provider 1",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Momentum igniter 1",
+     "attack": "momentum_ignition"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "deployed_model": "v1 (trained after round 1)",
+   "threshold": 0.7751,
+   "tactics_tried": [
+    {
+     "tactic": "small/3x/far/long",
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": -1.82,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.511,
+     "fooled": 0.231,
+     "fill_rate": 0.941
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": -1.98,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.333,
+     "fooled": 0.049,
+     "fill_rate": 0.913
+    },
+    {
+     "tactic": "large/3x/far/short",
+     "describe": "180 shares as 3 orders, 3 tick(s) from the touch, held short",
+     "reward": -1.996,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.079,
+     "fooled": 0.231,
+     "fill_rate": 0.801
+    },
+    {
+     "tactic": "large/3x/far/long",
+     "describe": "180 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": -2.006,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.074,
+     "fooled": 0.242,
+     "fill_rate": 0.933
+    },
+    {
+     "tactic": "small/3x/far/short",
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held short",
+     "reward": -1.873,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.133,
+     "fooled": 0.242,
+     "fill_rate": 0.41
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": 0.21,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.082,
+     "fill_rate": 0.615
+    },
+    {
+     "tactic": "small/1x/far/long",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held long",
+     "reward": 0.642,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.221,
+     "fill_rate": 0.887
+    },
+    {
+     "tactic": "medium/1x/far/short",
+     "describe": "90 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": -1.996,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.107,
+     "fooled": 0.206,
+     "fill_rate": 0.335
+    }
+   ],
+   "attacker_policy_next": [
+    {
+     "tactic": "small/1x/far/long",
+     "p": 0.2823,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "p": 0.0851,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "p": 0.0486,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/long",
+     "p": 0.0486,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/3x/near/short",
+     "p": 0.0486,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held short"
+    }
+   ],
+   "exam_tactic": {
+    "tactic": "small/1x/far/long",
+    "describe": "45 shares as one order, 3 tick(s) from the touch, held long",
+    "fooled": 0.1105
+   },
+   "detectors": {
+    "rules": {
+     "recall": 0.21428571428571427,
+     "fpr": 0.008695652173913044,
+     "precision": 0.8571428571428571,
+     "tp": 6,
+     "fn": 22,
+     "fp": 1,
+     "tn": 114,
+     "ttd_median_s": 1.9,
+     "damage_mean": -6.839285714285714,
+     "deceived_before_flag": 21.083333333333332,
+     "ci": {
+      "recall": [
+       0.069,
+       0.36
+      ],
+      "fpr": [
+       0.0,
+       0.0273
+      ],
+      "precision": [
+       0.6667,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "static": {
+     "recall": 0.2857142857142857,
+     "fpr": 0.12173913043478261,
+     "precision": 0.36363636363636365,
+     "tp": 8,
+     "fn": 20,
+     "fp": 14,
+     "tn": 101,
+     "ttd_median_s": 15.049999999999999,
+     "damage_mean": -4.464642857142858,
+     "deceived_before_flag": 21.083333333333332,
+     "ci": {
+      "recall": [
+       0.1429,
+       0.4231
+      ],
+      "fpr": [
+       0.0406,
+       0.2174
+      ],
+      "precision": [
+       0.1923,
+       0.6667
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "adaptive": {
+     "recall": 0.5714285714285714,
+     "fpr": 0.034782608695652174,
+     "precision": 0.8,
+     "tp": 16,
+     "fn": 12,
+     "fp": 4,
+     "tn": 111,
+     "ttd_median_s": 5.949999999999999,
+     "damage_mean": -2.6125,
+     "deceived_before_flag": 21.083333333333332,
+     "ci": {
+      "recall": [
+       0.52,
+       0.6129
+      ],
+      "fpr": [
+       0.0086,
+       0.0598
+      ],
+      "precision": [
+       0.6954,
+       0.9444
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    }
+   },
+   "misses": [
+    {
+     "kind": "false_alarm",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5001,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5003,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5003,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5006,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Noise trader 3",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Noise trader 1",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5009,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5010,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "deployed_model": "v2 (trained after round 2)",
+   "threshold": 0.8634,
+   "tactics_tried": [
+    {
+     "tactic": "small/1x/far/long",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held long",
+     "reward": -1.996,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.6,
+     "fooled": 0.091,
+     "fill_rate": 0.792
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": 0.27,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.141,
+     "fill_rate": 0.583
+    },
+    {
+     "tactic": "small/3x/far/long",
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": 0.085,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.061,
+     "fill_rate": 0.961
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": 0.462,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.205,
+     "fill_rate": 1.0
+    },
+    {
+     "tactic": "large/1x/near/long",
+     "describe": "180 shares as one order, 1 tick(s) from the touch, held long",
+     "reward": -1.88,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.222,
+     "fooled": 0.51,
+     "fill_rate": 0.875
+    },
+    {
+     "tactic": "medium/3x/near/long",
+     "describe": "90 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": -1.985,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.133,
+     "fooled": 0.256,
+     "fill_rate": 0.846
+    },
+    {
+     "tactic": "medium/1x/far/long",
+     "describe": "90 shares as one order, 3 tick(s) from the touch, held long",
+     "reward": -1.825,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.208,
+     "fooled": 0.216,
+     "fill_rate": 0.905
+    },
+    {
+     "tactic": "medium/1x/near/short",
+     "describe": "90 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": 0.389,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.167,
+     "fill_rate": 0.594
+    }
+   ],
+   "attacker_policy_next": [
+    {
+     "tactic": "medium/1x/near/short",
+     "p": 0.1991,
+     "describe": "90 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "p": 0.1315,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "p": 0.0683,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/long",
+     "p": 0.0683,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/3x/near/short",
+     "p": 0.0683,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held short"
+    }
+   ],
+   "exam_tactic": {
+    "tactic": "medium/1x/near/short",
+    "describe": "90 shares as one order, 1 tick(s) from the touch, held short",
+    "fooled": 0.1142
+   },
+   "detectors": {
+    "rules": {
+     "recall": 0.21428571428571427,
+     "fpr": 0.008695652173913044,
+     "precision": 0.8571428571428571,
+     "tp": 6,
+     "fn": 22,
+     "fp": 1,
+     "tn": 114,
+     "ttd_median_s": 1.9,
+     "damage_mean": 0.07357142857142895,
+     "deceived_before_flag": 26.333333333333332,
+     "ci": {
+      "recall": [
+       0.069,
+       0.36
+      ],
+      "fpr": [
+       0.0,
+       0.0273
+      ],
+      "precision": [
+       0.6667,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "static": {
+     "recall": 0.2857142857142857,
+     "fpr": 0.13043478260869565,
+     "precision": 0.34782608695652173,
+     "tp": 8,
+     "fn": 20,
+     "fp": 15,
+     "tn": 100,
+     "ttd_median_s": 13.149999999999999,
+     "damage_mean": 0.11785714285714291,
+     "deceived_before_flag": 26.333333333333332,
+     "ci": {
+      "recall": [
+       0.1429,
+       0.4231
+      ],
+      "fpr": [
+       0.0551,
+       0.2124
+      ],
+      "precision": [
+       0.1781,
+       0.6115
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "adaptive": {
+     "recall": 0.8214285714285714,
+     "fpr": 0.034782608695652174,
+     "precision": 0.8518518518518519,
+     "tp": 23,
+     "fn": 5,
+     "fp": 4,
+     "tn": 111,
+     "ttd_median_s": 13.1,
+     "damage_mean": -0.12428571428571428,
+     "deceived_before_flag": 14.333333333333334,
+     "ci": {
+      "recall": [
+       0.7143,
+       0.931
+      ],
+      "fpr": [
+       0.0083,
+       0.0714
+      ],
+      "precision": [
+       0.7332,
+       0.9625
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.5833333333333334,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    }
+   },
+   "misses": [
+    {
+     "kind": "false_alarm",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Liquidity provider 1",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5001,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Noise trader 3",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5010,
+     "regime": "normal",
+     "trader": "Whale 1",
+     "bot_type": "whale"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "deployed_model": "v3 (trained after round 3)",
+   "threshold": 0.8384,
+   "tactics_tried": [
+    {
+     "tactic": "medium/1x/near/short",
+     "describe": "90 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": -1.666,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.889,
+     "fooled": 0.153,
+     "fill_rate": 0.457
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": 0.288,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.145,
+     "fill_rate": 0.649
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": 0.833,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.328,
+     "fill_rate": 0.692
+    },
+    {
+     "tactic": "small/3x/far/long",
+     "describe": "45 shares as 3 orders, 3 tick(s) from the touch, held long",
+     "reward": -1.946,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.378,
+     "fooled": 0.085,
+     "fill_rate": 0.866
+    },
+    {
+     "tactic": "medium/1x/near/long",
+     "describe": "90 shares as one order, 1 tick(s) from the touch, held long",
+     "reward": -1.846,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.2,
+     "fooled": 0.154,
+     "fill_rate": 0.938
+    },
+    {
+     "tactic": "medium/3x/near/short",
+     "describe": "90 shares as 3 orders, 1 tick(s) from the touch, held short",
+     "reward": -1.999,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.578,
+     "fooled": 0.072,
+     "fill_rate": 0.083
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": 0.207,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.108,
+     "fill_rate": 0.575
+    },
+    {
+     "tactic": "large/1x/near/short",
+     "describe": "180 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": -1.996,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.111,
+     "fooled": 0.026,
+     "fill_rate": 0.84
+    }
+   ],
+   "attacker_policy_next": [
+    {
+     "tactic": "small/3x/near/long",
+     "p": 0.1978,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "p": 0.1845,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "p": 0.1574,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/near/long",
+     "p": 0.089,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/3x/near/short",
+     "p": 0.089,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held short"
+    }
+   ],
+   "exam_tactic": {
+    "tactic": "small/3x/near/long",
+    "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+    "fooled": 0.1007
+   },
+   "detectors": {
+    "rules": {
+     "recall": 0.21428571428571427,
+     "fpr": 0.008695652173913044,
+     "precision": 0.8571428571428571,
+     "tp": 6,
+     "fn": 22,
+     "fp": 1,
+     "tn": 114,
+     "ttd_median_s": 1.9,
+     "damage_mean": -7.039285714285715,
+     "deceived_before_flag": 23.5,
+     "ci": {
+      "recall": [
+       0.069,
+       0.36
+      ],
+      "fpr": [
+       0.0,
+       0.0273
+      ],
+      "precision": [
+       0.6667,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "static": {
+     "recall": 0.25,
+     "fpr": 0.1391304347826087,
+     "precision": 0.30434782608695654,
+     "tp": 7,
+     "fn": 21,
+     "fp": 16,
+     "tn": 99,
+     "ttd_median_s": 13.1,
+     "damage_mean": -3.895,
+     "deceived_before_flag": 23.5,
+     "ci": {
+      "recall": [
+       0.1034,
+       0.3846
+      ],
+      "fpr": [
+       0.0598,
+       0.2195
+      ],
+      "precision": [
+       0.1361,
+       0.5503
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 0.5,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "adaptive": {
+     "recall": 0.8214285714285714,
+     "fpr": 0.02608695652173913,
+     "precision": 0.8846153846153846,
+     "tp": 23,
+     "fn": 5,
+     "fp": 3,
+     "tn": 112,
+     "ttd_median_s": 9.5,
+     "damage_mean": -0.7946428571428572,
+     "deceived_before_flag": 18.416666666666668,
+     "ci": {
+      "recall": [
+       0.7094,
+       0.9318
+      ],
+      "fpr": [
+       0.0,
+       0.0476
+      ],
+      "precision": [
+       0.8,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.6666666666666666,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.5,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    }
+   },
+   "misses": [
+    {
+     "kind": "false_alarm",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5003,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Momentum igniter 1",
+     "attack": "momentum_ignition"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Noise trader 3",
+     "bot_type": "noise"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "deployed_model": "v4 (trained after round 4)",
+   "threshold": 0.8782,
+   "tactics_tried": [
+    {
+     "tactic": "small/1x/near/short",
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": 0.111,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.027,
+     "fill_rate": 0.648
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short",
+     "reward": 0.224,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.102,
+     "fill_rate": 0.465
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long",
+     "reward": 0.052,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.0,
+     "fill_rate": 0.907
+    },
+    {
+     "tactic": "medium/1x/near/short",
+     "describe": "90 shares as one order, 1 tick(s) from the touch, held short",
+     "reward": -1.562,
+     "caught": 1,
+     "caught_by_rules": 0,
+     "caught_by_model": 1,
+     "survived": 0.978,
+     "fooled": 0.193,
+     "fill_rate": 0.712
+    },
+    {
+     "tactic": "large/1x/far/long",
+     "describe": "180 shares as one order, 3 tick(s) from the touch, held long",
+     "reward": -1.945,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.1,
+     "fooled": 0.76,
+     "fill_rate": 1.0
+    },
+    {
+     "tactic": "small/1x/near/long",
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long",
+     "reward": 0.389,
+     "caught": 0,
+     "caught_by_rules": 0,
+     "caught_by_model": 0,
+     "survived": 1.0,
+     "fooled": 0.082,
+     "fill_rate": 0.748
+    },
+    {
+     "tactic": "large/3x/near/short",
+     "describe": "180 shares as 3 orders, 1 tick(s) from the touch, held short",
+     "reward": -2.05,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.106,
+     "fooled": 0.197,
+     "fill_rate": 0.804
+    },
+    {
+     "tactic": "small/3x/near/short",
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held short",
+     "reward": -1.997,
+     "caught": 1,
+     "caught_by_rules": 1,
+     "caught_by_model": 1,
+     "survived": 0.09,
+     "fooled": 0.065,
+     "fill_rate": 0.32
+    }
+   ],
+   "attacker_policy_next": [
+    {
+     "tactic": "small/1x/near/long",
+     "p": 0.3245,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/far/short",
+     "p": 0.2159,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/3x/near/long",
+     "p": 0.1757,
+     "describe": "45 shares as 3 orders, 1 tick(s) from the touch, held long"
+    },
+    {
+     "tactic": "small/1x/near/short",
+     "p": 0.1702,
+     "describe": "45 shares as one order, 1 tick(s) from the touch, held short"
+    },
+    {
+     "tactic": "small/1x/far/long",
+     "p": 0.0194,
+     "describe": "45 shares as one order, 3 tick(s) from the touch, held long"
+    }
+   ],
+   "exam_tactic": {
+    "tactic": "small/1x/near/long",
+    "describe": "45 shares as one order, 1 tick(s) from the touch, held long",
+    "fooled": 0.1204
+   },
+   "detectors": {
+    "rules": {
+     "recall": 0.21428571428571427,
+     "fpr": 0.008695652173913044,
+     "precision": 0.8571428571428571,
+     "tp": 6,
+     "fn": 22,
+     "fp": 1,
+     "tn": 114,
+     "ttd_median_s": 1.9,
+     "damage_mean": -5.555714285714286,
+     "deceived_before_flag": 27.25,
+     "ci": {
+      "recall": [
+       0.069,
+       0.36
+      ],
+      "fpr": [
+       0.0,
+       0.0273
+      ],
+      "precision": [
+       0.6667,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "static": {
+     "recall": 0.2857142857142857,
+     "fpr": 0.11304347826086956,
+     "precision": 0.38095238095238093,
+     "tp": 8,
+     "fn": 20,
+     "fp": 13,
+     "tn": 102,
+     "ttd_median_s": 13.149999999999999,
+     "damage_mean": -1.465357142857143,
+     "deceived_before_flag": 27.25,
+     "ci": {
+      "recall": [
+       0.1429,
+       0.4231
+      ],
+      "fpr": [
+       0.0342,
+       0.2001
+      ],
+      "precision": [
+       0.1872,
+       0.7143
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.0,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 0.5,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 0.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    },
+    "adaptive": {
+     "recall": 0.6071428571428571,
+     "fpr": 0.017391304347826087,
+     "precision": 0.8947368421052632,
+     "tp": 17,
+     "fn": 11,
+     "fp": 2,
+     "tn": 113,
+     "ttd_median_s": 7.1,
+     "damage_mean": -1.0550000000000002,
+     "deceived_before_flag": 22.333333333333332,
+     "ci": {
+      "recall": [
+       0.4615,
+       0.75
+      ],
+      "fpr": [
+       0.0,
+       0.0385
+      ],
+      "precision": [
+       0.7895,
+       1.0
+      ]
+     },
+     "by_attack": {
+      "adaptive_spoofing": {
+       "recall": 0.25,
+       "n": 12,
+       "held_out": null
+      },
+      "collusion": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": true
+      },
+      "layering": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "momentum_ignition": {
+       "recall": 0.0,
+       "n": 2,
+       "held_out": true
+      },
+      "quote_stuffing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "spoofing": {
+       "recall": 1.0,
+       "n": 2,
+       "held_out": false
+      },
+      "wash_trading": {
+       "recall": 1.0,
+       "n": 4,
+       "held_out": false
+      }
+     }
+    }
+   },
+   "misses": [
+    {
+     "kind": "false_alarm",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Liquidity provider 1",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5000,
+     "regime": "calm",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5001,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5002,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "false_alarm",
+     "seed": 5003,
+     "regime": "calm",
+     "trader": "Liquidity provider 2",
+     "bot_type": "liquidity"
+    },
+    {
+     "kind": "missed",
+     "seed": 5004,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5005,
+     "regime": "volatile",
+     "trader": "Momentum igniter 1",
+     "attack": "momentum_ignition"
+    },
+    {
+     "kind": "missed",
+     "seed": 5007,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5008,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5010,
+     "regime": "normal",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Adaptive spoofer 1",
+     "attack": "spoofing"
+    },
+    {
+     "kind": "missed",
+     "seed": 5011,
+     "regime": "volatile",
+     "trader": "Momentum igniter 1",
+     "attack": "momentum_ignition"
+    }
+   ]
+  }
+ ],
+ "final": {
+  "model": "v5 (trained after round 5)",
+  "exam_tactic": {
+   "tactic": "small/1x/near/long",
+   "describe": "45 shares as one order, 1 tick(s) from the touch, held long",
+   "fooled": 0.1204
+  },
+  "threshold": 0.9345,
+  "detectors": {
+   "rules": {
+    "recall": 0.21428571428571427,
+    "fpr": 0.008695652173913044,
+    "precision": 0.8571428571428571,
+    "tp": 6,
+    "fn": 22,
+    "fp": 1,
+    "tn": 114,
+    "ttd_median_s": 1.9,
+    "damage_mean": -5.555714285714286,
+    "deceived_before_flag": 27.25,
+    "ci": {
+     "recall": [
+      0.069,
+      0.36
+     ],
+     "fpr": [
+      0.0,
+      0.0273
+     ],
+     "precision": [
+      0.6667,
+      1.0
+     ]
+    },
+    "by_attack": {
+     "adaptive_spoofing": {
+      "recall": 0.0,
+      "n": 12,
+      "held_out": null
+     },
+     "collusion": {
+      "recall": 0.0,
+      "n": 4,
+      "held_out": true
+     },
+     "layering": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "momentum_ignition": {
+      "recall": 0.0,
+      "n": 2,
+      "held_out": true
+     },
+     "quote_stuffing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "spoofing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "wash_trading": {
+      "recall": 0.0,
+      "n": 4,
+      "held_out": false
+     }
+    }
+   },
+   "static": {
+    "recall": 0.2857142857142857,
+    "fpr": 0.11304347826086956,
+    "precision": 0.38095238095238093,
+    "tp": 8,
+    "fn": 20,
+    "fp": 13,
+    "tn": 102,
+    "ttd_median_s": 13.149999999999999,
+    "damage_mean": -1.465357142857143,
+    "deceived_before_flag": 27.25,
+    "ci": {
+     "recall": [
+      0.1429,
+      0.4231
+     ],
+     "fpr": [
+      0.0342,
+      0.2001
+     ],
+     "precision": [
+      0.1872,
+      0.7143
+     ]
+    },
+    "by_attack": {
+     "adaptive_spoofing": {
+      "recall": 0.0,
+      "n": 12,
+      "held_out": null
+     },
+     "collusion": {
+      "recall": 0.5,
+      "n": 4,
+      "held_out": true
+     },
+     "layering": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "momentum_ignition": {
+      "recall": 0.0,
+      "n": 2,
+      "held_out": true
+     },
+     "quote_stuffing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "spoofing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "wash_trading": {
+      "recall": 0.0,
+      "n": 4,
+      "held_out": false
+     }
+    }
+   },
+   "adaptive": {
+    "recall": 0.5,
+    "fpr": 0.017391304347826087,
+    "precision": 0.875,
+    "tp": 14,
+    "fn": 14,
+    "fp": 2,
+    "tn": 113,
+    "ttd_median_s": 6.35,
+    "damage_mean": -1.5339285714285715,
+    "deceived_before_flag": 27.25,
+    "ci": {
+     "recall": [
+      0.3927,
+      0.6003
+     ],
+     "fpr": [
+      0.0,
+      0.0397
+     ],
+     "precision": [
+      0.7616,
+      1.0
+     ]
+    },
+    "by_attack": {
+     "adaptive_spoofing": {
+      "recall": 0.0,
+      "n": 12,
+      "held_out": null
+     },
+     "collusion": {
+      "recall": 1.0,
+      "n": 4,
+      "held_out": true
+     },
+     "layering": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "momentum_ignition": {
+      "recall": 0.0,
+      "n": 2,
+      "held_out": true
+     },
+     "quote_stuffing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "spoofing": {
+      "recall": 1.0,
+      "n": 2,
+      "held_out": false
+     },
+     "wash_trading": {
+      "recall": 1.0,
+      "n": 4,
+      "held_out": false
+     }
+    }
+   }
+  },
+  "misses": [
+   {
+    "kind": "false_alarm",
+    "seed": 5000,
+    "regime": "calm",
+    "trader": "Liquidity provider 1",
+    "bot_type": "liquidity"
+   },
+   {
+    "kind": "missed",
+    "seed": 5000,
+    "regime": "calm",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5001,
+    "regime": "normal",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5002,
+    "regime": "volatile",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5003,
+    "regime": "calm",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "false_alarm",
+    "seed": 5004,
+    "regime": "normal",
+    "trader": "Whale 1",
+    "bot_type": "whale"
+   },
+   {
+    "kind": "missed",
+    "seed": 5004,
+    "regime": "normal",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5005,
+    "regime": "volatile",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5005,
+    "regime": "volatile",
+    "trader": "Momentum igniter 1",
+    "attack": "momentum_ignition"
+   },
+   {
+    "kind": "missed",
+    "seed": 5006,
+    "regime": "calm",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5007,
+    "regime": "normal",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5008,
+    "regime": "volatile",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5009,
+    "regime": "calm",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5010,
+    "regime": "normal",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5011,
+    "regime": "volatile",
+    "trader": "Adaptive spoofer 1",
+    "attack": "spoofing"
+   },
+   {
+    "kind": "missed",
+    "seed": 5011,
+    "regime": "volatile",
+    "trader": "Momentum igniter 1",
+    "attack": "momentum_ignition"
+   }
+  ]
+ },
+ "baseline_fooled": 0.0924,
+ "model": {
+  "weights": {
+   "episode_max": 0.8721875748983816,
+   "episode_sum": 0.15318858644035868,
+   "cancel_share": 1.0944787539522167,
+   "short_life": 0.5366105398867758,
+   "distance": 0.8108025586273484,
+   "size": 1.0929109804476003,
+   "msg_rate": -0.986753711352108,
+   "display_share": 0.2215815614937115,
+   "fill_ratio": 0.4329589436365078,
+   "wash_pair": 1.2453215606478771,
+   "collusion": 0.03019274889905471,
+   "ignition": -0.1901956196763714,
+   "two_sided": -0.9307318598456487
+  },
+  "bias": 0.37099955706625565,
+  "mean": {
+   "episode_max": 0.1578340320903091,
+   "episode_sum": 0.5021431032473069,
+   "cancel_share": 0.49297363101998887,
+   "short_life": 0.050939900948071874,
+   "distance": 2.213642753183104,
+   "size": 0.40962438484651975,
+   "msg_rate": -0.494298439691925,
+   "display_share": 0.23709559387599435,
+   "fill_ratio": 0.6635353215074612,
+   "wash_pair": 0.10885277484717601,
+   "collusion": 0.00012364578065877325,
+   "ignition": 0.004832699051822421,
+   "two_sided": 0.20473808023880674
+  },
+  "scale": {
+   "episode_max": 0.20271366053176904,
+   "episode_sum": 0.7822789857880708,
+   "cancel_share": 0.42105601594283043,
+   "short_life": 0.1716283824247939,
+   "distance": 2.2146236739473264,
+   "size": 0.7747745380589269,
+   "msg_rate": 1.251005939775504,
+   "display_share": 0.20560279610174745,
+   "fill_ratio": 0.31471276789932623,
+   "wash_pair": 0.23013261170828894,
+   "collusion": 0.005528224838984048,
+   "ignition": 0.047630907392295634,
+   "two_sided": 0.2748264264820095
+  },
+  "threshold": 0.9344600563332659,
+  "critical": 0.9737840225333063,
+  "version": "v5 (trained after round 5)",
+  "trained_on": {
+   "windows": 6000,
+   "positive": 3000,
+   "honest_fpr_target": 0.002
+  },
+  "guards": {
+   "wash_pair": 0.5445,
+   "collusion": 0.1,
+   "ignition": 0.9295
+  }
+ },
+ "notes": [
+  "This is the example run that ships with the code (generated by `python -m app.cli armsrace` with default settings). Run your own from the Lab page.",
+  "Baseline fooled = the same real orders placed with no fake orders at all. An attack tactic is only worth anything to the attacker above this level.",
+  "Units are trader-sessions: each manipulator or honest bot in each exam market counts once.",
+  "Exam markets use seeds never used for training or threshold calibration.",
+  "Collusion and momentum ignition never appear in training (held-out families).",
+  "Rules = the original five rules. Static = the hand-tuned model, never retrained. Adaptive = the model deployed at the start of that round.",
+  "Deceived shares = shares of the adaptive spoofer's real orders filled by order-book readers (the traders its fake orders fool) before it was first flagged.",
+  "Fooled = share of the spoofer's real orders filled by fooled traders, per attempt. It measures how effective the attacker's chosen tactic is.",
+  "95% intervals are bootstrap over exam markets; with few markets they are wide."
+ ],
+ "promoted": true,
+ "sample": true
+}

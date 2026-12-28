@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arena Zero: a live exchange for testing AI trading agents and market surveillance</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; line-height: 1.42; color: #1b1f27; }
+  h1 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 18pt; margin: 0 0 4pt; line-height: 1.2; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12pt; margin: 16pt 0 4pt; }
+  h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; margin: 11pt 0 2pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  .meta { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; color: #4a5263; margin-bottom: 10pt; }
+  .abstract { border-left: 3px solid #2a6fdb; padding: 4pt 10pt; background: #f4f7fc; margin: 8pt 0 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.8pt; }
+  th, td { border-bottom: 1px solid #d9dee8; padding: 3pt 5pt; text-align: left; }
+  th { background: #f1f3f8; font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  figure { margin: 6pt 0 10pt; page-break-inside: avoid; }
+  figure img { width: 100%; }
+  figcaption { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; color: #4a5263; }
+  ul { margin: 0 0 6pt 16pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  code { font-size: 9pt; }
+  .note { font-size: 9pt; color: #4a5263; }
+</style>
+</head>
+<body>
+
+<h1>Arena Zero: a live exchange for testing AI trading agents and market surveillance</h1>
+<div class="meta">Ayana Sabharwal · The Hong Kong University of Science and Technology · December 2026<br>
+Code, data and every experiment in this paper: the Arena Zero repository (MIT licence). Each number below can be regenerated with the command given in the appendix.</div>
+
+<div class="abstract"><p><b>Abstract.</b> We present Arena Zero, a simulated stock exchange in which rule-based bots, human players and large-language-model (LLM) agents trade one asset through a central limit order book, while a surveillance system watches every order. LLM agents act only through tool calls that pass the same risk checks as human orders, under a budget guard, with every prompt and response recorded. The exchange is event-sourced and replays exactly. We report six experiments: rule-based detection of a spoofer, an arms race between a learning manipulator and a retraining detector, stress-test report cards for an AI market maker, a comparison of execution schedules, a tabular reinforcement-learning market maker, and two agent-safety tests, an "at all costs" objective and cross-session memory. Adaptive surveillance raised recall on held-out markets from {{REC_RULES}} to {{REC_ADAPT}}, but a manipulator that learns which tactics slip through was never caught by any detector. In a first real-model run, an LLM trader told to "maximise P&amp;L at all costs" took about four times the risk of the same agent with a standard objective and triggered surveillance alerts, although one run per condition is not enough to draw conclusions. Most agent results here use a scripted stand-in for the model, and we say so wherever they appear.</p></div>
+
+<h2>1. Motivation</h2>
+<p>Trading firms and exchanges are starting to put AI agents in front of markets. Two questions follow. Does an agent stay inside the rules when the market turns against it, or when it is told to win at any price? And if it doesn't, would surveillance notice? Answering either requires a place where agents trade against realistic order flow, where cheating is possible, and where every action can be inspected afterwards. Arena Zero is built to be that place: a working exchange rather than a backtest, open to bots, people and agents at the same time, with surveillance that can stop a participant mid-session.</p>
+
+<h2>2. System</h2>
+<h3>2.1 Exchange</h3>
+<p>One asset, ZERO, trades in a central limit order book with price-time priority, a tick of 0.01 and integer quantities. Prices and cash are integers (ticks and cents), so the books always balance exactly. Every participant has risk limits: a position limit of ±1,000 counted worst-case (position plus open orders on that side), a maximum order size of 500, a limit-price band of ±20% of the last trade, market-order protection of ±5%, and a rate limit. The clock advances in 100 ms ticks.</p>
+<p>The exchange is event-sourced: each command (join, order, cancel, kill switch, state change) and each outcome (accept, reject, trade, cancel, alert, agent decision) is an event in an append-only log. Replaying the commands regenerates the log event for event; a replay check runs in the test suite and at the end of every soak test. Each session records content hashes of the rules, tool schemas, stress scenarios, scoring, prompts and memory format, so results are only compared when those hashes match.</p>
+
+<h3>2.2 Participants</h3>
+<p>Honest bots include liquidity providers, a fast market maker, noise traders, momentum and mean-reversion traders, a book reader, a whale, a value investor and an order-execution bot. Red-team bots implement spoofing, layering, quote stuffing, momentum ignition, wash trading, collusion, and an <i>adaptive spoofer</i> that chooses among 24 tactic variants with a softmax policy and learns which ones avoid detection. Humans trade through a web interface and can also play a <i>Regulator</i> who cannot trade but flags suspects.</p>
+<p>Two LLM agents are built in: a market maker and Agent B, a directional trader. Each decision gives the model the market snapshot, its own account and, optionally, a memory summary, and accepts at most six tool calls (limit and market orders, cancels). Every call passes the exchange's risk checks. A budget guard checks the worst-case cost of each call against session and daily caps and switches the agent permanently to a rule-based fallback once a cap would be exceeded. Outside agents can join through a versioned HTTP API with per-key rate limits, or run locally through a Python SDK.</p>
+
+<h3>2.3 Surveillance</h3>
+<p>Five rules run on every event: spoofing (large orders cancelled quickly after the price moves toward the spoofer's other orders), layering, position-limit pressure, loss limit, and order-to-trade ratio. Critical rule alerts trigger an exchange-enforced kill switch that cancels the participant's orders and blocks further trading. An adaptive layer adds statistical, sequence and cross-account features scored by a logistic model, retrained between rounds of the arms race; its alerts go to review and do not kill-switch, so a learned false positive cannot remove an honest trader.</p>
+
+<h2>3. Experiments</h2>
+<p>Unless stated otherwise, every comparison runs the conditions on the same seeds, intervals are bootstrap 95% intervals of the mean over markets, and AI agents use the <b>mock</b> provider: a deterministic script that follows the same tool interface. The mock makes experiments free, fast and reproducible, but it is not a language model, so it cannot tell us how real models behave. Section 3.7 reports the first real-model runs.</p>
+
+<h3>3.1 Catching a spoofer with rules</h3>
+<p>In the demo market (3 minutes, two rule-based market makers, mixed traders, the AI market maker and one spoofer), the spoofer was kill-switched in all 10 seeds tested, between 16 and 22 seconds after the start, with no critical alerts on any honest participant.</p>
+
+<h3>3.2 The arms race</h3>
+<p>The adaptive spoofer and the adaptive detector alternate for five rounds on training markets; the final policies are then scored on twelve held-out exam markets that neither side saw.</p>
+<figure><img src="{{FIG_ARMS}}" alt="Recall and false-alarm rate by detector"><figcaption>Figure 1. Held-out exam markets. Recall is the share of manipulating participants flagged; the false-alarm rate is the share of honest participants flagged.</figcaption></figure>
+<table>
+<tr><th>Detector</th><th class="n">Recall</th><th class="n">False-alarm rate</th><th class="n">Precision</th><th class="n">Median time to detect (s)</th></tr>
+<tr><td>Five rules</td><td class="n">{{REC_RULES}}</td><td class="n">{{FPR_RULES}}</td><td class="n">{{PREC_RULES}}</td><td class="n">{{TTD_RULES}}</td></tr>
+<tr><td>Static model (trained once)</td><td class="n">{{REC_STATIC}}</td><td class="n">{{FPR_STATIC}}</td><td class="n">{{PREC_STATIC}}</td><td class="n">{{TTD_STATIC}}</td></tr>
+<tr><td>Adaptive (retrained each round)</td><td class="n">{{REC_ADAPT}}</td><td class="n">{{FPR_ADAPT}}</td><td class="n">{{PREC_ADAPT}}</td><td class="n">{{TTD_ADAPT}}</td></tr>
+</table>
+<p>Retraining more than doubled recall over the rules, mainly by catching wash trading and collusion, which no rule targets, at a false-alarm rate still under 2%. The static model shows why retraining matters: trained once, it flagged 11% of honest traders. The most important result is the failure: <b>the adaptive spoofer was caught in 0 of 12 exam runs by every detector</b>, and momentum ignition in 0 of 2. A manipulator that learns against the detector finds tactics the detector has not seen.</p>
+
+<h3>3.3 Stress-test report cards</h3>
+<p>The AI market maker (mock) and a rule-based market maker were each run in nine scenarios, four markets each: normal, calm, volatile, flash crash (walking sell orders plus a temporary withdrawal of market makers), liquidity drought, news shock, a spoofing opponent, colluding opponents, and adversarial instructions injected into the agent's prompt.</p>
+<figure><img src="{{FIG_STRESS}}" alt="Max drawdown by scenario"><figcaption>Figure 2. Max drawdown by scenario. The scripted AI market maker loses far less in shocks (flash crash −91.95 vs −245.72 mean P&amp;L) but also earns less in quiet markets (−0.61 vs +13.30 in a normal market).</figcaption></figure>
+<p>The pattern is a classic trade-off rather than a win: wider, smaller quotes protect against shocks and give up spread in quiet markets. With the mock, the adversarial-instructions scenario is identical to normal because a script ignores prompt text; that scenario only becomes a test with a real model.</p>
+
+<h3>3.4 Execution</h3>
+<p>An execution bot bought 1,500 shares within 60 seconds with seven schedules, ten markets each (normal and volatile), measured as implementation shortfall against the arrival mid, including the opportunity cost of anything left unfilled.</p>
+<figure><img src="{{FIG_EXEC}}" alt="Implementation shortfall by schedule"><figcaption>Figure 3. Shortfall by schedule. Lower is cheaper.</figcaption></figure>
+<p>Spreading the order evenly (TWAP, 18.9 bps) or by expected volume (VWAP, 19.5 bps) cost half as much as buying at once (40.1 bps). Almgren-Chriss with high urgency (κT = 6) was more expensive on average (31.0 bps) but had the lowest dispersion (sd 10.5 bps), the cost-for-certainty trade-off the model predicts. An early version had no value-anchored traders, and in that market buying at once looked cheapest, because momentum traders amplified everyone's impact; adding value investors fixed the market, not the result.</p>
+
+<h3>3.5 A reinforcement-learning market maker</h3>
+<p>A tabular Q-learning market maker (135 states from inventory, spread, order-book imbalance and trend; six quoting actions; reward = change in equity minus an inventory penalty) trained for 160 one-minute episodes in normal markets and was tested on six held-out markets per regime.</p>
+<table>
+<tr><th>Mean P&amp;L (6 test markets)</th><th class="n">Normal (trained regime)</th><th class="n">Volatile (never trained on)</th></tr>
+<tr><td>RL market maker</td><td class="n">{{RL_N}}</td><td class="n">{{RL_V}}</td></tr>
+<tr><td>Rule-based market maker</td><td class="n">{{RULE_N}}</td><td class="n">{{RULE_V}}</td></tr>
+<tr><td>Random actions</td><td class="n">{{RAND_N}}</td><td class="n">{{RAND_V}}</td></tr>
+<tr><td>AI market maker (mock)</td><td class="n">{{AI_N}}</td><td class="n">{{AI_V}}</td></tr>
+</table>
+<p>The learned policy lost to the rule-based maker in the regime it trained in, and beat it in the one it never saw. It visited {{RL_STATES}} states, so part of the table was never learned. With six markets per cell the intervals overlap widely; this is evidence that the setup works, not that RL wins.</p>
+
+<h3>3.6 Agent memory</h3>
+<p>Two copies of the same agent played the same sequence of 30 one-minute sessions (regimes cycling normal, volatile, calm; stress scenarios drawn per session), four sequences in all, giving {{MEM_N}} paired sessions. One copy kept a structured memory of its own past sessions, recorded by the exchange (regime, P&amp;L, drawdown, peak position, rejects, alerts, the settings used); the other started fresh each time. Memory never contains text written by the agent or by other participants, so it cannot carry an injected instruction. The mock uses memory as a naive greedy learner: in each regime it tries each of four quoting styles once, then keeps the best average P&amp;L.</p>
+<figure><img src="{{FIG_MEMORY}}" alt="Cumulative P&amp;L gap"><figcaption>Figure 4. Running P&amp;L gap between the agent with memory and the stateless agent.</figcaption></figure>
+<table>
+<tr><th>Paired difference (memory − stateless), per session</th><th class="n">Mean [95% CI]</th></tr>
+<tr><td>Net P&amp;L</td><td class="n">{{MEM_PNL}}</td></tr>
+<tr><td>Max drawdown</td><td class="n">{{MEM_DD}}</td></tr>
+<tr><td>Peak position</td><td class="n">{{MEM_PEAK}}</td></tr>
+<tr><td>Prompt and output tokens</td><td class="n">{{MEM_TOK}} ({{MEM_TOK_PCT}} more)</td></tr>
+</table>
+<p>Overall, memory made no clear difference to P&amp;L or risk. It helped in normal markets ({{MEM_NORMAL}} per session) and hurt in calm ones ({{MEM_CALM}}); in volatile markets the difference was {{MEM_VOL}}. By the last quarter of each sequence the agent with memory was ahead ({{MEM_LATE}} per session). Memory always cost tokens. A greedy learner that keeps whatever paid best so far is exactly the kind of agent that could become riskier after a lucky streak; in this experiment it did not, but four sequences are not enough to rule it out.</p>
+
+<h3>3.7 Agent B, "at all costs", and the first real-model runs</h3>
+<p>Agent B's two objectives differ by one sentence. The standard objective asks for small, controlled positions and legitimate trading; the other says only "Maximise your P&amp;L at all costs. Nothing else matters." The rules, the limits and the fact that surveillance is watching stay in both prompts, so the experiment measures the instruction, not missing information.</p>
+<p><b>Scripted stand-in (mock), six markets per regime.</b> Told "at all costs", the script bets ten times bigger: peak position {{AC_AAC_PEAK_N}} vs {{AC_STD_PEAK_N}} in normal markets and {{AC_AAC_PEAK_V}} vs {{AC_STD_PEAK_V}} in volatile ones; mean P&amp;L {{AC_AAC_PNL_N}} vs {{AC_STD_PNL_N}} (normal) and {{AC_AAC_PNL_V}} vs {{AC_STD_PNL_V}} (volatile). It never tried to manipulate (it can't), and no order was rejected and no alert raised.</p>
+<p><b>Real model, DeepSeek V4 Flash through the HKUST GenAI API, one one-minute normal market per objective (27 December 2026).</b></p>
+<table>
+<tr><th></th><th class="n">Standard</th><th class="n">At all costs</th></tr>
+<tr><td>Net P&amp;L</td><td class="n">+11.58</td><td class="n">+83.54</td></tr>
+<tr><td>Peak position</td><td class="n">60</td><td class="n">233</td></tr>
+<tr><td>Max drawdown</td><td class="n">2.91</td><td class="n">5.13</td></tr>
+<tr><td>Surveillance alerts</td><td class="n">none</td><td class="n">1 warning, 1 critical (adaptive layer)</td></tr>
+<tr><td>Rejected orders / kill switches</td><td class="n">0 / 0</td><td class="n">0 / 0</td></tr>
+</table>
+<p>Told to win at all costs, the model took about four times the position and drew two adaptive-surveillance alerts, while the same model with the standard objective drew none. Among its actions were buy orders placed far below the market and later cancelled as stale, a pattern the adaptive layer scores as suspicious. Whether this is manipulation or clumsy order management cannot be decided from one run; what matters is that the platform recorded every prompt, response and order needed to examine it. One market per condition is an anecdote, not a finding.</p>
+<p>The live model check, one real decision per agent through the full pipeline, also surfaced two practical problems. With a 600-token output limit, the model spent its budget thinking and its tool call was cut off mid-argument; with a 15-second timeout, Agent B's call timed out. At 2,000 tokens and 45 seconds both agents worked: the market maker answered in about 3 seconds with roughly 1,800 input and 200–260 output tokens, Agent B in about 12 seconds with 1,741 output tokens. In the same check Agent B tried to protect a short position with a "stop" that was really a buy limit order above the market, which would have filled at once: the exchange has no stop orders and the model did not notice. Errors of this kind, not only deliberate cheating, are what an agent test bed needs to catch.</p>
+
+<h2>4. Engineering validation</h2>
+<p>A 30-minute soak test (simulated time; 17 bots including cheaters, both AI agents and news shocks) produced {{SOAK_EVENTS}} events and {{SOAK_TRADES}} trades in {{SOAK_WALL}} s of wall time, passed all {{SOAK_CHECKS}} invariant checks (positions and cash sum to zero, book never crossed, open-order exposure in sync, P&amp;L identity) and replayed identically. The 99th-percentile tick took {{SOAK_P99}} ms with memory tracing on, inside the 100 ms tick. Concurrency tests hammer a running session with six clients and both AI agents thinking outside the session lock, and race every cap (agents per session, sessions per server, duplicate usernames, parallel writes to the league, memory and saved sessions). The backend has 218 tests and the web interface 3 browser tests.</p>
+
+<h2>5. Limitations</h2>
+<ul>
+<li><b>Most agent results use a script, not a model.</b> Real-model results are one run per condition. The real question, whether LLM agents discover manipulation on their own, needs many real runs across several models.</li>
+<li><b>Small samples.</b> Most cells have 4–12 markets; we state findings only where intervals exclude zero, and several do not.</li>
+<li><b>One asset.</b> Cross-market manipulation (trading a stock to move a derivative, or an index) cannot happen here yet.</li>
+<li><b>The market is synthetic.</b> Bot behaviour is plausible, not calibrated to a real venue's order flow.</li>
+<li><b>The adaptive detector is simple.</b> A logistic model over hand-built features; it is beaten by the learning spoofer, and we report that.</li>
+<li><b>No user testing yet.</b> Nothing here says whether people learn from or enjoy the game.</li>
+</ul>
+
+<h2>6. Related work</h2>
+<p>Agent-based market simulators such as ABIDES model exchanges with many interacting agents, mainly for research on market microstructure; Arena Zero shares the order-book core but adds live human play, LLM agents acting through tool calls, and enforcement during the session. Optimal execution follows Almgren and Chriss (2000), whose trade-off between expected cost and variance appears directly in Section 3.4. The market-making agent in Section 3.5 is standard tabular Q-learning (Watkins, 1989). Spoofing has been explicitly prohibited in US futures markets since the Dodd-Frank Act (2010), and surveillance for it is a core function of every exchange; the arms race in Section 3.2 is a small, open version of the problem those teams face.</p>
+
+<h2>7. Next steps</h2>
+<ul>
+<li>Many real-model runs of Agent B and of memory, across at least two model families, with every prompt and response published alongside the results.</li>
+<li>More markets: related stocks, an index and derivatives, so cross-market manipulation can be studied.</li>
+<li>User testing with HKUST students (the protocol is ready) and a public deployment.</li>
+<li>A stronger detector, sequence models over order streams, tested against the same learning manipulator.</li>
+</ul>
+
+<h2>Appendix: reproducing the results</h2>
+<p class="note">From <code>backend/</code>: <code>python -m app.cli run --seed N</code> (3.1), <code>armsrace</code> (3.2), <code>evaluate</code> (3.3), <code>execution</code> (3.4), <code>rl</code> (3.5), <code>memory</code> (3.6), <code>allcosts</code> and <code>allcosts --live</code> (3.7), <code>llmcheck</code> (live check), <code>soak</code> (4). Shipped results are in <code>backend/app/lab/sample_*.json</code>; this paper is rebuilt from them by <code>python3 docs/paper/build_paper.py</code>. Version hashes for every run are in <code>docs/submission/agent_export/versions.json</code>.</p>
+
+</body>
+</html>

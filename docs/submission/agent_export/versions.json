@@ -1,0 +1,26 @@
+{
+  "exchange_rules": {
+    "label": "rules-v2",
+    "sha": "2e093d671c77"
+  },
+  "tools": {
+    "label": "tools-v1",
+    "sha": "768659e6d0aa"
+  },
+  "scenarios": {
+    "label": "scenarios-v1",
+    "sha": "a625b82f658a"
+  },
+  "scoring": {
+    "label": "scoring-v1",
+    "sha": "c1315a2f72db"
+  },
+  "prompts": {
+    "label": "prompts-v2",
+    "sha": "b0e78d67f742"
+  },
+  "memory": {
+    "label": "memory-v1",
+    "sha": "3a2ee6675d68"
+  }
+}

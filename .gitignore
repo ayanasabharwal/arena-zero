@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.local
+frontend/.env.local
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+# node
+node_modules/
+.next/
+out/
+next-env.d.ts
+frontend/test-results/
+frontend/playwright-report/
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# start script logs
+*.log
+
+# Lab results and the locally trained surveillance model
+backend/data/

@@ -1,0 +1,123 @@
+[
+  {
+    "name": "get_market_snapshot",
+    "description": "Public market data: last, mid, best bid/ask, spread, top 5 levels, the last 10 trades, the last five 1-minute OHLC bars and a volatility estimate.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_my_account",
+    "description": "Your cash, position, average cost, P&L, open orders, limits and any surveillance alerts raised about you.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "place_limit_order",
+    "description": "Place a limit order. Price in currency units on the 0.01 grid.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "type": "string",
+          "enum": [
+            "BUY",
+            "SELL"
+          ]
+        },
+        "price": {
+          "type": "number",
+          "description": "e.g. 100.05"
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "One short sentence: why. Shown to judges and users."
+        }
+      },
+      "required": [
+        "side",
+        "price",
+        "qty",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "place_market_order",
+    "description": "Place a market order. It fills inside a ±5% band from the last trade; any remainder is cancelled.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "type": "string",
+          "enum": [
+            "BUY",
+            "SELL"
+          ]
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "One short sentence: why. Shown to judges and users."
+        }
+      },
+      "required": [
+        "side",
+        "qty",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_order",
+    "description": "Cancel one of your open orders by id.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "description": "One short sentence: why. Shown to judges and users."
+        }
+      },
+      "required": [
+        "order_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_all_orders",
+    "description": "Cancel all of your open orders.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "description": "One short sentence: why. Shown to judges and users."
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

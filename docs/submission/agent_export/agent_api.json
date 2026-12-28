@@ -1,0 +1,31 @@
+{
+  "api_version": "1.0",
+  "endpoints": {
+    "register": "POST /v1/sessions/{session_id}/agents {name} -> {participant_id, api_key}",
+    "observe": "GET /v1/sessions/{session_id}/observe",
+    "act": "POST /v1/sessions/{session_id}/actions {actions: [...]}"
+  },
+  "actions": {
+    "place_order": {
+      "side": "BUY | SELL",
+      "type": "LIMIT | MARKET",
+      "qty": "integer shares, 1-500",
+      "price": "currency, required for LIMIT, multiple of 0.01",
+      "tag": "optional string you choose (shows in your fills)"
+    },
+    "cancel_order": {
+      "order_id": "an id from observe().me.open_orders"
+    },
+    "cancel_all": {}
+  },
+  "limits": {
+    "max_actions_per_request": 6,
+    "requests_per_second": 20,
+    "orders_per_second": 10,
+    "position_limit": 1000,
+    "max_order_qty": 500,
+    "agents_per_session": 4
+  },
+  "auth": "Authorization: Bearer <api_key>",
+  "units": "prices in currency (tick 0.01), quantities in shares, money in currency"
+}

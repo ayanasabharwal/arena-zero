@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "sim_minutes": 30.0,
+ "wall_s": 119.25,
+ "speedup": 15.1,
+ "ticks": 18000,
+ "tick_ms": {
+  "p50": 3.83,
+  "p99": 69.814,
+  "max": 109.606
+ },
+ "events": 239812,
+ "trades": 32214,
+ "participants": 21,
+ "alerts": 250,
+ "killed": [
+  "spoofer-1"
+ ],
+ "agent_decisions": 450,
+ "model_call_records": 450,
+ "invariant_checks": 180,
+ "violations": [],
+ "replay_ok": true,
+ "replay_detail": null,
+ "python_memory_mb": {
+  "peak": 164.9,
+  "at_10pct": 19.9,
+  "at_end": 164.9
+ },
+ "memory_per_1k_events_kb": 671.9
+}

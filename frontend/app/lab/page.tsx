@@ -1,0 +1,76 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { AllCostsTab } from "@/components/lab/AllCostsTab";
+import { ArmsRaceTab } from "@/components/lab/ArmsRaceTab";
+import { EvaluateTab } from "@/components/lab/EvaluateTab";
+import { ExecutionTab } from "@/components/lab/ExecutionTab";
+import { MemoryTab } from "@/components/lab/MemoryTab";
+import { RLTab } from "@/components/lab/RLTab";
+
+const TABS = [
+  { id: "armsrace", label: "Arms race" },
+  { id: "report", label: "Agent report card" },
+  { id: "execution", label: "Execution lab" },
+  { id: "rl", label: "RL market maker" },
+  { id: "allcosts", label: "Agent B: at all costs" },
+  { id: "memory", label: "Agent memory" },
+] as const;
+type TabId = (typeof TABS)[number]["id"];
+
+export default function Lab() {
+  const [tab, setTab] = useState<TabId>("armsrace");
+
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t && TABS.some((x) => x.id === t)) setTab(t as TabId);
+  }, []);
+
+  const choose = (t: TabId) => {
+    setTab(t);
+    window.history.replaceState(null, "", `/lab?tab=${t}`);
+  };
+
+  return (
+    <main className="mx-auto max-w-7xl px-8 py-8">
+      <div className="flex items-center justify-between">
+        <Link href="/" className="text-sm font-black tracking-tight text-ink-100">
+          ARENA<span className="text-buy">ZERO</span>{" "}
+          <span className="font-semibold text-ink-400">LABS</span>
+        </Link>
+        <div className="flex gap-4 text-sm">
+          <Link href="/new" className="text-ink-400 hover:text-ink-200">
+            New session
+          </Link>
+          <Link href="/" className="text-ink-400 hover:text-ink-200">
+            ← Home
+          </Link>
+        </div>
+      </div>
+      <nav className="mt-5 flex gap-1 border-b border-ink-700">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => choose(t.id)}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm ${
+              tab === t.id
+                ? "border-buy font-semibold text-ink-100"
+                : "border-transparent text-ink-400 hover:text-ink-200"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+      {tab === "armsrace" && <ArmsRaceTab />}
+      {tab === "report" && <EvaluateTab />}
+      {tab === "execution" && <ExecutionTab />}
+      {tab === "rl" && <RLTab />}
+      {tab === "allcosts" && <AllCostsTab />}
+      {tab === "memory" && <MemoryTab />}
+    </main>
+  );
+}

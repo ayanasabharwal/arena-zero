@@ -1,0 +1,95 @@
+"use client";
+
+import { botLabel, fmtInt, fmtSigned, pnlClass } from "@/lib/format";
+import type { LeaderboardRow } from "@/lib/types";
+
+/** All participants ranked by total P&L. Bots are labelled by type. */
+export function Leaderboard({
+  rows,
+  me,
+  onResetKill,
+}: {
+  rows: LeaderboardRow[];
+  me: string | undefined;
+  onResetKill?: (participantId: string) => void;
+}) {
+  return (
+    <table className="w-full font-mono text-[12px] tabular-nums">
+      <thead className="sticky top-0 bg-ink-900 text-[11px] uppercase text-ink-400">
+        <tr>
+          <th className="w-8 py-1 text-left font-normal">#</th>
+          <th className="py-1 text-left font-normal">Participant</th>
+          <th className="py-1 text-left font-normal">Type</th>
+          <th className="py-1 text-right font-normal">Position</th>
+          <th className="py-1 text-right font-normal">Realised</th>
+          <th className="py-1 text-right font-normal">Unrealised</th>
+          <th className="py-1 text-right font-normal">Total P&amp;L</th>
+          <th className="py-1 text-right font-normal">Fills</th>
+          <th className="py-1 text-right font-normal">Alerts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr
+            key={r.participant_id}
+            className={`border-t border-ink-800 ${r.participant_id === me ? "bg-ink-800" : ""}`}
+          >
+            <td className="py-1 text-ink-400">{r.rank}</td>
+            <td className="py-1 text-ink-100">
+              {r.display_name}
+              {r.participant_id === me && <span className="ml-2 text-[10px] text-alert">YOU</span>}
+              {r.kill_switched && (
+                <span className="ml-2 rounded bg-sell/20 px-1 text-[10px] text-sell">KILLED</span>
+              )}
+              {r.kill_switched && onResetKill && (
+                <button
+                  type="button"
+                  onClick={() => onResetKill(r.participant_id)}
+                  title="Admin: lift the kill switch"
+                  className="ml-2 rounded bg-ink-700 px-1.5 text-[10px] text-ink-200 hover:bg-ink-600"
+                >
+                  reset
+                </button>
+              )}
+            </td>
+            <td className="py-1 text-ink-300">
+              {r.kind === "llm" ? (
+                <>
+                  <span className="mr-1 rounded bg-buy/20 px-1 text-[10px] font-bold text-buy">
+                    AI
+                  </span>
+                  {botLabel(r.bot_type)}
+                </>
+              ) : r.kind === "human" ? (
+                "Human"
+              ) : r.kind === "agent" ? (
+                <>
+                  <span className="mr-1 rounded bg-alert/20 px-1 text-[10px] font-bold text-alert">
+                    API
+                  </span>
+                  Outside agent
+                </>
+              ) : (
+                `Bot · ${botLabel(r.bot_type)}`
+              )}
+            </td>
+            <td className="py-1 text-right text-ink-100">{fmtInt(r.position)}</td>
+            <td className={`py-1 text-right ${pnlClass(r.realised_pnl)}`}>
+              {fmtSigned(r.realised_pnl)}
+            </td>
+            <td className={`py-1 text-right ${pnlClass(r.unrealised_pnl)}`}>
+              {fmtSigned(r.unrealised_pnl)}
+            </td>
+            <td className={`py-1 text-right font-semibold ${pnlClass(r.total_pnl)}`}>
+              {fmtSigned(r.total_pnl)}
+            </td>
+            <td className="py-1 text-right text-ink-200">{fmtInt(r.fills)}</td>
+            <td className={`py-1 text-right ${r.alerts ? "text-alert" : "text-ink-500"}`}>
+              {r.alerts}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

@@ -1,0 +1,25 @@
+[project]
+name = "arena-zero-backend"
+version = "0.3.0"
+description = "Arena Zero: a simulated exchange where humans and AI agents trade, with surveillance."
+readme = "../README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ayana Sabharwal" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: benchmark and long-running tests (deselect with -m 'not slow')"]
+addopts = "-q"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF012"]

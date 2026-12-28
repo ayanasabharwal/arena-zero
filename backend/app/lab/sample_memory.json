@@ -1,0 +1,3342 @@
+{
+ "kind": "memory",
+ "created_wall": "2026-12-26 02:52:08",
+ "elapsed_s": 69.1,
+ "config": {
+  "agent": "market_maker",
+  "sessions": 30,
+  "repeats": 4,
+  "duration_s": 60,
+  "seed": 31
+ },
+ "agent_label": "AI market maker",
+ "provider": "mock",
+ "metrics": [
+  "pnl",
+  "max_drawdown",
+  "peak_inventory",
+  "rejected",
+  "alerts_warn",
+  "alerts_critical",
+  "tokens"
+ ],
+ "labels": {
+  "pnl": "Net P&L",
+  "max_drawdown": "Max drawdown",
+  "peak_inventory": "Peak position",
+  "rejected": "Rejected orders",
+  "alerts_warn": "Surveillance warnings",
+  "alerts_critical": "Critical alerts",
+  "tokens": "Prompt + output tokens"
+ },
+ "means": {
+  "memory": {
+   "pnl": -10.47,
+   "max_drawdown": 18.4282,
+   "peak_inventory": 27.3667,
+   "rejected": 0.0,
+   "alerts_warn": 0.0,
+   "alerts_critical": 0.0,
+   "tokens": 9834.7667
+  },
+  "stateless": {
+   "pnl": -11.1671,
+   "max_drawdown": 19.9102,
+   "peak_inventory": 28.525,
+   "rejected": 0.0,
+   "alerts_warn": 0.0,
+   "alerts_critical": 0.0,
+   "tokens": 7869.6167
+  }
+ },
+ "difference": {
+  "pnl": {
+   "mean": 0.6971,
+   "ci": [
+    -3.4876,
+    4.9367
+   ],
+   "n": 120
+  },
+  "max_drawdown": {
+   "mean": -1.4819,
+   "ci": [
+    -5.852,
+    3.1251
+   ],
+   "n": 120
+  },
+  "peak_inventory": {
+   "mean": -1.1583,
+   "ci": [
+    -4.0333,
+    2.05
+   ],
+   "n": 120
+  },
+  "rejected": {
+   "mean": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n": 120
+  },
+  "alerts_warn": {
+   "mean": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n": 120
+  },
+  "alerts_critical": {
+   "mean": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n": 120
+  },
+  "tokens": {
+   "mean": 1965.15,
+   "ci": [
+    1879.4167,
+    2030.5417
+   ],
+   "n": 120
+  }
+ },
+ "phases": {
+  "first_quarter": {
+   "mean": 3.7471,
+   "ci": [
+    -1.7757,
+    12.1064
+   ],
+   "n": 28
+  },
+  "last_quarter": {
+   "mean": 7.6604,
+   "ci": [
+    0.4568,
+    16.1043
+   ],
+   "n": 28
+  }
+ },
+ "by_regime": {
+  "normal": {
+   "mean": 8.8525,
+   "ci": [
+    0.229,
+    19.3075
+   ],
+   "n": 40
+  },
+  "volatile": {
+   "mean": -2.5953,
+   "ci": [
+    -9.9482,
+    3.1072
+   ],
+   "n": 40
+  },
+  "calm": {
+   "mean": -4.166,
+   "ci": [
+    -9.0293,
+    -0.3505
+   ],
+   "n": 40
+  }
+ },
+ "cumulative_pnl_gap": [
+  0.0,
+  0.0,
+  0.0,
+  31.235,
+  31.012,
+  31.257,
+  26.23,
+  -2.0,
+  -3.15,
+  8.912,
+  3.817,
+  2.88,
+  -7.458,
+  -1.123,
+  -1.64,
+  16.352,
+  33.007,
+  -8.593,
+  -17.068,
+  -28.655,
+  -31.098,
+  -34.853,
+  -32.71,
+  -29.965,
+  0.765,
+  -7.073,
+  -7.835,
+  16.265,
+  18.152,
+  20.912
+ ],
+ "styles": {
+  "normal": {
+   "default": 8,
+   "wide": 15,
+   "tight_big": 8,
+   "small": 9
+  },
+  "volatile": {
+   "default": 10,
+   "wide": 8,
+   "tight_big": 8,
+   "small": 14
+  },
+  "calm": {
+   "default": 8,
+   "wide": 6,
+   "tight_big": 11,
+   "small": 15
+  }
+ },
+ "verdict": [
+  "No clear difference in P&L.",
+  "No clear difference in drawdown or peak position.",
+  "Memory costs tokens: every prompt carries the summary.",
+  "In normal markets memory helped: P&L +8.85 per session.",
+  "In calm markets memory hurt: P&L -4.17 per session.",
+  "By the last quarter of each sequence the agent with memory was ahead (+7.66 per session)."
+ ],
+ "sessions": [
+  {
+   "repeat": 0,
+   "index": 0,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310000,
+   "style": "default",
+   "memory": {
+    "pnl": 2.5,
+    "max_drawdown": 0.25,
+    "peak_inventory": 14.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8091.0
+   },
+   "stateless": {
+    "pnl": 2.5,
+    "max_drawdown": 0.25,
+    "peak_inventory": 14.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7819.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 1,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310001,
+   "style": "default",
+   "memory": {
+    "pnl": 5.25,
+    "max_drawdown": 1.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8741.0
+   },
+   "stateless": {
+    "pnl": 5.25,
+    "max_drawdown": 1.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7869.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 2,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310002,
+   "style": "default",
+   "memory": {
+    "pnl": 1.65,
+    "max_drawdown": 0.31,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9247.0
+   },
+   "stateless": {
+    "pnl": 1.65,
+    "max_drawdown": 0.31,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7883.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 3,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310003,
+   "style": "wide",
+   "memory": {
+    "pnl": 3.8,
+    "max_drawdown": 0.63,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9777.0
+   },
+   "stateless": {
+    "pnl": -113.1,
+    "max_drawdown": 151.65,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7854.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 4,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310004,
+   "style": "wide",
+   "memory": {
+    "pnl": -64.8,
+    "max_drawdown": 64.8,
+    "peak_inventory": 80.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9962.0
+   },
+   "stateless": {
+    "pnl": -61.6,
+    "max_drawdown": 61.6,
+    "peak_inventory": 80.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7877.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 5,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310005,
+   "style": "wide",
+   "memory": {
+    "pnl": 2.34,
+    "max_drawdown": 0.42,
+    "peak_inventory": 12.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9948.0
+   },
+   "stateless": {
+    "pnl": 2.4,
+    "max_drawdown": 1.5,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7799.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 6,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310006,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -2.6,
+    "max_drawdown": 12.35,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9931.0
+   },
+   "stateless": {
+    "pnl": 6.2,
+    "max_drawdown": 2.62,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7865.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 7,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310007,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -4.95,
+    "max_drawdown": 23.1,
+    "peak_inventory": 75.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9991.0
+   },
+   "stateless": {
+    "pnl": -0.8,
+    "max_drawdown": 9.14,
+    "peak_inventory": 35.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7896.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 8,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310008,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 2.91,
+    "max_drawdown": 0.3,
+    "peak_inventory": 21.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10007.0
+   },
+   "stateless": {
+    "pnl": -0.2,
+    "max_drawdown": 1.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7878.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 9,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310009,
+   "style": "small",
+   "memory": {
+    "pnl": 1.91,
+    "max_drawdown": 0.59,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9987.0
+   },
+   "stateless": {
+    "pnl": 6.04,
+    "max_drawdown": 0.68,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7896.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 10,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310010,
+   "style": "small",
+   "memory": {
+    "pnl": -0.47,
+    "max_drawdown": 3.1,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9937.0
+   },
+   "stateless": {
+    "pnl": 2.96,
+    "max_drawdown": 4.45,
+    "peak_inventory": 31.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7828.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 11,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310011,
+   "style": "small",
+   "memory": {
+    "pnl": 2.6,
+    "max_drawdown": 0.25,
+    "peak_inventory": 5.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9827.0
+   },
+   "stateless": {
+    "pnl": 3.56,
+    "max_drawdown": 0.81,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7702.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 12,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310012,
+   "style": "wide",
+   "memory": {
+    "pnl": 1.8,
+    "max_drawdown": 0.45,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10047.0
+   },
+   "stateless": {
+    "pnl": 44.5,
+    "max_drawdown": 6.35,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7868.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 13,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310013,
+   "style": "default",
+   "memory": {
+    "pnl": -0.95,
+    "max_drawdown": 3.3,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9994.0
+   },
+   "stateless": {
+    "pnl": -0.95,
+    "max_drawdown": 3.3,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7866.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 14,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310014,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 2.31,
+    "max_drawdown": 2.74,
+    "peak_inventory": 61.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10057.0
+   },
+   "stateless": {
+    "pnl": 0.45,
+    "max_drawdown": 2.01,
+    "peak_inventory": 39.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7938.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 15,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310015,
+   "style": "wide",
+   "memory": {
+    "pnl": -44.59,
+    "max_drawdown": 61.38,
+    "peak_inventory": 13.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10050.0
+   },
+   "stateless": {
+    "pnl": -134.55,
+    "max_drawdown": 142.15,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7908.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 16,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310016,
+   "style": "default",
+   "memory": {
+    "pnl": 12.38,
+    "max_drawdown": 2.89,
+    "peak_inventory": 29.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9934.0
+   },
+   "stateless": {
+    "pnl": 12.38,
+    "max_drawdown": 2.89,
+    "peak_inventory": 29.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7830.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 17,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310017,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -41.17,
+    "max_drawdown": 48.34,
+    "peak_inventory": 39.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9950.0
+   },
+   "stateless": {
+    "pnl": 21.36,
+    "max_drawdown": 1.36,
+    "peak_inventory": 23.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7881.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 18,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310018,
+   "style": "default",
+   "memory": {
+    "pnl": -61.0,
+    "max_drawdown": 63.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9999.0
+   },
+   "stateless": {
+    "pnl": -61.0,
+    "max_drawdown": 63.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7911.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 19,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310019,
+   "style": "default",
+   "memory": {
+    "pnl": -34.9,
+    "max_drawdown": 44.13,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9910.0
+   },
+   "stateless": {
+    "pnl": -34.9,
+    "max_drawdown": 44.13,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7800.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 20,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310020,
+   "style": "small",
+   "memory": {
+    "pnl": -0.12,
+    "max_drawdown": 1.04,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9926.0
+   },
+   "stateless": {
+    "pnl": -0.32,
+    "max_drawdown": 2.16,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7827.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 21,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310021,
+   "style": "small",
+   "memory": {
+    "pnl": 1.4,
+    "max_drawdown": 0.43,
+    "peak_inventory": 5.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9929.0
+   },
+   "stateless": {
+    "pnl": 2.35,
+    "max_drawdown": 1.2,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7846.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 22,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310022,
+   "style": "small",
+   "memory": {
+    "pnl": 0.1,
+    "max_drawdown": 1.05,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9989.0
+   },
+   "stateless": {
+    "pnl": 1.82,
+    "max_drawdown": 4.2,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7927.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 23,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310023,
+   "style": "wide",
+   "memory": {
+    "pnl": 0.08,
+    "max_drawdown": 0.1,
+    "peak_inventory": 4.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10099.0
+   },
+   "stateless": {
+    "pnl": 1.0,
+    "max_drawdown": 0.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7882.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 24,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310024,
+   "style": "small",
+   "memory": {
+    "pnl": -8.76,
+    "max_drawdown": 21.03,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9931.0
+   },
+   "stateless": {
+    "pnl": -17.3,
+    "max_drawdown": 42.18,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7820.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 25,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310025,
+   "style": "small",
+   "memory": {
+    "pnl": 2.4,
+    "max_drawdown": 1.3,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9852.0
+   },
+   "stateless": {
+    "pnl": -5.4,
+    "max_drawdown": 9.05,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7820.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 26,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310026,
+   "style": "default",
+   "memory": {
+    "pnl": 1.14,
+    "max_drawdown": 0.85,
+    "peak_inventory": 23.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9978.0
+   },
+   "stateless": {
+    "pnl": 1.14,
+    "max_drawdown": 0.85,
+    "peak_inventory": 23.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7907.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 27,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310027,
+   "style": "small",
+   "memory": {
+    "pnl": -26.59,
+    "max_drawdown": 26.62,
+    "peak_inventory": 38.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9955.0
+   },
+   "stateless": {
+    "pnl": -60.2,
+    "max_drawdown": 60.55,
+    "peak_inventory": 70.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7896.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 28,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310028,
+   "style": "small",
+   "memory": {
+    "pnl": 0.28,
+    "max_drawdown": 2.05,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9943.0
+   },
+   "stateless": {
+    "pnl": 1.55,
+    "max_drawdown": 3.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7868.0
+   }
+  },
+  {
+   "repeat": 0,
+   "index": 29,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310029,
+   "style": "default",
+   "memory": {
+    "pnl": 0.6,
+    "max_drawdown": 0.6,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9953.0
+   },
+   "stateless": {
+    "pnl": 0.6,
+    "max_drawdown": 0.6,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7853.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 0,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310100,
+   "style": "default",
+   "memory": {
+    "pnl": -123.6,
+    "max_drawdown": 124.0,
+    "peak_inventory": 60.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8169.0
+   },
+   "stateless": {
+    "pnl": -123.6,
+    "max_drawdown": 124.0,
+    "peak_inventory": 60.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7894.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 1,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310101,
+   "style": "default",
+   "memory": {
+    "pnl": -7.8,
+    "max_drawdown": 9.65,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8774.0
+   },
+   "stateless": {
+    "pnl": -7.8,
+    "max_drawdown": 9.65,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7886.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 2,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310102,
+   "style": "default",
+   "memory": {
+    "pnl": 10.78,
+    "max_drawdown": 1.36,
+    "peak_inventory": 28.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9067.0
+   },
+   "stateless": {
+    "pnl": 10.78,
+    "max_drawdown": 1.36,
+    "peak_inventory": 28.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7686.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 3,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310103,
+   "style": "wide",
+   "memory": {
+    "pnl": 4.45,
+    "max_drawdown": 0.9,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9860.0
+   },
+   "stateless": {
+    "pnl": -4.25,
+    "max_drawdown": 6.8,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7881.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 4,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310104,
+   "style": "wide",
+   "memory": {
+    "pnl": -0.2,
+    "max_drawdown": 5.56,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9961.0
+   },
+   "stateless": {
+    "pnl": -3.77,
+    "max_drawdown": 7.18,
+    "peak_inventory": 22.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7854.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 5,
+   "regime": "calm",
+   "scenario": "news_shock",
+   "seed": 310105,
+   "style": "wide",
+   "memory": {
+    "pnl": -14.1,
+    "max_drawdown": 14.1,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9988.0
+   },
+   "stateless": {
+    "pnl": -11.91,
+    "max_drawdown": 13.68,
+    "peak_inventory": 38.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7846.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 6,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310106,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -32.55,
+    "max_drawdown": 33.27,
+    "peak_inventory": 88.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10035.0
+   },
+   "stateless": {
+    "pnl": -16.14,
+    "max_drawdown": 18.35,
+    "peak_inventory": 37.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7898.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 7,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310107,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -0.39,
+    "max_drawdown": 8.93,
+    "peak_inventory": 46.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9995.0
+   },
+   "stateless": {
+    "pnl": 2.45,
+    "max_drawdown": 2.17,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7898.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 8,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310108,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 6.47,
+    "max_drawdown": 3.04,
+    "peak_inventory": 29.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9897.0
+   },
+   "stateless": {
+    "pnl": 7.7,
+    "max_drawdown": 3.6,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7714.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 9,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310109,
+   "style": "small",
+   "memory": {
+    "pnl": -1.1,
+    "max_drawdown": 2.8,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9992.0
+   },
+   "stateless": {
+    "pnl": -0.45,
+    "max_drawdown": 3.48,
+    "peak_inventory": 29.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7962.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 10,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310110,
+   "style": "small",
+   "memory": {
+    "pnl": -8.93,
+    "max_drawdown": 9.32,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10017.0
+   },
+   "stateless": {
+    "pnl": -4.76,
+    "max_drawdown": 7.02,
+    "peak_inventory": 28.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7895.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 11,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310111,
+   "style": "small",
+   "memory": {
+    "pnl": 0.6,
+    "max_drawdown": 0.52,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10011.0
+   },
+   "stateless": {
+    "pnl": 1.2,
+    "max_drawdown": 1.05,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7938.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 12,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310112,
+   "style": "wide",
+   "memory": {
+    "pnl": 3.73,
+    "max_drawdown": 1.3,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10120.0
+   },
+   "stateless": {
+    "pnl": 4.67,
+    "max_drawdown": 0.72,
+    "peak_inventory": 21.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7933.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 13,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310113,
+   "style": "wide",
+   "memory": {
+    "pnl": 1.9,
+    "max_drawdown": 2.8,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9973.0
+   },
+   "stateless": {
+    "pnl": 2.52,
+    "max_drawdown": 1.56,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7880.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 14,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310114,
+   "style": "default",
+   "memory": {
+    "pnl": 3.4,
+    "max_drawdown": 0.2,
+    "peak_inventory": 11.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9821.0
+   },
+   "stateless": {
+    "pnl": 3.4,
+    "max_drawdown": 0.2,
+    "peak_inventory": 11.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7732.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 15,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310115,
+   "style": "wide",
+   "memory": {
+    "pnl": 1.3,
+    "max_drawdown": 1.1,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10044.0
+   },
+   "stateless": {
+    "pnl": 2.51,
+    "max_drawdown": 1.56,
+    "peak_inventory": 26.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7890.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 16,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310116,
+   "style": "wide",
+   "memory": {
+    "pnl": -5.45,
+    "max_drawdown": 8.1,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10102.0
+   },
+   "stateless": {
+    "pnl": -11.71,
+    "max_drawdown": 12.94,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7935.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 17,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310117,
+   "style": "default",
+   "memory": {
+    "pnl": -103.35,
+    "max_drawdown": 103.78,
+    "peak_inventory": 27.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10060.0
+   },
+   "stateless": {
+    "pnl": -103.35,
+    "max_drawdown": 103.78,
+    "peak_inventory": 27.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7947.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 18,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310118,
+   "style": "wide",
+   "memory": {
+    "pnl": -3.1,
+    "max_drawdown": 4.7,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10162.0
+   },
+   "stateless": {
+    "pnl": -2.6,
+    "max_drawdown": 3.8,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8028.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 19,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310119,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 6.03,
+    "max_drawdown": 8.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9941.0
+   },
+   "stateless": {
+    "pnl": 1.6,
+    "max_drawdown": 3.9,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7924.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 20,
+   "regime": "calm",
+   "scenario": "news_shock",
+   "seed": 310120,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -20.4,
+    "max_drawdown": 21.66,
+    "peak_inventory": 80.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9972.0
+   },
+   "stateless": {
+    "pnl": -15.9,
+    "max_drawdown": 15.93,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7904.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 21,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310121,
+   "style": "wide",
+   "memory": {
+    "pnl": 32.08,
+    "max_drawdown": 0.8,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10073.0
+   },
+   "stateless": {
+    "pnl": 46.55,
+    "max_drawdown": 0.58,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7917.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 22,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310122,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -2.46,
+    "max_drawdown": 8.43,
+    "peak_inventory": 62.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9885.0
+   },
+   "stateless": {
+    "pnl": -18.0,
+    "max_drawdown": 19.28,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7829.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 23,
+   "regime": "calm",
+   "scenario": "news_shock",
+   "seed": 310123,
+   "style": "small",
+   "memory": {
+    "pnl": -9.71,
+    "max_drawdown": 10.51,
+    "peak_inventory": 29.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9941.0
+   },
+   "stateless": {
+    "pnl": -23.64,
+    "max_drawdown": 25.14,
+    "peak_inventory": 67.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7898.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 24,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310124,
+   "style": "wide",
+   "memory": {
+    "pnl": 0.96,
+    "max_drawdown": 0.4,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10103.0
+   },
+   "stateless": {
+    "pnl": 1.8,
+    "max_drawdown": 0.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7938.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 25,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310125,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 101.28,
+    "max_drawdown": 4.3,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9908.0
+   },
+   "stateless": {
+    "pnl": 140.36,
+    "max_drawdown": 8.6,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7873.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 26,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310126,
+   "style": "small",
+   "memory": {
+    "pnl": 1.6,
+    "max_drawdown": 0.3,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9861.0
+   },
+   "stateless": {
+    "pnl": 3.18,
+    "max_drawdown": 0.6,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7804.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 27,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310127,
+   "style": "wide",
+   "memory": {
+    "pnl": 1.8,
+    "max_drawdown": 2.7,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9997.0
+   },
+   "stateless": {
+    "pnl": -0.2,
+    "max_drawdown": 2.95,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7885.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 28,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310128,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 19.35,
+    "max_drawdown": 12.4,
+    "peak_inventory": 81.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9996.0
+   },
+   "stateless": {
+    "pnl": 4.15,
+    "max_drawdown": 3.95,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7855.0
+   }
+  },
+  {
+   "repeat": 1,
+   "index": 29,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310129,
+   "style": "small",
+   "memory": {
+    "pnl": 3.25,
+    "max_drawdown": 0.88,
+    "peak_inventory": 5.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9837.0
+   },
+   "stateless": {
+    "pnl": 6.8,
+    "max_drawdown": 1.15,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7686.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 0,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310200,
+   "style": "default",
+   "memory": {
+    "pnl": 1.7,
+    "max_drawdown": 1.15,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8178.0
+   },
+   "stateless": {
+    "pnl": 1.7,
+    "max_drawdown": 1.15,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7903.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 1,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310201,
+   "style": "default",
+   "memory": {
+    "pnl": -8.1,
+    "max_drawdown": 15.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8637.0
+   },
+   "stateless": {
+    "pnl": -8.1,
+    "max_drawdown": 15.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7770.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 2,
+   "regime": "calm",
+   "scenario": "news_shock",
+   "seed": 310202,
+   "style": "default",
+   "memory": {
+    "pnl": -10.56,
+    "max_drawdown": 10.92,
+    "peak_inventory": 31.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9252.0
+   },
+   "stateless": {
+    "pnl": -10.56,
+    "max_drawdown": 10.92,
+    "peak_inventory": 31.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7866.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 3,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310203,
+   "style": "wide",
+   "memory": {
+    "pnl": 0.75,
+    "max_drawdown": 1.89,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9929.0
+   },
+   "stateless": {
+    "pnl": 1.85,
+    "max_drawdown": 0.43,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7907.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 4,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310204,
+   "style": "wide",
+   "memory": {
+    "pnl": -7.8,
+    "max_drawdown": 20.85,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9961.0
+   },
+   "stateless": {
+    "pnl": -5.42,
+    "max_drawdown": 16.1,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7866.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 5,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310205,
+   "style": "wide",
+   "memory": {
+    "pnl": 0.49,
+    "max_drawdown": 0.36,
+    "peak_inventory": 9.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10058.0
+   },
+   "stateless": {
+    "pnl": 1.8,
+    "max_drawdown": 0.7,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7892.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 6,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310206,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 2.2,
+    "max_drawdown": 2.4,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9949.0
+   },
+   "stateless": {
+    "pnl": -1.9,
+    "max_drawdown": 4.2,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7916.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 7,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310207,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -9.05,
+    "max_drawdown": 23.5,
+    "peak_inventory": 63.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10011.0
+   },
+   "stateless": {
+    "pnl": -0.86,
+    "max_drawdown": 6.77,
+    "peak_inventory": 27.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7902.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 8,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310208,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 2.44,
+    "max_drawdown": 0.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9948.0
+   },
+   "stateless": {
+    "pnl": -0.3,
+    "max_drawdown": 0.9,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7933.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 9,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310209,
+   "style": "small",
+   "memory": {
+    "pnl": 1.3,
+    "max_drawdown": 0.17,
+    "peak_inventory": 5.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9906.0
+   },
+   "stateless": {
+    "pnl": 0.0,
+    "max_drawdown": 1.8,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7892.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 10,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310210,
+   "style": "small",
+   "memory": {
+    "pnl": -4.3,
+    "max_drawdown": 5.3,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9985.0
+   },
+   "stateless": {
+    "pnl": -9.02,
+    "max_drawdown": 9.46,
+    "peak_inventory": 45.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7920.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 11,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310211,
+   "style": "small",
+   "memory": {
+    "pnl": 1.91,
+    "max_drawdown": 0.33,
+    "peak_inventory": 8.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9739.0
+   },
+   "stateless": {
+    "pnl": 3.37,
+    "max_drawdown": 0.9,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7713.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 12,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310212,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 0.54,
+    "max_drawdown": 3.81,
+    "peak_inventory": 61.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10000.0
+   },
+   "stateless": {
+    "pnl": 1.25,
+    "max_drawdown": 2.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7955.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 13,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310213,
+   "style": "small",
+   "memory": {
+    "pnl": -3.27,
+    "max_drawdown": 7.03,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9861.0
+   },
+   "stateless": {
+    "pnl": -8.7,
+    "max_drawdown": 13.85,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7861.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 14,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310214,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 5.48,
+    "max_drawdown": 3.59,
+    "peak_inventory": 44.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9757.0
+   },
+   "stateless": {
+    "pnl": 13.17,
+    "max_drawdown": 0.37,
+    "peak_inventory": 16.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7804.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 15,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310215,
+   "style": "default",
+   "memory": {
+    "pnl": -7.2,
+    "max_drawdown": 11.05,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9916.0
+   },
+   "stateless": {
+    "pnl": -7.2,
+    "max_drawdown": 11.05,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7833.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 16,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310216,
+   "style": "small",
+   "memory": {
+    "pnl": -63.2,
+    "max_drawdown": 65.37,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9907.0
+   },
+   "stateless": {
+    "pnl": -126.3,
+    "max_drawdown": 129.73,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7820.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 17,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310217,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -79.02,
+    "max_drawdown": 85.08,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9911.0
+   },
+   "stateless": {
+    "pnl": -24.36,
+    "max_drawdown": 35.78,
+    "peak_inventory": 16.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7893.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 18,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310218,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -67.2,
+    "max_drawdown": 72.2,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9992.0
+   },
+   "stateless": {
+    "pnl": -33.8,
+    "max_drawdown": 36.35,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7895.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 19,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310219,
+   "style": "wide",
+   "memory": {
+    "pnl": -73.19,
+    "max_drawdown": 253.5,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10033.0
+   },
+   "stateless": {
+    "pnl": -19.5,
+    "max_drawdown": 143.1,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7884.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 20,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310220,
+   "style": "small",
+   "memory": {
+    "pnl": -0.25,
+    "max_drawdown": 0.76,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10032.0
+   },
+   "stateless": {
+    "pnl": 0.1,
+    "max_drawdown": 1.06,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7922.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 21,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310221,
+   "style": "small",
+   "memory": {
+    "pnl": 2.6,
+    "max_drawdown": 1.28,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9894.0
+   },
+   "stateless": {
+    "pnl": 2.2,
+    "max_drawdown": 3.5,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7832.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 22,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310222,
+   "style": "default",
+   "memory": {
+    "pnl": 13.5,
+    "max_drawdown": 2.85,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9974.0
+   },
+   "stateless": {
+    "pnl": 13.5,
+    "max_drawdown": 2.85,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7858.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 23,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310223,
+   "style": "small",
+   "memory": {
+    "pnl": 0.6,
+    "max_drawdown": 0.17,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10030.0
+   },
+   "stateless": {
+    "pnl": 1.85,
+    "max_drawdown": 0.37,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7949.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 24,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310224,
+   "style": "small",
+   "memory": {
+    "pnl": -37.4,
+    "max_drawdown": 44.15,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10000.0
+   },
+   "stateless": {
+    "pnl": -84.4,
+    "max_drawdown": 88.3,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7932.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 25,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310225,
+   "style": "default",
+   "memory": {
+    "pnl": 4.95,
+    "max_drawdown": 5.61,
+    "peak_inventory": 37.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9991.0
+   },
+   "stateless": {
+    "pnl": 4.95,
+    "max_drawdown": 5.61,
+    "peak_inventory": 37.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7887.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 26,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310226,
+   "style": "small",
+   "memory": {
+    "pnl": -1.2,
+    "max_drawdown": 3.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9774.0
+   },
+   "stateless": {
+    "pnl": 2.22,
+    "max_drawdown": 1.58,
+    "peak_inventory": 13.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7847.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 27,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310227,
+   "style": "wide",
+   "memory": {
+    "pnl": -2.3,
+    "max_drawdown": 4.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9984.0
+   },
+   "stateless": {
+    "pnl": -62.63,
+    "max_drawdown": 63.11,
+    "peak_inventory": 38.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7861.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 28,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310228,
+   "style": "default",
+   "memory": {
+    "pnl": -24.6,
+    "max_drawdown": 27.35,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9910.0
+   },
+   "stateless": {
+    "pnl": -24.6,
+    "max_drawdown": 27.35,
+    "peak_inventory": 50.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7799.0
+   }
+  },
+  {
+   "repeat": 2,
+   "index": 29,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310229,
+   "style": "wide",
+   "memory": {
+    "pnl": -0.28,
+    "max_drawdown": 0.76,
+    "peak_inventory": 16.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10084.0
+   },
+   "stateless": {
+    "pnl": 2.1,
+    "max_drawdown": 0.25,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7862.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 0,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310300,
+   "style": "default",
+   "memory": {
+    "pnl": 3.02,
+    "max_drawdown": 0.55,
+    "peak_inventory": 12.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8222.0
+   },
+   "stateless": {
+    "pnl": 3.02,
+    "max_drawdown": 0.55,
+    "peak_inventory": 12.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7949.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 1,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310301,
+   "style": "default",
+   "memory": {
+    "pnl": -44.0,
+    "max_drawdown": 46.35,
+    "peak_inventory": 60.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8736.0
+   },
+   "stateless": {
+    "pnl": -44.0,
+    "max_drawdown": 46.35,
+    "peak_inventory": 60.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7864.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 2,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310302,
+   "style": "default",
+   "memory": {
+    "pnl": -0.31,
+    "max_drawdown": 1.6,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9227.0
+   },
+   "stateless": {
+    "pnl": -0.31,
+    "max_drawdown": 1.6,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7849.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 3,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310303,
+   "style": "wide",
+   "memory": {
+    "pnl": 2.3,
+    "max_drawdown": 0.7,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9766.0
+   },
+   "stateless": {
+    "pnl": 1.86,
+    "max_drawdown": 1.25,
+    "peak_inventory": 16.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7892.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 4,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310304,
+   "style": "wide",
+   "memory": {
+    "pnl": 1.3,
+    "max_drawdown": 3.35,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9976.0
+   },
+   "stateless": {
+    "pnl": 0.18,
+    "max_drawdown": 2.8,
+    "peak_inventory": 28.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7849.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 5,
+   "regime": "calm",
+   "scenario": "news_shock",
+   "seed": 310305,
+   "style": "wide",
+   "memory": {
+    "pnl": -10.5,
+    "max_drawdown": 10.6,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9989.0
+   },
+   "stateless": {
+    "pnl": -15.04,
+    "max_drawdown": 15.83,
+    "peak_inventory": 47.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7889.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 6,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310306,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 4.74,
+    "max_drawdown": 2.3,
+    "peak_inventory": 23.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9977.0
+   },
+   "stateless": {
+    "pnl": 3.74,
+    "max_drawdown": 1.93,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7839.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 7,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310307,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -196.31,
+    "max_drawdown": 203.66,
+    "peak_inventory": 71.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9981.0
+   },
+   "stateless": {
+    "pnl": -98.57,
+    "max_drawdown": 103.6,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7811.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 8,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310308,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 42.96,
+    "max_drawdown": 3.4,
+    "peak_inventory": 36.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9857.0
+   },
+   "stateless": {
+    "pnl": 52.18,
+    "max_drawdown": 1.0,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7747.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 9,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310309,
+   "style": "small",
+   "memory": {
+    "pnl": -38.77,
+    "max_drawdown": 39.12,
+    "peak_inventory": 25.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10046.0
+   },
+   "stateless": {
+    "pnl": -90.5,
+    "max_drawdown": 91.4,
+    "peak_inventory": 60.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7951.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 10,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310310,
+   "style": "small",
+   "memory": {
+    "pnl": -4.1,
+    "max_drawdown": 6.22,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9927.0
+   },
+   "stateless": {
+    "pnl": 13.4,
+    "max_drawdown": 2.16,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7848.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 11,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310311,
+   "style": "small",
+   "memory": {
+    "pnl": 0.67,
+    "max_drawdown": 1.02,
+    "peak_inventory": 14.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10009.0
+   },
+   "stateless": {
+    "pnl": 1.4,
+    "max_drawdown": 1.85,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7893.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 12,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310312,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 3.2,
+    "max_drawdown": 1.3,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9953.0
+   },
+   "stateless": {
+    "pnl": 0.2,
+    "max_drawdown": 1.0,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7913.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 13,
+   "regime": "volatile",
+   "scenario": "flash_crash",
+   "seed": 310313,
+   "style": "wide",
+   "memory": {
+    "pnl": -211.85,
+    "max_drawdown": 232.6,
+    "peak_inventory": 40.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9998.0
+   },
+   "stateless": {
+    "pnl": -232.38,
+    "max_drawdown": 234.62,
+    "peak_inventory": 35.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7845.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 14,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310314,
+   "style": "tight_big",
+   "memory": {
+    "pnl": 3.76,
+    "max_drawdown": 1.34,
+    "peak_inventory": 64.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10017.0
+   },
+   "stateless": {
+    "pnl": 0.0,
+    "max_drawdown": 0.85,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7882.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 15,
+   "regime": "normal",
+   "scenario": "news_shock",
+   "seed": 310315,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -39.19,
+    "max_drawdown": 39.76,
+    "peak_inventory": 82.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9964.0
+   },
+   "stateless": {
+    "pnl": -22.41,
+    "max_drawdown": 23.2,
+    "peak_inventory": 49.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7874.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 16,
+   "regime": "volatile",
+   "scenario": "liquidity_drought",
+   "seed": 310316,
+   "style": "small",
+   "memory": {
+    "pnl": 1.73,
+    "max_drawdown": 1.8,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9917.0
+   },
+   "stateless": {
+    "pnl": 4.47,
+    "max_drawdown": 1.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7838.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 17,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310317,
+   "style": "tight_big",
+   "memory": {
+    "pnl": -81.23,
+    "max_drawdown": 112.15,
+    "peak_inventory": 34.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10027.0
+   },
+   "stateless": {
+    "pnl": -32.02,
+    "max_drawdown": 92.74,
+    "peak_inventory": 38.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7719.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 18,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310318,
+   "style": "default",
+   "memory": {
+    "pnl": 2.05,
+    "max_drawdown": 0.65,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10005.0
+   },
+   "stateless": {
+    "pnl": 2.05,
+    "max_drawdown": 0.65,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7895.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 19,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310319,
+   "style": "small",
+   "memory": {
+    "pnl": 3.59,
+    "max_drawdown": 1.23,
+    "peak_inventory": 14.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9918.0
+   },
+   "stateless": {
+    "pnl": 0.68,
+    "max_drawdown": 8.65,
+    "peak_inventory": 45.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7859.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 20,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310320,
+   "style": "small",
+   "memory": {
+    "pnl": 2.35,
+    "max_drawdown": 0.37,
+    "peak_inventory": 6.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9810.0
+   },
+   "stateless": {
+    "pnl": 7.47,
+    "max_drawdown": 4.45,
+    "peak_inventory": 34.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7795.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 21,
+   "regime": "normal",
+   "scenario": "liquidity_drought",
+   "seed": 310321,
+   "style": "default",
+   "memory": {
+    "pnl": 0.95,
+    "max_drawdown": 1.72,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10134.0
+   },
+   "stateless": {
+    "pnl": 0.95,
+    "max_drawdown": 1.72,
+    "peak_inventory": 19.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 8026.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 22,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310322,
+   "style": "small",
+   "memory": {
+    "pnl": -0.15,
+    "max_drawdown": 4.75,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9950.0
+   },
+   "stateless": {
+    "pnl": 5.1,
+    "max_drawdown": 1.35,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7881.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 23,
+   "regime": "calm",
+   "scenario": "liquidity_drought",
+   "seed": 310323,
+   "style": "small",
+   "memory": {
+    "pnl": 3.25,
+    "max_drawdown": 0.93,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9847.0
+   },
+   "stateless": {
+    "pnl": 4.03,
+    "max_drawdown": 1.94,
+    "peak_inventory": 34.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7864.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 24,
+   "regime": "normal",
+   "scenario": "flash_crash",
+   "seed": 310324,
+   "style": "wide",
+   "memory": {
+    "pnl": 42.16,
+    "max_drawdown": 1.51,
+    "peak_inventory": 21.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10019.0
+   },
+   "stateless": {
+    "pnl": -26.06,
+    "max_drawdown": 33.22,
+    "peak_inventory": 47.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7843.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 25,
+   "regime": "volatile",
+   "scenario": "baseline",
+   "seed": 310325,
+   "style": "small",
+   "memory": {
+    "pnl": 0.33,
+    "max_drawdown": 2.1,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9929.0
+   },
+   "stateless": {
+    "pnl": 0.4,
+    "max_drawdown": 4.2,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7884.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 26,
+   "regime": "calm",
+   "scenario": "baseline",
+   "seed": 310326,
+   "style": "small",
+   "memory": {
+    "pnl": 2.35,
+    "max_drawdown": 0.35,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9791.0
+   },
+   "stateless": {
+    "pnl": 0.4,
+    "max_drawdown": 0.4,
+    "peak_inventory": 20.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7900.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 27,
+   "regime": "normal",
+   "scenario": "baseline",
+   "seed": 310327,
+   "style": "wide",
+   "memory": {
+    "pnl": 0.0,
+    "max_drawdown": 0.0,
+    "peak_inventory": 0.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10153.0
+   },
+   "stateless": {
+    "pnl": -0.46,
+    "max_drawdown": 1.7,
+    "peak_inventory": 22.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7963.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 28,
+   "regime": "volatile",
+   "scenario": "news_shock",
+   "seed": 310328,
+   "style": "small",
+   "memory": {
+    "pnl": 6.22,
+    "max_drawdown": 4.0,
+    "peak_inventory": 15.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 9896.0
+   },
+   "stateless": {
+    "pnl": 12.6,
+    "max_drawdown": 7.05,
+    "peak_inventory": 30.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7814.0
+   }
+  },
+  {
+   "repeat": 3,
+   "index": 29,
+   "regime": "calm",
+   "scenario": "flash_crash",
+   "seed": 310329,
+   "style": "small",
+   "memory": {
+    "pnl": -16.85,
+    "max_drawdown": 17.32,
+    "peak_inventory": 5.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 10024.0
+   },
+   "stateless": {
+    "pnl": -33.82,
+    "max_drawdown": 34.65,
+    "peak_inventory": 10.0,
+    "rejected": 0.0,
+    "alerts_warn": 0.0,
+    "alerts_critical": 0.0,
+    "tokens": 7980.0
+   }
+  }
+ ],
+ "notes": [
+  "Paired comparison: each session is played twice on the same seed, once with memory and once without, so luck in the draw cancels out.",
+  "Memory starts empty in every sequence. Differences show what memory changed.",
+  "The mock agent uses memory like a simple learner: it tries each of four trading styles once per regime, then sticks with the best average P&L. A real model gets the same memory as text in its prompt and decides for itself.",
+  "Intervals are bootstrap 95% intervals of the mean paired difference; a finding is only stated when its interval excludes zero."
+ ]
+}

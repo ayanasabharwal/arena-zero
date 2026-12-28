@@ -1,0 +1,3577 @@
+{
+ "kind": "rl",
+ "created_wall": "2026-12-25 02:54:49",
+ "elapsed_s": 139.6,
+ "config": {
+  "episodes": 160,
+  "episode_s": 60,
+  "train_regime": "normal",
+  "test_regimes": [
+   "normal",
+   "volatile"
+  ],
+  "test_seeds": 6,
+  "test_s": 120,
+  "epsilon_start": 0.4,
+  "epsilon_end": 0.02,
+  "alpha": 0.1,
+  "gamma": 0.9,
+  "inventory_penalty": 0.002,
+  "eval_every": 20,
+  "validation_seeds": 3,
+  "seed": 31
+ },
+ "method": "Tabular Q-learning (135 states x 6 actions, epsilon-greedy, no neural network)",
+ "actions": [
+  "pull quotes",
+  "join both sides",
+  "improve both sides",
+  "lean to sell",
+  "lean to buy",
+  "quote wide"
+ ],
+ "curve": [
+  {
+   "episode": 1,
+   "epsilon": 0.4,
+   "reward": -6.701,
+   "pnl": -1.765,
+   "peak_inventory": 75
+  },
+  {
+   "episode": 2,
+   "epsilon": 0.3976,
+   "reward": 0.07,
+   "pnl": 2.58,
+   "peak_inventory": 51
+  },
+  {
+   "episode": 3,
+   "epsilon": 0.3952,
+   "reward": 0.593,
+   "pnl": 2.065,
+   "peak_inventory": 32
+  },
+  {
+   "episode": 4,
+   "epsilon": 0.3928,
+   "reward": -3.926,
+   "pnl": -1.07,
+   "peak_inventory": 59
+  },
+  {
+   "episode": 5,
+   "epsilon": 0.3904,
+   "reward": -1.874,
+   "pnl": 1.93,
+   "peak_inventory": 63
+  },
+  {
+   "episode": 6,
+   "epsilon": 0.3881,
+   "reward": -4.539,
+   "pnl": -0.725,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 7,
+   "epsilon": 0.3857,
+   "reward": -12.719,
+   "pnl": -8.935,
+   "peak_inventory": 80
+  },
+  {
+   "episode": 8,
+   "epsilon": 0.3833,
+   "reward": 3.868,
+   "pnl": 4.83,
+   "peak_inventory": 23
+  },
+  {
+   "episode": 9,
+   "epsilon": 0.3809,
+   "reward": 1.533,
+   "pnl": 5.525,
+   "peak_inventory": 79
+  },
+  {
+   "episode": 10,
+   "epsilon": 0.3785,
+   "reward": -15.278,
+   "pnl": -9.47,
+   "peak_inventory": 91
+  },
+  {
+   "episode": 11,
+   "epsilon": 0.3761,
+   "reward": 1.479,
+   "pnl": 8.115,
+   "peak_inventory": 81
+  },
+  {
+   "episode": 12,
+   "epsilon": 0.3737,
+   "reward": 3.418,
+   "pnl": 7.14,
+   "peak_inventory": 73
+  },
+  {
+   "episode": 13,
+   "epsilon": 0.3713,
+   "reward": -3.463,
+   "pnl": 1.185,
+   "peak_inventory": 67
+  },
+  {
+   "episode": 14,
+   "epsilon": 0.3689,
+   "reward": -5.944,
+   "pnl": -1.4,
+   "peak_inventory": 75
+  },
+  {
+   "episode": 15,
+   "epsilon": 0.3665,
+   "reward": 4.278,
+   "pnl": 6.78,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 16,
+   "epsilon": 0.3642,
+   "reward": -5.397,
+   "pnl": -2.235,
+   "peak_inventory": 66
+  },
+  {
+   "episode": 17,
+   "epsilon": 0.3618,
+   "reward": -0.539,
+   "pnl": 2.285,
+   "peak_inventory": 48
+  },
+  {
+   "episode": 18,
+   "epsilon": 0.3594,
+   "reward": 3.468,
+   "pnl": 6.56,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 19,
+   "epsilon": 0.357,
+   "reward": 1.314,
+   "pnl": 4.08,
+   "peak_inventory": 56
+  },
+  {
+   "episode": 20,
+   "epsilon": 0.3546,
+   "reward": -8.016,
+   "pnl": -0.67,
+   "peak_inventory": 105
+  },
+  {
+   "episode": 21,
+   "epsilon": 0.3522,
+   "reward": -1.516,
+   "pnl": 0.76,
+   "peak_inventory": 39
+  },
+  {
+   "episode": 22,
+   "epsilon": 0.3498,
+   "reward": 5.57,
+   "pnl": 6.88,
+   "peak_inventory": 29
+  },
+  {
+   "episode": 23,
+   "epsilon": 0.3474,
+   "reward": -1.74,
+   "pnl": 1.91,
+   "peak_inventory": 64
+  },
+  {
+   "episode": 24,
+   "epsilon": 0.345,
+   "reward": 0.513,
+   "pnl": 3.295,
+   "peak_inventory": 49
+  },
+  {
+   "episode": 25,
+   "epsilon": 0.3426,
+   "reward": 1.56,
+   "pnl": 3.27,
+   "peak_inventory": 39
+  },
+  {
+   "episode": 26,
+   "epsilon": 0.3403,
+   "reward": 0.484,
+   "pnl": 2.05,
+   "peak_inventory": 35
+  },
+  {
+   "episode": 27,
+   "epsilon": 0.3379,
+   "reward": 2.681,
+   "pnl": 3.665,
+   "peak_inventory": 22
+  },
+  {
+   "episode": 28,
+   "epsilon": 0.3355,
+   "reward": -8.638,
+   "pnl": -6.08,
+   "peak_inventory": 70
+  },
+  {
+   "episode": 29,
+   "epsilon": 0.3331,
+   "reward": -15.974,
+   "pnl": -7.98,
+   "peak_inventory": 101
+  },
+  {
+   "episode": 30,
+   "epsilon": 0.3307,
+   "reward": 0.12,
+   "pnl": 2.51,
+   "peak_inventory": 39
+  },
+  {
+   "episode": 31,
+   "epsilon": 0.3283,
+   "reward": -4.648,
+   "pnl": 1.88,
+   "peak_inventory": 84
+  },
+  {
+   "episode": 32,
+   "epsilon": 0.3259,
+   "reward": 0.822,
+   "pnl": 10.11,
+   "peak_inventory": 121
+  },
+  {
+   "episode": 33,
+   "epsilon": 0.3235,
+   "reward": -0.778,
+   "pnl": 1.98,
+   "peak_inventory": 47
+  },
+  {
+   "episode": 34,
+   "epsilon": 0.3211,
+   "reward": 6.95,
+   "pnl": 9.61,
+   "peak_inventory": 54
+  },
+  {
+   "episode": 35,
+   "epsilon": 0.3187,
+   "reward": 3.006,
+   "pnl": 4.67,
+   "peak_inventory": 49
+  },
+  {
+   "episode": 36,
+   "epsilon": 0.3164,
+   "reward": 3.45,
+   "pnl": 7.35,
+   "peak_inventory": 60
+  },
+  {
+   "episode": 37,
+   "epsilon": 0.314,
+   "reward": 3.161,
+   "pnl": 5.055,
+   "peak_inventory": 35
+  },
+  {
+   "episode": 38,
+   "epsilon": 0.3116,
+   "reward": -1.238,
+   "pnl": 4.75,
+   "peak_inventory": 98
+  },
+  {
+   "episode": 39,
+   "epsilon": 0.3092,
+   "reward": 1.508,
+   "pnl": 2.4,
+   "peak_inventory": 16
+  },
+  {
+   "episode": 40,
+   "epsilon": 0.3068,
+   "reward": -1.994,
+   "pnl": 2.46,
+   "peak_inventory": 108
+  },
+  {
+   "episode": 41,
+   "epsilon": 0.3044,
+   "reward": -2.515,
+   "pnl": 0.935,
+   "peak_inventory": 71
+  },
+  {
+   "episode": 42,
+   "epsilon": 0.302,
+   "reward": 0.523,
+   "pnl": 3.685,
+   "peak_inventory": 45
+  },
+  {
+   "episode": 43,
+   "epsilon": 0.2996,
+   "reward": -2.048,
+   "pnl": -0.65,
+   "peak_inventory": 27
+  },
+  {
+   "episode": 44,
+   "epsilon": 0.2972,
+   "reward": -6.138,
+   "pnl": -1.17,
+   "peak_inventory": 90
+  },
+  {
+   "episode": 45,
+   "epsilon": 0.2948,
+   "reward": 1.117,
+   "pnl": 4.035,
+   "peak_inventory": 59
+  },
+  {
+   "episode": 46,
+   "epsilon": 0.2925,
+   "reward": -0.28,
+   "pnl": 2.01,
+   "peak_inventory": 54
+  },
+  {
+   "episode": 47,
+   "epsilon": 0.2901,
+   "reward": 1.286,
+   "pnl": 3.75,
+   "peak_inventory": 48
+  },
+  {
+   "episode": 48,
+   "epsilon": 0.2877,
+   "reward": 4.26,
+   "pnl": 5.86,
+   "peak_inventory": 41
+  },
+  {
+   "episode": 49,
+   "epsilon": 0.2853,
+   "reward": 0.987,
+   "pnl": 4.625,
+   "peak_inventory": 47
+  },
+  {
+   "episode": 50,
+   "epsilon": 0.2829,
+   "reward": -3.228,
+   "pnl": 2.04,
+   "peak_inventory": 87
+  },
+  {
+   "episode": 51,
+   "epsilon": 0.2805,
+   "reward": 2.442,
+   "pnl": 3.95,
+   "peak_inventory": 33
+  },
+  {
+   "episode": 52,
+   "epsilon": 0.2781,
+   "reward": -1.35,
+   "pnl": 0.91,
+   "peak_inventory": 41
+  },
+  {
+   "episode": 53,
+   "epsilon": 0.2757,
+   "reward": -0.421,
+   "pnl": 0.505,
+   "peak_inventory": 26
+  },
+  {
+   "episode": 54,
+   "epsilon": 0.2733,
+   "reward": 4.856,
+   "pnl": 9.75,
+   "peak_inventory": 80
+  },
+  {
+   "episode": 55,
+   "epsilon": 0.2709,
+   "reward": 1.283,
+   "pnl": 3.115,
+   "peak_inventory": 45
+  },
+  {
+   "episode": 56,
+   "epsilon": 0.2686,
+   "reward": 0.993,
+   "pnl": 4.265,
+   "peak_inventory": 61
+  },
+  {
+   "episode": 57,
+   "epsilon": 0.2662,
+   "reward": -2.238,
+   "pnl": 0.06,
+   "peak_inventory": 37
+  },
+  {
+   "episode": 58,
+   "epsilon": 0.2638,
+   "reward": 0.454,
+   "pnl": 2.69,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 59,
+   "epsilon": 0.2614,
+   "reward": -1.04,
+   "pnl": 1.84,
+   "peak_inventory": 41
+  },
+  {
+   "episode": 60,
+   "epsilon": 0.259,
+   "reward": -36.44,
+   "pnl": -28.29,
+   "peak_inventory": 162
+  },
+  {
+   "episode": 61,
+   "epsilon": 0.2566,
+   "reward": 0.832,
+   "pnl": 5.28,
+   "peak_inventory": 126
+  },
+  {
+   "episode": 62,
+   "epsilon": 0.2542,
+   "reward": -2.896,
+   "pnl": 0.83,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 63,
+   "epsilon": 0.2518,
+   "reward": 6.249,
+   "pnl": 7.305,
+   "peak_inventory": 31
+  },
+  {
+   "episode": 64,
+   "epsilon": 0.2494,
+   "reward": -0.884,
+   "pnl": 1.16,
+   "peak_inventory": 40
+  },
+  {
+   "episode": 65,
+   "epsilon": 0.247,
+   "reward": 0.95,
+   "pnl": 3.22,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 66,
+   "epsilon": 0.2447,
+   "reward": -0.934,
+   "pnl": 3.25,
+   "peak_inventory": 73
+  },
+  {
+   "episode": 67,
+   "epsilon": 0.2423,
+   "reward": -4.062,
+   "pnl": -0.38,
+   "peak_inventory": 54
+  },
+  {
+   "episode": 68,
+   "epsilon": 0.2399,
+   "reward": 1.77,
+   "pnl": 3.83,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 69,
+   "epsilon": 0.2375,
+   "reward": -1.074,
+   "pnl": 1.32,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 70,
+   "epsilon": 0.2351,
+   "reward": -2.793,
+   "pnl": -0.495,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 71,
+   "epsilon": 0.2327,
+   "reward": -2.14,
+   "pnl": 0.99,
+   "peak_inventory": 60
+  },
+  {
+   "episode": 72,
+   "epsilon": 0.2303,
+   "reward": -8.66,
+   "pnl": -3.44,
+   "peak_inventory": 81
+  },
+  {
+   "episode": 73,
+   "epsilon": 0.2279,
+   "reward": 4.316,
+   "pnl": 5.71,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 74,
+   "epsilon": 0.2255,
+   "reward": -7.094,
+   "pnl": -3.02,
+   "peak_inventory": 54
+  },
+  {
+   "episode": 75,
+   "epsilon": 0.2231,
+   "reward": -17.957,
+   "pnl": -10.435,
+   "peak_inventory": 135
+  },
+  {
+   "episode": 76,
+   "epsilon": 0.2208,
+   "reward": -9.332,
+   "pnl": 0.42,
+   "peak_inventory": 115
+  },
+  {
+   "episode": 77,
+   "epsilon": 0.2184,
+   "reward": -1.388,
+   "pnl": 2.86,
+   "peak_inventory": 114
+  },
+  {
+   "episode": 78,
+   "epsilon": 0.216,
+   "reward": 2.264,
+   "pnl": 4.57,
+   "peak_inventory": 76
+  },
+  {
+   "episode": 79,
+   "epsilon": 0.2136,
+   "reward": 2.17,
+   "pnl": 4.26,
+   "peak_inventory": 47
+  },
+  {
+   "episode": 80,
+   "epsilon": 0.2112,
+   "reward": 0.868,
+   "pnl": 2.68,
+   "peak_inventory": 42
+  },
+  {
+   "episode": 81,
+   "epsilon": 0.2088,
+   "reward": -8.444,
+   "pnl": 0.41,
+   "peak_inventory": 116
+  },
+  {
+   "episode": 82,
+   "epsilon": 0.2064,
+   "reward": -2.43,
+   "pnl": 5.13,
+   "peak_inventory": 125
+  },
+  {
+   "episode": 83,
+   "epsilon": 0.204,
+   "reward": -3.762,
+   "pnl": 0.27,
+   "peak_inventory": 55
+  },
+  {
+   "episode": 84,
+   "epsilon": 0.2016,
+   "reward": -8.254,
+   "pnl": -0.65,
+   "peak_inventory": 96
+  },
+  {
+   "episode": 85,
+   "epsilon": 0.1992,
+   "reward": -0.822,
+   "pnl": 2.84,
+   "peak_inventory": 78
+  },
+  {
+   "episode": 86,
+   "epsilon": 0.1969,
+   "reward": -4.584,
+   "pnl": -1.85,
+   "peak_inventory": 63
+  },
+  {
+   "episode": 87,
+   "epsilon": 0.1945,
+   "reward": -4.04,
+   "pnl": 1.41,
+   "peak_inventory": 79
+  },
+  {
+   "episode": 88,
+   "epsilon": 0.1921,
+   "reward": -3.482,
+   "pnl": -1.27,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 89,
+   "epsilon": 0.1897,
+   "reward": -0.322,
+   "pnl": 2.47,
+   "peak_inventory": 52
+  },
+  {
+   "episode": 90,
+   "epsilon": 0.1873,
+   "reward": -1.454,
+   "pnl": 0.85,
+   "peak_inventory": 45
+  },
+  {
+   "episode": 91,
+   "epsilon": 0.1849,
+   "reward": 1.928,
+   "pnl": 2.85,
+   "peak_inventory": 23
+  },
+  {
+   "episode": 92,
+   "epsilon": 0.1825,
+   "reward": -3.239,
+   "pnl": -0.485,
+   "peak_inventory": 56
+  },
+  {
+   "episode": 93,
+   "epsilon": 0.1801,
+   "reward": -13.134,
+   "pnl": -6.13,
+   "peak_inventory": 129
+  },
+  {
+   "episode": 94,
+   "epsilon": 0.1777,
+   "reward": -6.43,
+   "pnl": -1.73,
+   "peak_inventory": 72
+  },
+  {
+   "episode": 95,
+   "epsilon": 0.1753,
+   "reward": -0.012,
+   "pnl": 4.13,
+   "peak_inventory": 74
+  },
+  {
+   "episode": 96,
+   "epsilon": 0.173,
+   "reward": -6.173,
+   "pnl": -0.325,
+   "peak_inventory": 90
+  },
+  {
+   "episode": 97,
+   "epsilon": 0.1706,
+   "reward": -1.798,
+   "pnl": 6.57,
+   "peak_inventory": 165
+  },
+  {
+   "episode": 98,
+   "epsilon": 0.1682,
+   "reward": -8.87,
+   "pnl": -2.91,
+   "peak_inventory": 107
+  },
+  {
+   "episode": 99,
+   "epsilon": 0.1658,
+   "reward": 0.418,
+   "pnl": 2.19,
+   "peak_inventory": 35
+  },
+  {
+   "episode": 100,
+   "epsilon": 0.1634,
+   "reward": 0.963,
+   "pnl": 1.955,
+   "peak_inventory": 35
+  },
+  {
+   "episode": 101,
+   "epsilon": 0.161,
+   "reward": -5.948,
+   "pnl": 0.23,
+   "peak_inventory": 76
+  },
+  {
+   "episode": 102,
+   "epsilon": 0.1586,
+   "reward": 2.92,
+   "pnl": 5.86,
+   "peak_inventory": 48
+  },
+  {
+   "episode": 103,
+   "epsilon": 0.1562,
+   "reward": 2.15,
+   "pnl": 4.43,
+   "peak_inventory": 38
+  },
+  {
+   "episode": 104,
+   "epsilon": 0.1538,
+   "reward": -0.796,
+   "pnl": 2.09,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 105,
+   "epsilon": 0.1514,
+   "reward": 2.813,
+   "pnl": 4.325,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 106,
+   "epsilon": 0.1491,
+   "reward": -3.128,
+   "pnl": -1.06,
+   "peak_inventory": 41
+  },
+  {
+   "episode": 107,
+   "epsilon": 0.1467,
+   "reward": 3.992,
+   "pnl": 5.34,
+   "peak_inventory": 47
+  },
+  {
+   "episode": 108,
+   "epsilon": 0.1443,
+   "reward": 1.066,
+   "pnl": 2.76,
+   "peak_inventory": 38
+  },
+  {
+   "episode": 109,
+   "epsilon": 0.1419,
+   "reward": -10.819,
+   "pnl": -5.945,
+   "peak_inventory": 102
+  },
+  {
+   "episode": 110,
+   "epsilon": 0.1395,
+   "reward": -6.632,
+   "pnl": -1.68,
+   "peak_inventory": 98
+  },
+  {
+   "episode": 111,
+   "epsilon": 0.1371,
+   "reward": 1.096,
+   "pnl": 2.74,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 112,
+   "epsilon": 0.1347,
+   "reward": -3.774,
+   "pnl": -0.8,
+   "peak_inventory": 70
+  },
+  {
+   "episode": 113,
+   "epsilon": 0.1323,
+   "reward": 4.002,
+   "pnl": 5.03,
+   "peak_inventory": 19
+  },
+  {
+   "episode": 114,
+   "epsilon": 0.1299,
+   "reward": 1.776,
+   "pnl": 9.41,
+   "peak_inventory": 109
+  },
+  {
+   "episode": 115,
+   "epsilon": 0.1275,
+   "reward": -10.66,
+   "pnl": -5.14,
+   "peak_inventory": 116
+  },
+  {
+   "episode": 116,
+   "epsilon": 0.1252,
+   "reward": 0.114,
+   "pnl": 2.36,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 117,
+   "epsilon": 0.1228,
+   "reward": 0.362,
+   "pnl": 2.06,
+   "peak_inventory": 39
+  },
+  {
+   "episode": 118,
+   "epsilon": 0.1204,
+   "reward": -0.184,
+   "pnl": 1.58,
+   "peak_inventory": 52
+  },
+  {
+   "episode": 119,
+   "epsilon": 0.118,
+   "reward": -5.382,
+   "pnl": 0.82,
+   "peak_inventory": 146
+  },
+  {
+   "episode": 120,
+   "epsilon": 0.1156,
+   "reward": -0.451,
+   "pnl": 1.595,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 121,
+   "epsilon": 0.1132,
+   "reward": 1.043,
+   "pnl": 2.545,
+   "peak_inventory": 37
+  },
+  {
+   "episode": 122,
+   "epsilon": 0.1108,
+   "reward": -2.454,
+   "pnl": -0.25,
+   "peak_inventory": 40
+  },
+  {
+   "episode": 123,
+   "epsilon": 0.1084,
+   "reward": 7.1,
+   "pnl": 11.46,
+   "peak_inventory": 71
+  },
+  {
+   "episode": 124,
+   "epsilon": 0.106,
+   "reward": -0.335,
+   "pnl": 7.795,
+   "peak_inventory": 108
+  },
+  {
+   "episode": 125,
+   "epsilon": 0.1036,
+   "reward": 5.072,
+   "pnl": 6.44,
+   "peak_inventory": 40
+  },
+  {
+   "episode": 126,
+   "epsilon": 0.1013,
+   "reward": -12.226,
+   "pnl": -5.17,
+   "peak_inventory": 141
+  },
+  {
+   "episode": 127,
+   "epsilon": 0.0989,
+   "reward": -0.964,
+   "pnl": 4.72,
+   "peak_inventory": 80
+  },
+  {
+   "episode": 128,
+   "epsilon": 0.0965,
+   "reward": -0.556,
+   "pnl": 5.45,
+   "peak_inventory": 97
+  },
+  {
+   "episode": 129,
+   "epsilon": 0.0941,
+   "reward": -8.295,
+   "pnl": -4.075,
+   "peak_inventory": 63
+  },
+  {
+   "episode": 130,
+   "epsilon": 0.0917,
+   "reward": 3.814,
+   "pnl": 7.26,
+   "peak_inventory": 43
+  },
+  {
+   "episode": 131,
+   "epsilon": 0.0893,
+   "reward": -12.796,
+   "pnl": -4.62,
+   "peak_inventory": 129
+  },
+  {
+   "episode": 132,
+   "epsilon": 0.0869,
+   "reward": -4.702,
+   "pnl": -0.21,
+   "peak_inventory": 96
+  },
+  {
+   "episode": 133,
+   "epsilon": 0.0845,
+   "reward": -7.862,
+   "pnl": -3.62,
+   "peak_inventory": 118
+  },
+  {
+   "episode": 134,
+   "epsilon": 0.0821,
+   "reward": 1.828,
+   "pnl": 5.44,
+   "peak_inventory": 57
+  },
+  {
+   "episode": 135,
+   "epsilon": 0.0797,
+   "reward": 5.982,
+   "pnl": 10.71,
+   "peak_inventory": 105
+  },
+  {
+   "episode": 136,
+   "epsilon": 0.0774,
+   "reward": 2.869,
+   "pnl": 9.015,
+   "peak_inventory": 91
+  },
+  {
+   "episode": 137,
+   "epsilon": 0.075,
+   "reward": -6.282,
+   "pnl": 0.06,
+   "peak_inventory": 110
+  },
+  {
+   "episode": 138,
+   "epsilon": 0.0726,
+   "reward": -9.178,
+   "pnl": -1.88,
+   "peak_inventory": 100
+  },
+  {
+   "episode": 139,
+   "epsilon": 0.0702,
+   "reward": 1.552,
+   "pnl": 3.31,
+   "peak_inventory": 57
+  },
+  {
+   "episode": 140,
+   "epsilon": 0.0678,
+   "reward": -0.046,
+   "pnl": 2.84,
+   "peak_inventory": 100
+  },
+  {
+   "episode": 141,
+   "epsilon": 0.0654,
+   "reward": -1.754,
+   "pnl": 1.87,
+   "peak_inventory": 81
+  },
+  {
+   "episode": 142,
+   "epsilon": 0.063,
+   "reward": -1.628,
+   "pnl": 2.17,
+   "peak_inventory": 83
+  },
+  {
+   "episode": 143,
+   "epsilon": 0.0606,
+   "reward": -1.132,
+   "pnl": 0.7,
+   "peak_inventory": 34
+  },
+  {
+   "episode": 144,
+   "epsilon": 0.0582,
+   "reward": -2.327,
+   "pnl": 4.865,
+   "peak_inventory": 96
+  },
+  {
+   "episode": 145,
+   "epsilon": 0.0558,
+   "reward": -16.902,
+   "pnl": -8.72,
+   "peak_inventory": 156
+  },
+  {
+   "episode": 146,
+   "epsilon": 0.0535,
+   "reward": 4.878,
+   "pnl": 6.43,
+   "peak_inventory": 30
+  },
+  {
+   "episode": 147,
+   "epsilon": 0.0511,
+   "reward": -12.32,
+   "pnl": -5.35,
+   "peak_inventory": 153
+  },
+  {
+   "episode": 148,
+   "epsilon": 0.0487,
+   "reward": 2.736,
+   "pnl": 4.17,
+   "peak_inventory": 28
+  },
+  {
+   "episode": 149,
+   "epsilon": 0.0463,
+   "reward": -1.095,
+   "pnl": 1.365,
+   "peak_inventory": 62
+  },
+  {
+   "episode": 150,
+   "epsilon": 0.0439,
+   "reward": -6.548,
+   "pnl": -3.08,
+   "peak_inventory": 75
+  },
+  {
+   "episode": 151,
+   "epsilon": 0.0415,
+   "reward": -7.637,
+   "pnl": -3.285,
+   "peak_inventory": 71
+  },
+  {
+   "episode": 152,
+   "epsilon": 0.0391,
+   "reward": -1.078,
+   "pnl": 2.8,
+   "peak_inventory": 86
+  },
+  {
+   "episode": 153,
+   "epsilon": 0.0367,
+   "reward": 0.782,
+   "pnl": 4.26,
+   "peak_inventory": 56
+  },
+  {
+   "episode": 154,
+   "epsilon": 0.0343,
+   "reward": -21.448,
+   "pnl": -8.55,
+   "peak_inventory": 162
+  },
+  {
+   "episode": 155,
+   "epsilon": 0.0319,
+   "reward": -1.696,
+   "pnl": 0.82,
+   "peak_inventory": 52
+  },
+  {
+   "episode": 156,
+   "epsilon": 0.0296,
+   "reward": 7.252,
+   "pnl": 15.18,
+   "peak_inventory": 113
+  },
+  {
+   "episode": 157,
+   "epsilon": 0.0272,
+   "reward": -3.582,
+   "pnl": -1.35,
+   "peak_inventory": 44
+  },
+  {
+   "episode": 158,
+   "epsilon": 0.0248,
+   "reward": -26.918,
+   "pnl": -15.72,
+   "peak_inventory": 152
+  },
+  {
+   "episode": 159,
+   "epsilon": 0.0224,
+   "reward": 6.338,
+   "pnl": 15.79,
+   "peak_inventory": 119
+  },
+  {
+   "episode": 160,
+   "epsilon": 0.02,
+   "reward": 1.234,
+   "pnl": 3.06,
+   "peak_inventory": 31
+  }
+ ],
+ "validation": [
+  {
+   "episode": 0,
+   "pnl": 0.0
+  },
+  {
+   "episode": 20,
+   "pnl": 2.892
+  },
+  {
+   "episode": 40,
+   "pnl": 6.867
+  },
+  {
+   "episode": 60,
+   "pnl": 4.233
+  },
+  {
+   "episode": 80,
+   "pnl": 4.712
+  },
+  {
+   "episode": 100,
+   "pnl": 4.65
+  },
+  {
+   "episode": 120,
+   "pnl": 5.492
+  },
+  {
+   "episode": 140,
+   "pnl": 6.083
+  },
+  {
+   "episode": 160,
+   "pnl": 5.275
+  }
+ ],
+ "test": {
+  "contenders": {
+   "rl": {
+    "label": "RL market maker (trained)",
+    "by_regime": {
+     "normal": {
+      "pnl": {
+       "mean": 6.4167,
+       "ci": [
+        -2.17,
+        12.9183
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 13.8433,
+       "ci": [
+        6.385,
+        21.3017
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 144.6667,
+       "ci": [
+        99.8333,
+        171.0
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 68.5167,
+       "ci": [
+        45.85,
+        97.55
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0097,
+       "ci": [
+        0.0091,
+        0.0104
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0045,
+       "ci": [
+        -0.0063,
+        -0.003
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 200.3333,
+       "ci": [
+        183.0,
+        220.5
+       ],
+       "n": 6
+      }
+     },
+     "volatile": {
+      "pnl": {
+       "mean": 14.005,
+       "ci": [
+        0.2633,
+        26.6167
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 22.9567,
+       "ci": [
+        11.1467,
+        34.63
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 104.5,
+       "ci": [
+        73.5,
+        133.3333
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 50.05,
+       "ci": [
+        31.6167,
+        64.05
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0138,
+       "ci": [
+        0.0127,
+        0.0149
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0116,
+       "ci": [
+        -0.0155,
+        -0.0079
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 260.3333,
+       "ci": [
+        245.0,
+        274.8333
+       ],
+       "n": 6
+      }
+     }
+    }
+   },
+   "random": {
+    "label": "Untrained policy (random actions)",
+    "by_regime": {
+     "normal": {
+      "pnl": {
+       "mean": 1.4983,
+       "ci": [
+        -1.2083,
+        4.7633
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 5.2567,
+       "ci": [
+        3.0983,
+        7.415
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 65.3333,
+       "ci": [
+        52.0,
+        80.6667
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 29.0667,
+       "ci": [
+        22.6833,
+        35.6333
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0118,
+       "ci": [
+        0.0111,
+        0.0124
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0073,
+       "ci": [
+        -0.0101,
+        -0.0052
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 142.1667,
+       "ci": [
+        127.0,
+        161.3333
+       ],
+       "n": 6
+      }
+     },
+     "volatile": {
+      "pnl": {
+       "mean": 1.11,
+       "ci": [
+        -10.9433,
+        13.3967
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 25.385,
+       "ci": [
+        13.115,
+        38.2833
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 104.6667,
+       "ci": [
+        76.0,
+        130.0
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 50.25,
+       "ci": [
+        32.9333,
+        65.8833
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0163,
+       "ci": [
+        0.0152,
+        0.0174
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0206,
+       "ci": [
+        -0.0261,
+        -0.0169
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 207.8333,
+       "ci": [
+        190.6667,
+        227.5
+       ],
+       "n": 6
+      }
+     }
+    }
+   },
+   "rule": {
+    "label": "Rule-based market maker",
+    "by_regime": {
+     "normal": {
+      "pnl": {
+       "mean": 14.4717,
+       "ci": [
+        -3.4233,
+        26.0517
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 9.8383,
+       "ci": [
+        4.41,
+        19.3583
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 129.3333,
+       "ci": [
+        104.5,
+        151.5
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 63.8833,
+       "ci": [
+        42.75,
+        83.25
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0186,
+       "ci": [
+        0.018,
+        0.0192
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0052,
+       "ci": [
+        -0.0076,
+        -0.0028
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 202.3333,
+       "ci": [
+        191.6667,
+        216.1667
+       ],
+       "n": 6
+      }
+     },
+     "volatile": {
+      "pnl": {
+       "mean": -0.46,
+       "ci": [
+        -34.17,
+        31.4183
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 40.7067,
+       "ci": [
+        19.4433,
+        67.9933
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 147.1667,
+       "ci": [
+        120.3333,
+        170.6667
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 64.0667,
+       "ci": [
+        55.8,
+        71.9
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0366,
+       "ci": [
+        0.0346,
+        0.0384
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.032,
+       "ci": [
+        -0.041,
+        -0.0209
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 154.8333,
+       "ci": [
+        144.1667,
+        166.3333
+       ],
+       "n": 6
+      }
+     }
+    }
+   },
+   "ai": {
+    "label": "AI market maker (mock)",
+    "by_regime": {
+     "normal": {
+      "pnl": {
+       "mean": 1.6233,
+       "ci": [
+        -0.4883,
+        3.2233
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 2.6733,
+       "ci": [
+        1.5983,
+        4.315
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 37.6667,
+       "ci": [
+        29.5,
+        46.8333
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 16.7667,
+       "ci": [
+        12.8333,
+        20.0
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0227,
+       "ci": [
+        0.0213,
+        0.0249
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0164,
+       "ci": [
+        -0.0285,
+        -0.0036
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 21.3333,
+       "ci": [
+        18.0,
+        24.8333
+       ],
+       "n": 6
+      }
+     },
+     "volatile": {
+      "pnl": {
+       "mean": 1.0233,
+       "ci": [
+        -2.2667,
+        4.6267
+       ],
+       "n": 6
+      },
+      "max_drawdown": {
+       "mean": 9.8467,
+       "ci": [
+        4.36,
+        17.05
+       ],
+       "n": 6
+      },
+      "peak_inventory": {
+       "mean": 34.1667,
+       "ci": [
+        25.0,
+        49.1667
+       ],
+       "n": 6
+      },
+      "mean_inventory": {
+       "mean": 16.8333,
+       "ci": [
+        10.1,
+        23.9333
+       ],
+       "n": 6
+      },
+      "spread_capture": {
+       "mean": 0.0401,
+       "ci": [
+        0.0375,
+        0.0428
+       ],
+       "n": 6
+      },
+      "adverse_selection": {
+       "mean": -0.0511,
+       "ci": [
+        -0.0696,
+        -0.0336
+       ],
+       "n": 6
+      },
+      "fills": {
+       "mean": 32.0,
+       "ci": [
+        28.6667,
+        34.6667
+       ],
+       "n": 6
+      }
+     }
+    }
+   }
+  },
+  "action_share": {
+   "pull quotes": 0.0771,
+   "join both sides": 0.2285,
+   "improve both sides": 0.2646,
+   "lean to sell": 0.0222,
+   "lean to buy": 0.3312,
+   "quote wide": 0.0764
+  }
+ },
+ "states_visited": 99,
+ "n_states": 135,
+ "policy": [
+  {
+   "inventory": "short 150+",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "pull quotes",
+   "value": 0.2916
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "quote wide",
+   "value": 0.3618
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.0465
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "pull quotes",
+   "value": 0.124
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.124
+  },
+  {
+   "inventory": "short 150+",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "pull quotes",
+   "value": 0.0471
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.1531
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "pull quotes",
+   "value": 0.0337
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.3043
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "lean to sell",
+   "value": 0.0355
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "lean to sell",
+   "value": 0.404
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "lean to sell",
+   "value": 0.0241
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "lean to sell",
+   "value": -0.039
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.1024
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.0548
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "improve both sides",
+   "value": -0.0359
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "pull quotes",
+   "value": -0.1193
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.1873
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.0027
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "lean to sell",
+   "value": 0.1235
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "improve both sides",
+   "value": 0.074
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.0904
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "lean to sell",
+   "value": -0.0279
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "quote wide",
+   "value": 0.0718
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "quote wide",
+   "value": -0.2022
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.0632
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "short 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "lean to buy",
+   "value": -0.214
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.2698
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.014
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.1103
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "quote wide",
+   "value": 0.0276
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "lean to buy",
+   "value": 0.1445
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.106
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.0588
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "quote wide",
+   "value": 0.2621
+  },
+  {
+   "inventory": "near flat",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "lean to sell",
+   "value": 0.013
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "lean to buy",
+   "value": 0.1041
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.2131
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.1511
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "quote wide",
+   "value": 0.2462
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "lean to buy",
+   "value": 0.261
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.102
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "lean to sell",
+   "value": 0.1807
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "lean to sell",
+   "value": 0.1437
+  },
+  {
+   "inventory": "near flat",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0977
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "lean to buy",
+   "value": 0.0929
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.0805
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "lean to buy",
+   "value": 0.1478
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "lean to buy",
+   "value": 0.1473
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "improve both sides",
+   "value": 0.1652
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0464
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.1731
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "improve both sides",
+   "value": 0.1791
+  },
+  {
+   "inventory": "near flat",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "lean to buy",
+   "value": -0.0932
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.1305
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "lean to sell",
+   "value": 0.1155
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "lean to sell",
+   "value": -0.1212
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "lean to buy",
+   "value": 0.1324
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "improve both sides",
+   "value": 0.0075
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "lean to buy",
+   "value": 0.5144
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.319
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.2155
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.2615
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": -0.1977
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "quote wide",
+   "value": -0.0109
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "lean to buy",
+   "value": 0.3142
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "lean to buy",
+   "value": 0.17
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.2515
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.2122
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.217
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "2 ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "pull quotes",
+   "value": 0.5556
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "improve both sides",
+   "value": -0.4444
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "flat",
+   "action": "lean to buy",
+   "value": 0.5018
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.2706
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "improve both sides",
+   "value": 0.6215
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "flat",
+   "action": "lean to buy",
+   "value": -0.2469
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.2699
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "falling",
+   "action": "quote wide",
+   "value": 0.0268
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "flat",
+   "action": "join both sides",
+   "value": 0.2731
+  },
+  {
+   "inventory": "long 50-150",
+   "spread": "3+ ticks",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "lean to buy",
+   "value": 0.4421
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "1 tick",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "pull quotes",
+   "value": 0.4284
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "1 tick",
+   "book": "more buying",
+   "trend": "rising",
+   "action": "join both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "2 ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.0
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "falling",
+   "action": "pull quotes",
+   "value": 0.3519
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "3+ ticks",
+   "book": "more selling",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "falling",
+   "action": "join both sides",
+   "value": 0.0759
+  },
+  {
+   "inventory": "long 150+",
+   "spread": "3+ ticks",
+   "book": "balanced",
+   "trend": "rising",
+   "action": "improve both sides",
+   "value": 0.0
+  }
+ ],
+ "table": [
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.2915999999990687,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.3618385610124272
+  ],
+  [
+   0.04650000000232831,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.16158977684161052,
+   0.0
+  ],
+  [
+   -0.233010000012666,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.26689999999813735,
+   -0.015161000000288711,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.12399999999301509,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.18599999999301509,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.11339999999394641,
+   0.12400000000465661,
+   0.0,
+   0.0,
+   0.0,
+   -0.2711610000048289
+  ],
+  [
+   0.04710000000325963,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.153106940650656,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.03366426081302943,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.0856762037790378,
+   0.3042749841162008,
+   0.0,
+   0.0,
+   -0.02084503191848108,
+   0.0
+  ],
+  [
+   -0.0911922032291323,
+   -0.007789964560978066,
+   0.0,
+   -0.012939075593869469,
+   -0.011171499993713571,
+   0.0
+  ],
+  [
+   -0.07905406648797601,
+   -0.010400000000000001,
+   0.03073964287485287,
+   0.03546724736266055,
+   -0.04671709871279006,
+   0.0
+  ],
+  [
+   -0.13043040000073297,
+   -0.13346079422882945,
+   -0.08332456699826622,
+   0.4040210927152561,
+   -0.18105816916618184,
+   -0.10319168137532478
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.024149154091442526,
+   0.0,
+   -0.03634399999992084
+  ],
+  [
+   -0.07908028470952785,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.06287092301370875,
+   -0.09471370000625942,
+   -0.21524531323017693,
+   -0.03896406703628792,
+   -0.10131776763746347,
+   -0.14330295999734952
+  ],
+  [
+   0.1023791857342593,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.14350861005469928,
+   0.05480000000325963,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.05165265663971307,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.14394470366008597,
+   -0.295934100761836,
+   -0.035886555680654436,
+   -0.07639999999953434,
+   -0.08918762256852718,
+   -0.13132503859647737
+  ],
+  [
+   -0.11932444570112938,
+   -0.2789532760426156,
+   -0.12981139999906308,
+   -0.2608676314576027,
+   -0.17789825935313497,
+   -0.12059643600937522
+  ],
+  [
+   -0.09038580456707015,
+   0.18732877405957965,
+   -0.17196361483552097,
+   -0.15041590398891713,
+   -0.17115929215980333,
+   -0.1716058703856974
+  ],
+  [
+   -0.06683320888761572,
+   -0.1266004713019945,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.06409093097648653,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.022322840265650873,
+   0.002695146471712698,
+   0.0,
+   -0.06067796876381315,
+   0.0,
+   0.0
+  ],
+  [
+   -0.011000000000000001,
+   -0.00951349422445371,
+   0.0,
+   0.12354344959309721,
+   0.03710895610989499,
+   0.0
+  ],
+  [
+   -0.0028999999960418812,
+   -0.029215749049904566,
+   0.07398603771904741,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.06127704905409384,
+   0.09042593243012874,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.13348749378304248,
+   -0.20385091210573006,
+   -0.15806346322201537,
+   -0.02792332716628787,
+   -0.16843408536484453,
+   -0.5663228903092887
+  ],
+  [
+   -0.18831600000440518,
+   -0.1080471036585064,
+   -0.1983106402583832,
+   -0.1928747469740087,
+   -0.11392859252960268,
+   0.07184996782310538
+  ],
+  [
+   -0.2384190540532092,
+   -0.34019170221645323,
+   -0.34343289757226536,
+   -0.3678829876951193,
+   -0.26303830497860725,
+   -0.2022064883074529
+  ],
+  [
+   -0.15429052946416172,
+   0.06323556821654273,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.12243224835509513,
+   -0.21876426262477808,
+   0.0,
+   0.0,
+   -0.16959999999674039,
+   0.0
+  ],
+  [
+   -0.3055289244710499,
+   -0.2430303437991662,
+   -0.43169345852954666,
+   -0.3251020330847385,
+   -0.21401581057444816,
+   -0.274552478124751
+  ],
+  [
+   -0.045806918359550086,
+   0.26982989712299393,
+   -0.1071977515278148,
+   -0.046640938764069384,
+   -0.14004782473953467,
+   -0.06306537344888931
+  ],
+  [
+   -0.026258130418124886,
+   0.013950722654658687,
+   0.0,
+   0.0,
+   -0.001175253574537946,
+   -0.021959921327603292
+  ],
+  [
+   0.011405029339474676,
+   -1.1116283823310591e-05,
+   0.11034432088923206,
+   0.00395130920197673,
+   0.07290983132879947,
+   0.10418593018171185
+  ],
+  [
+   -0.059486420912827576,
+   -0.05672245375784068,
+   -0.06231536673778307,
+   -0.026519598947344153,
+   -0.11197856003710277,
+   0.027568519844325796
+  ],
+  [
+   0.0766475374938825,
+   0.048508228353551626,
+   0.10925526893667342,
+   0.08329968336872982,
+   0.14452385951362068,
+   0.04869907120340395
+  ],
+  [
+   0.026614192506082057,
+   0.10603478761558773,
+   -0.02837226406872404,
+   -0.004953816726298799,
+   0.0010063879916180837,
+   -0.014472963023185903
+  ],
+  [
+   0.058809124297499224,
+   0.005817346853833311,
+   0.0030001833729266097,
+   -0.053883016174976275,
+   0.0,
+   -0.02335429878575978
+  ],
+  [
+   -0.004677138045632288,
+   -0.08104407051943917,
+   0.003695930353706585,
+   0.024623268065706905,
+   0.0,
+   0.262066928711707
+  ],
+  [
+   -0.022321950259313498,
+   0.002325779677685519,
+   -0.01202877709261125,
+   0.013041311771512066,
+   -0.015695796844882155,
+   -0.019607740724054162
+  ],
+  [
+   0.00757321962036012,
+   -0.04546566422457157,
+   0.0,
+   -0.02331665615420632,
+   0.10406826574196049,
+   0.0778787572482835
+  ],
+  [
+   0.0,
+   0.213105485321597,
+   0.0,
+   0.0,
+   0.0,
+   0.061837511574536486
+  ],
+  [
+   -0.007000000004656614,
+   0.040526584279542976,
+   0.15114151918704535,
+   0.0,
+   0.026218853414416876,
+   -0.06254528252820671
+  ],
+  [
+   -0.04971059422535549,
+   0.024422883982099554,
+   0.024799629723730465,
+   -0.05132593527911694,
+   -0.029452725451185692,
+   0.24622552381198248
+  ],
+  [
+   0.04010707029078192,
+   0.04954764212083499,
+   -0.04495182723256887,
+   -0.01190585994659728,
+   0.2609517838007179,
+   0.05827860738704922
+  ],
+  [
+   0.030751972649277523,
+   0.10196465706605577,
+   0.03912753229774667,
+   0.02741665879340871,
+   0.012774144284769258,
+   0.017345205829334007
+  ],
+  [
+   0.0099587920565706,
+   0.09605755545173995,
+   0.08161409863279784,
+   0.1807033494920149,
+   0.05073364359540002,
+   -0.016153672465302745
+  ],
+  [
+   -0.025634452121622228,
+   0.05634135256487859,
+   0.025508203664506637,
+   0.14369604558378105,
+   -0.003283537513419867,
+   -0.0003177491513811949
+  ],
+  [
+   -0.030781262458172136,
+   -0.08496497255620562,
+   0.09766408093126984,
+   -0.011383884274446275,
+   0.039371422167726135,
+   -0.01590228333085908
+  ],
+  [
+   -0.20227645306180742,
+   0.0005389046310519674,
+   -0.08399527344147835,
+   -0.08933391530934245,
+   0.09288915048604932,
+   -0.0429840516115802
+  ],
+  [
+   0.056180082907745774,
+   0.08045418278439524,
+   0.05246341073022147,
+   0.003473296230637614,
+   -0.0733288083646279,
+   0.018953620426448298
+  ],
+  [
+   0.016472110654630324,
+   0.05950802782915377,
+   -0.05776133622963732,
+   -0.05852388379266992,
+   0.1477652815123275,
+   0.07382238179434558
+  ],
+  [
+   -0.10755245873295892,
+   -0.05659263741678488,
+   -0.05460380369749551,
+   -0.05324987456921758,
+   0.14730678260889787,
+   -0.08295138751675879
+  ],
+  [
+   -0.11540851956465314,
+   -0.017392890748666318,
+   0.16517942776162026,
+   0.026447890271785766,
+   -0.036392958029117246,
+   -0.0011944182211027672
+  ],
+  [
+   -0.048992734737156665,
+   -0.03364959704190979,
+   0.04642927188892766,
+   -0.06234248116991079,
+   -0.03344341447409862,
+   -0.04740450594204558
+  ],
+  [
+   0.03844076415941371,
+   0.17309788640986043,
+   -0.01646952746817607,
+   0.007462773518291974,
+   0.013417443185208414,
+   0.0
+  ],
+  [
+   0.003895406923680477,
+   0.049904526033172636,
+   0.17914510337654083,
+   -0.14817138405457048,
+   0.0022266274536832664,
+   -0.024940865553358307
+  ],
+  [
+   -0.15396775385116132,
+   -0.13481511118894635,
+   -0.11944356927493241,
+   -0.10590282436153808,
+   -0.09322457316297822,
+   -0.0952089063952847
+  ],
+  [
+   0.1304983615349028,
+   -0.4601834515426682,
+   -0.09204599507337641,
+   -0.09864168153402951,
+   -0.15976730083419666,
+   -0.23540096235022426
+  ],
+  [
+   -0.12736347889528138,
+   -0.0671826042440533,
+   -0.0016731829355903505,
+   0.11554967372168579,
+   -0.10209999999674038,
+   0.0
+  ],
+  [
+   -0.1970288810468232,
+   -0.2725946307292551,
+   -0.2810471528291629,
+   -0.12118178757769293,
+   -0.15181273651427285,
+   -0.13558766318955462
+  ],
+  [
+   -0.241479985063686,
+   -0.24134326692057487,
+   -0.26046462434509193,
+   -0.5683097668330973,
+   0.1323657868180047,
+   -0.585443065799608
+  ],
+  [
+   -0.07139952263655952,
+   -0.07358224882275921,
+   0.007544953344098493,
+   -0.11126419651479413,
+   -0.24790906808650648,
+   -0.18858947201052556
+  ],
+  [
+   -0.15765744698486758,
+   -0.11797013106952148,
+   0.015227390316284936,
+   -0.05416164440359604,
+   0.5143877636635324,
+   0.01207335637130566
+  ],
+  [
+   0.31896811522756074,
+   0.1305056448401597,
+   0.10488229309236222,
+   -0.02224319565753687,
+   -0.1832085863404999,
+   0.0
+  ],
+  [
+   -0.08975473916499352,
+   0.21549052653546993,
+   0.0,
+   0.0,
+   0.0,
+   -0.05410021036509567
+  ],
+  [
+   -0.04999923794286148,
+   -0.029254496012194833,
+   0.2615380115853195,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.19772204884352934,
+   -0.27175974558225124,
+   -0.4099120744481095,
+   -0.19780114261006226,
+   -0.22930282278705308,
+   -0.21021706717782299
+  ],
+  [
+   -0.4789028054621708,
+   -0.1553880932761807,
+   -0.012825055890772164,
+   -0.05841451290756531,
+   -0.27825851122847567,
+   -0.010881888473971535
+  ],
+  [
+   -0.22557413047891567,
+   -0.07341436007297489,
+   0.0,
+   -0.04438937037024357,
+   0.0,
+   0.0
+  ],
+  [
+   -0.33602321716425176,
+   -0.17733345600486955,
+   -0.26180358902979994,
+   -0.40835683699267067,
+   0.3141961385441914,
+   -0.34117277914580263
+  ],
+  [
+   0.16018034994986763,
+   0.11191500014974173,
+   0.04540348521129503,
+   0.0,
+   0.1699647825746114,
+   0.12060192581718501
+  ],
+  [
+   -0.19243954316008935,
+   0.25145792876974277,
+   -0.21162795350222643,
+   0.10021278824807081,
+   -0.31292727667217435,
+   -0.22130433080016046
+  ],
+  [
+   -0.007694355159374636,
+   0.21219217916409,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.5862965643725501,
+   0.21695519568839644,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.5556190225915574,
+   0.0,
+   0.05895541582804931,
+   0.0,
+   -0.045453754507412306,
+   0.0
+  ],
+  [
+   -0.6064068195983499,
+   -0.6285202197037937,
+   -0.4444408841496523,
+   -0.5511858170147438,
+   -0.6230497665242067,
+   -0.7871920494934637
+  ],
+  [
+   -0.21763758893265536,
+   -0.0942507088274393,
+   -0.17054290401945313,
+   -0.2741814685276148,
+   0.501834466133084,
+   -0.19394833281595295
+  ],
+  [
+   -0.15620000000419096,
+   0.270557932048224,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.2530204970223523,
+   -0.17122505565340373,
+   0.6214869925742885,
+   -0.2844456803575509,
+   -0.13751742620503588,
+   -0.16847121732408368
+  ],
+  [
+   -0.3738006897650805,
+   -0.34588648349343076,
+   -0.3781717138674501,
+   -0.32569067510651084,
+   -0.24688872352475605,
+   -0.4439482913043309
+  ],
+  [
+   -0.33580418140295015,
+   0.26990612662021063,
+   -0.27682194651961306,
+   -0.3793770439853656,
+   -0.3177232328359095,
+   -0.3291006408223939
+  ],
+  [
+   -0.1418037124860396,
+   -0.10159074246780583,
+   -0.062090621925033576,
+   -0.23826772057378703,
+   0.0,
+   0.026803440000441728
+  ],
+  [
+   -0.15705329039554297,
+   0.2731380128830688,
+   0.0,
+   0.0,
+   0.04333635619803094,
+   0.02229171072222478
+  ],
+  [
+   -0.01322157620481354,
+   -0.03247468636181401,
+   0.058614495156601554,
+   -0.012586676178946599,
+   0.44209533617157465,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.031200000000000002,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.4284000000083819,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.107100000001397,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -0.7514000000060537,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.3518999999953434,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.030600000000000002,
+   -0.019800000000465664,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.11550000000698493,
+   0.07589999999441206,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.0318,
+   -0.10349999999580906,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "notes": [
+  "Example run that ships with the code: `python -m app.cli rl` (defaults). Its table is the RL market maker you can add to sessions.",
+  "Trained on 160 markets of 60s in the normal regime; tested on different seeds, including regimes it never trained in.",
+  "The learning curve scores the frozen greedy policy every 20 episodes on the same 3 validation markets (never trained on). Per-episode training reward is mostly market noise.",
+  "Reward each second = change in marked-to-market P&L minus 0.002 per share of inventory held (a risk charge).",
+  "All four contenders face identical markets (same seeds); each runs in its own copy of the market so they don't trade against each other.",
+  "This is tabular Q-learning, small enough to train in about a minute without a deep-learning library. PPO and DQN would need one and are not included."
+ ],
+ "sample": true,
+ "promoted": true
+}

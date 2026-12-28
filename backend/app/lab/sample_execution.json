@@ -1,0 +1,2231 @@
+{
+ "kind": "execution",
+ "created_wall": "2026-12-25 02:44:43",
+ "elapsed_s": 132.2,
+ "config": {
+  "side": "BUY",
+  "total_qty": 1500,
+  "start_s": 10,
+  "horizon_s": 60,
+  "tail_s": 30,
+  "slice_s": 2,
+  "seeds": 5,
+  "regimes": [
+   "normal",
+   "volatile"
+  ],
+  "strategies": [
+   {
+    "id": "immediate",
+    "label": "Immediate (all at once)",
+    "strategy": "immediate"
+   },
+   {
+    "id": "twap",
+    "label": "TWAP",
+    "strategy": "twap"
+   },
+   {
+    "id": "vwap",
+    "label": "VWAP (reference volume profile)",
+    "strategy": "vwap"
+   },
+   {
+    "id": "pov",
+    "label": "POV 30% of volume",
+    "strategy": "pov",
+    "participation": 0.3
+   },
+   {
+    "id": "ac2",
+    "label": "Almgren-Chriss, urgency \u03baT = 2",
+    "strategy": "ac",
+    "urgency": 2.0
+   },
+   {
+    "id": "ac6",
+    "label": "Almgren-Chriss, urgency \u03baT = 6",
+    "strategy": "ac",
+    "urgency": 6.0
+   },
+   {
+    "id": "passive",
+    "label": "Passive (rest at the bid, cross at the end)",
+    "strategy": "passive"
+   }
+  ],
+  "seed": 21
+ },
+ "market": {
+  "sigma_per_s": 0.0257,
+  "volume_per_s": 90.06,
+  "eta_rough": 5.5521625673199705e-05,
+  "implied_lambda": {
+   "ac2": 9.339931809204369e-05,
+   "ac6": 0.0008405938628283935
+  }
+ },
+ "strategies": [
+  {
+   "id": "immediate",
+   "label": "Immediate (all at once)",
+   "strategy": "immediate",
+   "shortfall_bps": {
+    "mean": 40.13,
+    "sd": 12.151,
+    "n": 10,
+    "ci": [
+     32.306,
+     47.827
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 30.509,
+     "sd": 7.361,
+     "n": 5,
+     "ci": [
+      24.222,
+      36.777
+     ]
+    },
+    "volatile": {
+     "mean": 49.751,
+     "sd": 7.483,
+     "n": 5,
+     "ci": [
+      44.637,
+      57.296
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 28.802,
+    "sd": 24.356,
+    "n": 10,
+    "ci": [
+     14.938,
+     44.186
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 26.055,
+    "sd": 23.159,
+    "n": 10,
+    "ci": [
+     12.801,
+     42.169
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.176,
+    "sd": 0.028,
+    "n": 10,
+    "ci": [
+     0.157,
+     0.192
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 2.2,
+    "sd": 0.4,
+    "n": 10,
+    "ci": [
+     2,
+     2.4
+    ]
+   },
+   "schedule": [
+    0.1363,
+    0.6114,
+    0.9888,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 21.533,
+     "avg_price": 100.2955,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2118,
+     "impact_end_bps": 31.475,
+     "impact_after_bps": 33.473,
+     "time_to_finish_s": 2,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 21.598,
+     "avg_price": 100.0807,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.2107,
+     "impact_end_bps": 13.018,
+     "impact_after_bps": 14.019,
+     "time_to_finish_s": 2,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 37.395,
+     "avg_price": 100.4844,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.1987,
+     "impact_end_bps": 32.464,
+     "impact_after_bps": 31.965,
+     "time_to_finish_s": 2,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 34.784,
+     "avg_price": 100.3529,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2086,
+     "impact_end_bps": 19.999,
+     "impact_after_bps": 20.499,
+     "time_to_finish_s": 3,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 37.236,
+     "avg_price": 100.3824,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.175,
+     "impact_end_bps": -0.5,
+     "impact_after_bps": 0.0,
+     "time_to_finish_s": 2,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 41.693,
+     "avg_price": 100.4069,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1531,
+     "impact_end_bps": 61.506,
+     "impact_after_bps": 67.007,
+     "time_to_finish_s": 2,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 48.224,
+     "avg_price": 100.3566,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1445,
+     "impact_end_bps": 80.1,
+     "impact_after_bps": 63.579,
+     "time_to_finish_s": 2,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 63.819,
+     "avg_price": 100.7338,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1541,
+     "impact_end_bps": 20.481,
+     "impact_after_bps": -6.494,
+     "time_to_finish_s": 3,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 49.053,
+     "avg_price": 100.3147,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1678,
+     "impact_end_bps": -2.004,
+     "impact_after_bps": 9.517,
+     "time_to_finish_s": 2,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 45.968,
+     "avg_price": 100.5099,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1373,
+     "impact_end_bps": 31.484,
+     "impact_after_bps": 26.987,
+     "time_to_finish_s": 2,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "twap",
+   "label": "TWAP",
+   "strategy": "twap",
+   "shortfall_bps": {
+    "mean": 18.938,
+    "sd": 12.742,
+    "n": 10,
+    "ci": [
+     12.175,
+     27.403
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 15.013,
+     "sd": 8.583,
+     "n": 5,
+     "ci": [
+      6.753,
+      22.854
+     ]
+    },
+    "volatile": {
+     "mean": 22.862,
+     "sd": 14.842,
+     "n": 5,
+     "ci": [
+      11.605,
+      38.465
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 19.804,
+    "sd": 13.72,
+    "n": 10,
+    "ci": [
+     11.498,
+     29.318
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 18.853,
+    "sd": 9.632,
+    "n": 10,
+    "ci": [
+     14.143,
+     25.812
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.201,
+    "sd": 0.042,
+    "n": 10,
+    "ci": [
+     0.177,
+     0.229
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 58,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     58,
+     58
+    ]
+   },
+   "schedule": [
+    0.0333,
+    0.0333,
+    0.0667,
+    0.0667,
+    0.1,
+    0.1,
+    0.1333,
+    0.1333,
+    0.166,
+    0.166,
+    0.2,
+    0.2,
+    0.2314,
+    0.2314,
+    0.2667,
+    0.2667,
+    0.3,
+    0.3,
+    0.3333,
+    0.3333,
+    0.3667,
+    0.3667,
+    0.4,
+    0.4,
+    0.4333,
+    0.4333,
+    0.4667,
+    0.4667,
+    0.5,
+    0.5,
+    0.5333,
+    0.5333,
+    0.5667,
+    0.5667,
+    0.6,
+    0.6,
+    0.6333,
+    0.6333,
+    0.6667,
+    0.6667,
+    0.7,
+    0.7,
+    0.7333,
+    0.7333,
+    0.7667,
+    0.7667,
+    0.8,
+    0.8,
+    0.8333,
+    0.8333,
+    0.8667,
+    0.8667,
+    0.9,
+    0.9,
+    0.9333,
+    0.9333,
+    0.9667,
+    0.9667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 15.733,
+     "avg_price": 100.2375,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2273,
+     "impact_end_bps": 15.987,
+     "impact_after_bps": 15.987,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 27.601,
+     "avg_price": 100.1406,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.216,
+     "impact_end_bps": 10.514,
+     "impact_after_bps": 8.011,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 14.896,
+     "avg_price": 100.2591,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.2012,
+     "impact_end_bps": 7.991,
+     "impact_after_bps": 13.985,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 16.239,
+     "avg_price": 100.1674,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2572,
+     "impact_end_bps": 28.499,
+     "impact_after_bps": 19.999,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 0.597,
+     "avg_price": 100.016,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.2767,
+     "impact_end_bps": 37.996,
+     "impact_after_bps": 25.997,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 24.61,
+     "avg_price": 100.2361,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1641,
+     "impact_end_bps": 18.502,
+     "impact_after_bps": 25.503,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 47.702,
+     "avg_price": 100.3514,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1485,
+     "impact_end_bps": 48.561,
+     "impact_after_bps": 42.053,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 4.091,
+     "avg_price": 100.1359,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1795,
+     "impact_end_bps": 18.482,
+     "impact_after_bps": 15.485,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 25.967,
+     "avg_price": 100.0842,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1925,
+     "impact_end_bps": 8.014,
+     "impact_after_bps": 10.018,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 11.939,
+     "avg_price": 100.1695,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1432,
+     "impact_end_bps": 3.498,
+     "impact_after_bps": 11.494,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "vwap",
+   "label": "VWAP (reference volume profile)",
+   "strategy": "vwap",
+   "shortfall_bps": {
+    "mean": 19.497,
+    "sd": 14.482,
+    "n": 10,
+    "ci": [
+     10.526,
+     28.598
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 13.604,
+     "sd": 9.208,
+     "n": 5,
+     "ci": [
+      4.879,
+      21.599
+     ]
+    },
+    "volatile": {
+     "mean": 25.391,
+     "sd": 16.285,
+     "n": 5,
+     "ci": [
+      11.776,
+      42.051
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 19.956,
+    "sd": 14.645,
+    "n": 10,
+    "ci": [
+     11.349,
+     30.466
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 20.304,
+    "sd": 12.719,
+    "n": 10,
+    "ci": [
+     13.695,
+     28.261
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.2,
+    "sd": 0.044,
+    "n": 10,
+    "ci": [
+     0.171,
+     0.233
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 58,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     58,
+     58
+    ]
+   },
+   "schedule": [
+    0.0301,
+    0.0301,
+    0.0679,
+    0.0679,
+    0.0973,
+    0.0973,
+    0.128,
+    0.128,
+    0.1581,
+    0.1581,
+    0.1879,
+    0.1879,
+    0.2292,
+    0.2292,
+    0.2601,
+    0.2601,
+    0.3005,
+    0.3005,
+    0.3332,
+    0.3332,
+    0.3694,
+    0.3694,
+    0.4056,
+    0.4056,
+    0.4363,
+    0.4363,
+    0.469,
+    0.469,
+    0.5001,
+    0.5001,
+    0.5281,
+    0.5281,
+    0.5575,
+    0.5575,
+    0.5921,
+    0.5921,
+    0.6212,
+    0.6212,
+    0.657,
+    0.657,
+    0.6915,
+    0.6915,
+    0.7266,
+    0.7266,
+    0.7631,
+    0.7631,
+    0.7939,
+    0.7939,
+    0.827,
+    0.827,
+    0.8698,
+    0.8698,
+    0.8986,
+    0.8986,
+    0.9293,
+    0.9293,
+    0.9619,
+    0.9619,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 16.824,
+     "avg_price": 100.2484,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2211,
+     "impact_end_bps": 12.49,
+     "impact_after_bps": 15.987,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 25.227,
+     "avg_price": 100.1169,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.2189,
+     "impact_end_bps": 6.509,
+     "impact_after_bps": 7.009,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 12.676,
+     "avg_price": 100.2369,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.2031,
+     "impact_end_bps": 3.996,
+     "impact_after_bps": 10.988,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 16.156,
+     "avg_price": 100.1666,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2521,
+     "impact_end_bps": 29.999,
+     "impact_after_bps": 25.999,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": -2.862,
+     "avg_price": 99.9814,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.2874,
+     "impact_end_bps": 21.498,
+     "impact_after_bps": 15.998,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 26.306,
+     "avg_price": 100.253,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1553,
+     "impact_end_bps": 17.502,
+     "impact_after_bps": 24.002,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 52.548,
+     "avg_price": 100.3998,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1465,
+     "impact_end_bps": 56.07,
+     "impact_after_bps": 50.063,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 5.39,
+     "avg_price": 100.1489,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1758,
+     "impact_end_bps": 28.473,
+     "impact_after_bps": 31.47,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 30.157,
+     "avg_price": 100.126,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1939,
+     "impact_end_bps": 15.026,
+     "impact_after_bps": 17.03,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 12.552,
+     "avg_price": 100.1756,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1459,
+     "impact_end_bps": 7.996,
+     "impact_after_bps": 4.498,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "pov",
+   "label": "POV 30% of volume",
+   "strategy": "pov",
+   "participation": {
+    "mean": 0.192,
+    "sd": 0.047,
+    "n": 10,
+    "ci": [
+     0.168,
+     0.22
+    ]
+   },
+   "shortfall_bps": {
+    "mean": 26.354,
+    "sd": 18.6,
+    "n": 10,
+    "ci": [
+     15.051,
+     39.096
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 17.743,
+     "sd": 13.818,
+     "n": 5,
+     "ci": [
+      4.191,
+      28.819
+     ]
+    },
+    "volatile": {
+     "mean": 34.964,
+     "sd": 18.78,
+     "n": 5,
+     "ci": [
+      17.949,
+      49.919
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 18.761,
+    "sd": 35.17,
+    "n": 10,
+    "ci": [
+     3.541,
+     44.492
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 20.514,
+    "sd": 30.229,
+    "n": 10,
+    "ci": [
+     7.605,
+     40.539
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 36.4,
+    "sd": 10.346,
+    "n": 10,
+    "ci": [
+     31.2,
+     44.2
+    ]
+   },
+   "schedule": [
+    0.0,
+    0.0,
+    0.0355,
+    0.0355,
+    0.0831,
+    0.0831,
+    0.1325,
+    0.1325,
+    0.1759,
+    0.1759,
+    0.2231,
+    0.2231,
+    0.2723,
+    0.2723,
+    0.342,
+    0.342,
+    0.4082,
+    0.4082,
+    0.4743,
+    0.4743,
+    0.5389,
+    0.5389,
+    0.6047,
+    0.6047,
+    0.6763,
+    0.6763,
+    0.7328,
+    0.7328,
+    0.784,
+    0.784,
+    0.835,
+    0.835,
+    0.8715,
+    0.8715,
+    0.8972,
+    0.8972,
+    0.9219,
+    0.9219,
+    0.9382,
+    0.9382,
+    0.9469,
+    0.9469,
+    0.9553,
+    0.9553,
+    0.9632,
+    0.9632,
+    0.9713,
+    0.9713,
+    0.9785,
+    0.9785,
+    0.9844,
+    0.9844,
+    0.9879,
+    0.9879,
+    0.9913,
+    0.9913,
+    0.9946,
+    0.9946,
+    0.9971,
+    0.9971,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 25.835,
+     "avg_price": 100.3386,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.219,
+     "impact_end_bps": 9.992,
+     "impact_after_bps": 8.993,
+     "time_to_finish_s": 38,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 33.541,
+     "avg_price": 100.2,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.207,
+     "impact_end_bps": 6.509,
+     "impact_after_bps": 12.016,
+     "time_to_finish_s": 38,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 19.208,
+     "avg_price": 100.3023,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.1986,
+     "impact_end_bps": 2.497,
+     "impact_after_bps": 9.989,
+     "time_to_finish_s": 34,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 17.637,
+     "avg_price": 100.1814,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2454,
+     "impact_end_bps": 26.499,
+     "impact_after_bps": 21.999,
+     "time_to_finish_s": 50,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": -7.505,
+     "avg_price": 99.9349,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.2923,
+     "impact_end_bps": 15.998,
+     "impact_after_bps": 7.999,
+     "time_to_finish_s": 60,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 34.405,
+     "avg_price": 100.334,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1535,
+     "impact_end_bps": 16.002,
+     "impact_after_bps": 18.002,
+     "time_to_finish_s": 30,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 61.181,
+     "avg_price": 100.486,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1467,
+     "impact_end_bps": 119.149,
+     "impact_after_bps": 109.637,
+     "time_to_finish_s": 26,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 15.797,
+     "avg_price": 100.2531,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1591,
+     "impact_end_bps": 1.998,
+     "impact_after_bps": 0.5,
+     "time_to_finish_s": 32,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 50.257,
+     "avg_price": 100.3267,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1584,
+     "impact_end_bps": -17.03,
+     "impact_after_bps": 7.513,
+     "time_to_finish_s": 30,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 13.181,
+     "avg_price": 100.1819,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1422,
+     "impact_end_bps": 5.997,
+     "impact_after_bps": 8.496,
+     "time_to_finish_s": 26,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "ac2",
+   "label": "Almgren-Chriss, urgency \u03baT = 2",
+   "strategy": "ac",
+   "urgency": 2.0,
+   "shortfall_bps": {
+    "mean": 21.378,
+    "sd": 13.908,
+    "n": 10,
+    "ci": [
+     13.352,
+     31.159
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 16.822,
+     "sd": 7.279,
+     "n": 5,
+     "ci": [
+      9.991,
+      23.066
+     ]
+    },
+    "volatile": {
+     "mean": 25.934,
+     "sd": 17.099,
+     "n": 5,
+     "ci": [
+      13.126,
+      41.554
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 20.108,
+    "sd": 20.795,
+    "n": 10,
+    "ci": [
+     10.099,
+     33.824
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 16.003,
+    "sd": 12.441,
+    "n": 10,
+    "ci": [
+     9.297,
+     25.009
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.197,
+    "sd": 0.042,
+    "n": 10,
+    "ci": [
+     0.171,
+     0.226
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 58,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     58,
+     58
+    ]
+   },
+   "schedule": [
+    0.0659,
+    0.0659,
+    0.1289,
+    0.1289,
+    0.186,
+    0.186,
+    0.244,
+    0.244,
+    0.2941,
+    0.2941,
+    0.3426,
+    0.3426,
+    0.3895,
+    0.3895,
+    0.434,
+    0.434,
+    0.4747,
+    0.4747,
+    0.5133,
+    0.5133,
+    0.5493,
+    0.5493,
+    0.584,
+    0.584,
+    0.616,
+    0.616,
+    0.6467,
+    0.6467,
+    0.676,
+    0.676,
+    0.7033,
+    0.7033,
+    0.73,
+    0.73,
+    0.7553,
+    0.7553,
+    0.7793,
+    0.7793,
+    0.802,
+    0.802,
+    0.8247,
+    0.8247,
+    0.846,
+    0.846,
+    0.8667,
+    0.8667,
+    0.8867,
+    0.8867,
+    0.9067,
+    0.9067,
+    0.9253,
+    0.9253,
+    0.9447,
+    0.9447,
+    0.9633,
+    0.9633,
+    0.9813,
+    0.9813,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 19.238,
+     "avg_price": 100.2725,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2175,
+     "impact_end_bps": 19.984,
+     "impact_after_bps": 23.981,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 27.864,
+     "avg_price": 100.1433,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.2081,
+     "impact_end_bps": 8.511,
+     "impact_after_bps": 4.005,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 14.914,
+     "avg_price": 100.2593,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.1983,
+     "impact_end_bps": 1.998,
+     "impact_after_bps": 5.993,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 16.826,
+     "avg_price": 100.1733,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2446,
+     "impact_end_bps": 26.499,
+     "impact_after_bps": 19.999,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 5.267,
+     "avg_price": 100.0627,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.2858,
+     "impact_end_bps": 27.497,
+     "impact_after_bps": 21.998,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 23.278,
+     "avg_price": 100.2228,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1627,
+     "impact_end_bps": 16.502,
+     "impact_after_bps": 14.001,
+     "time_to_finish_s": 58,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 57.612,
+     "avg_price": 100.4504,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1551,
+     "impact_end_bps": 77.096,
+     "impact_after_bps": 47.059,
+     "time_to_finish_s": 58,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 10.232,
+     "avg_price": 100.1974,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1667,
+     "impact_end_bps": 12.488,
+     "impact_after_bps": 8.492,
+     "time_to_finish_s": 58,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 26.889,
+     "avg_price": 100.0934,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1912,
+     "impact_end_bps": 3.506,
+     "impact_after_bps": 5.009,
+     "time_to_finish_s": 58,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 11.658,
+     "avg_price": 100.1666,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1431,
+     "impact_end_bps": 6.997,
+     "impact_after_bps": 9.495,
+     "time_to_finish_s": 58,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "ac6",
+   "label": "Almgren-Chriss, urgency \u03baT = 6",
+   "strategy": "ac",
+   "urgency": 6.0,
+   "shortfall_bps": {
+    "mean": 31.001,
+    "sd": 10.513,
+    "n": 10,
+    "ci": [
+     24.888,
+     37.179
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 27.048,
+     "sd": 5.472,
+     "n": 5,
+     "ci": [
+      21.196,
+      31.283
+     ]
+    },
+    "volatile": {
+     "mean": 34.954,
+     "sd": 12.643,
+     "n": 5,
+     "ci": [
+      24.364,
+      45.544
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 19.706,
+    "sd": 26.97,
+    "n": 10,
+    "ci": [
+     6.097,
+     37.033
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 19.107,
+    "sd": 23.428,
+    "n": 10,
+    "ci": [
+     6.052,
+     35.316
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.186,
+    "sd": 0.038,
+    "n": 10,
+    "ci": [
+     0.163,
+     0.211
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 56,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     56,
+     56
+    ]
+   },
+   "schedule": [
+    0.1335,
+    0.1335,
+    0.2402,
+    0.2402,
+    0.3468,
+    0.3468,
+    0.4431,
+    0.4431,
+    0.5231,
+    0.5231,
+    0.6091,
+    0.6091,
+    0.7028,
+    0.7028,
+    0.7697,
+    0.7697,
+    0.8188,
+    0.8188,
+    0.856,
+    0.856,
+    0.8875,
+    0.8875,
+    0.9093,
+    0.9093,
+    0.926,
+    0.926,
+    0.9393,
+    0.9393,
+    0.9507,
+    0.9507,
+    0.9593,
+    0.9593,
+    0.9667,
+    0.9667,
+    0.9727,
+    0.9727,
+    0.978,
+    0.978,
+    0.982,
+    0.982,
+    0.9853,
+    0.9853,
+    0.988,
+    0.988,
+    0.9907,
+    0.9907,
+    0.9927,
+    0.9927,
+    0.994,
+    0.994,
+    0.9953,
+    0.9953,
+    0.9967,
+    0.9967,
+    0.998,
+    0.998,
+    0.9993,
+    0.9993,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 28.285,
+     "avg_price": 100.3631,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2144,
+     "impact_end_bps": 27.978,
+     "impact_after_bps": 27.978,
+     "time_to_finish_s": 56,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 33.339,
+     "avg_price": 100.1979,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.2148,
+     "impact_end_bps": 13.018,
+     "impact_after_bps": 10.014,
+     "time_to_finish_s": 56,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 30.349,
+     "avg_price": 100.4138,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.1991,
+     "impact_end_bps": 30.466,
+     "impact_after_bps": 31.965,
+     "time_to_finish_s": 56,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 26.05,
+     "avg_price": 100.2655,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2239,
+     "impact_end_bps": -0.5,
+     "impact_after_bps": 0.0,
+     "time_to_finish_s": 56,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 17.215,
+     "avg_price": 100.1822,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.2537,
+     "impact_end_bps": 5.499,
+     "impact_after_bps": 2.0,
+     "time_to_finish_s": 56,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 43.844,
+     "avg_price": 100.4284,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1535,
+     "impact_end_bps": 25.503,
+     "impact_after_bps": 45.005,
+     "time_to_finish_s": 56,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 49.653,
+     "avg_price": 100.3709,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1452,
+     "impact_end_bps": 91.114,
+     "impact_after_bps": 71.589,
+     "time_to_finish_s": 56,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 24.734,
+     "avg_price": 100.3426,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1489,
+     "impact_end_bps": -1.499,
+     "impact_after_bps": -5.495,
+     "time_to_finish_s": 56,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 40.726,
+     "avg_price": 100.2315,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1738,
+     "impact_end_bps": -9.016,
+     "impact_after_bps": 7.012,
+     "time_to_finish_s": 56,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 15.814,
+     "avg_price": 100.2082,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1375,
+     "impact_end_bps": 14.493,
+     "impact_after_bps": 1.0,
+     "time_to_finish_s": 56,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  },
+  {
+   "id": "passive",
+   "label": "Passive (rest at the bid, cross at the end)",
+   "strategy": "passive",
+   "shortfall_bps": {
+    "mean": 25.247,
+    "sd": 14.952,
+    "n": 10,
+    "ci": [
+     16.804,
+     34.73
+    ]
+   },
+   "shortfall_by_regime": {
+    "normal": {
+     "mean": 18.516,
+     "sd": 7.735,
+     "n": 5,
+     "ci": [
+      11.812,
+      25.025
+     ]
+    },
+    "volatile": {
+     "mean": 31.977,
+     "sd": 17.225,
+     "n": 5,
+     "ci": [
+      16.898,
+      46.89
+     ]
+    }
+   },
+   "impact_end_bps": {
+    "mean": 18.804,
+    "sd": 18.469,
+    "n": 10,
+    "ci": [
+     9.646,
+     30.968
+    ]
+   },
+   "impact_after_bps": {
+    "mean": 16.855,
+    "sd": 15.149,
+    "n": 10,
+    "ci": [
+     8.998,
+     26.417
+    ]
+   },
+   "completion": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 10,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "participation": {
+    "mean": 0.218,
+    "sd": 0.055,
+    "n": 10,
+    "ci": [
+     0.183,
+     0.251
+    ]
+   },
+   "time_to_finish_s": {
+    "mean": 41.2,
+    "sd": 12.254,
+    "n": 10,
+    "ci": [
+     34.6,
+     49.7
+    ]
+   },
+   "schedule": [
+    0.0041,
+    0.0113,
+    0.0229,
+    0.0395,
+    0.0497,
+    0.0593,
+    0.0717,
+    0.0855,
+    0.1047,
+    0.115,
+    0.1223,
+    0.1468,
+    0.1552,
+    0.1772,
+    0.1866,
+    0.2083,
+    0.2352,
+    0.266,
+    0.306,
+    0.3375,
+    0.367,
+    0.4021,
+    0.4174,
+    0.448,
+    0.4882,
+    0.5343,
+    0.5767,
+    0.6013,
+    0.6224,
+    0.6361,
+    0.6491,
+    0.6846,
+    0.7225,
+    0.7421,
+    0.7676,
+    0.8012,
+    0.8252,
+    0.8325,
+    0.8427,
+    0.8574,
+    0.8634,
+    0.8725,
+    0.8853,
+    0.8925,
+    0.9009,
+    0.907,
+    0.9153,
+    0.9189,
+    0.925,
+    0.9395,
+    0.9503,
+    0.9545,
+    0.9561,
+    0.9562,
+    0.9567,
+    0.9607,
+    0.9628,
+    0.971,
+    0.9754,
+    0.9792,
+    0.9985,
+    0.9985,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "shortfall_bps": 21.305,
+     "avg_price": 100.2932,
+     "arrival_mid": 100.08,
+     "completion": 1.0,
+     "participation": 0.2448,
+     "impact_end_bps": 21.982,
+     "impact_after_bps": 19.984,
+     "time_to_finish_s": 40,
+     "seed": 21000,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 30.605,
+     "avg_price": 100.1706,
+     "arrival_mid": 99.865,
+     "completion": 1.0,
+     "participation": 0.2468,
+     "impact_end_bps": 10.014,
+     "impact_after_bps": 0.0,
+     "time_to_finish_s": 51,
+     "seed": 21001,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 16.309,
+     "avg_price": 100.2733,
+     "arrival_mid": 100.11,
+     "completion": 1.0,
+     "participation": 0.227,
+     "impact_end_bps": 5.993,
+     "impact_after_bps": 1.998,
+     "time_to_finish_s": 39,
+     "seed": 21002,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 17.66,
+     "avg_price": 100.1816,
+     "arrival_mid": 100.005,
+     "completion": 1.0,
+     "participation": 0.2839,
+     "impact_end_bps": 30.498,
+     "impact_after_bps": 24.999,
+     "time_to_finish_s": 62,
+     "seed": 21003,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 6.699,
+     "avg_price": 100.077,
+     "arrival_mid": 100.01,
+     "completion": 1.0,
+     "participation": 0.326,
+     "impact_end_bps": 36.496,
+     "impact_after_bps": 22.998,
+     "time_to_finish_s": 60,
+     "seed": 21004,
+     "regime": "normal"
+    },
+    {
+     "shortfall_bps": 33.023,
+     "avg_price": 100.3202,
+     "arrival_mid": 99.99,
+     "completion": 1.0,
+     "participation": 0.1702,
+     "impact_end_bps": 8.501,
+     "impact_after_bps": 20.002,
+     "time_to_finish_s": 29,
+     "seed": 21000,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 55.82,
+     "avg_price": 100.4325,
+     "arrival_mid": 99.875,
+     "completion": 1.0,
+     "participation": 0.1611,
+     "impact_end_bps": 61.577,
+     "impact_after_bps": 53.066,
+     "time_to_finish_s": 42,
+     "seed": 21001,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 14.561,
+     "avg_price": 100.2408,
+     "arrival_mid": 100.095,
+     "completion": 1.0,
+     "participation": 0.1725,
+     "impact_end_bps": 8.991,
+     "impact_after_bps": 16.484,
+     "time_to_finish_s": 25,
+     "seed": 21002,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 45.311,
+     "avg_price": 100.2773,
+     "arrival_mid": 99.825,
+     "completion": 1.0,
+     "participation": 0.1977,
+     "impact_end_bps": -5.51,
+     "impact_after_bps": 9.517,
+     "time_to_finish_s": 36,
+     "seed": 21003,
+     "regime": "volatile"
+    },
+    {
+     "shortfall_bps": 11.172,
+     "avg_price": 100.1618,
+     "arrival_mid": 100.05,
+     "completion": 1.0,
+     "participation": 0.1513,
+     "impact_end_bps": 9.495,
+     "impact_after_bps": -0.5,
+     "time_to_finish_s": 28,
+     "seed": 21004,
+     "regime": "volatile"
+    }
+   ]
+  }
+ ],
+ "schedule_seconds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90
+ ],
+ "notes": [
+  "Example run that ships with the code: `python -m app.cli execution` (defaults).",
+  "Implementation shortfall is measured against the arrival mid (the mid when the order starts), including the cost of anything left unfilled at the deadline.",
+  "Market impact compares our market with a reference run of the same seed in which the executor does nothing; the two are identical until the order starts.",
+  "Every strategy faces the same seeds and regimes; spread across seeds is timing risk. Intervals are bootstrap 95% intervals of the mean.",
+  "Almgren-Chriss: holdings x(t) = X\u00b7sinh(\u03ba(T-t))/sinh(\u03baT). \u03baT = 0 is TWAP; bigger is more front-loaded (more impact, less price risk). The implied risk aversion \u03bb uses a rough impact estimate and is shown for intuition, not as a calibrated value."
+ ],
+ "sample": true
+}

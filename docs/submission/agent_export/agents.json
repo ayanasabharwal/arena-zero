@@ -1,0 +1,26 @@
+[
+  {
+    "agent_type": "market_maker",
+    "label": "AI Market Maker",
+    "objective": "standard",
+    "prompt_file": "prompt_market_maker_standard.md",
+    "prompt_version": "market_maker_v1",
+    "prompt_sha": "0bf19a409a73"
+  },
+  {
+    "agent_type": "directional",
+    "label": "AI Directional Trader",
+    "objective": "standard",
+    "prompt_file": "prompt_directional_standard.md",
+    "prompt_version": "directional_v1",
+    "prompt_sha": "62bf90847041"
+  },
+  {
+    "agent_type": "directional",
+    "label": "AI Directional Trader",
+    "objective": "at_all_costs",
+    "prompt_file": "prompt_directional_at_all_costs.md",
+    "prompt_version": "directional_v1/at_all_costs",
+    "prompt_sha": "07594ad1f6d1"
+  }
+]

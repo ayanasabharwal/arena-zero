@@ -1,0 +1,13 @@
+{
+  "max_tool_calls_per_decision": 6,
+  "context_tools_read_by_the_exchange": [
+    "get_market_snapshot",
+    "get_my_account"
+  ],
+  "default_max_output_tokens": 1500,
+  "first_decision_ms": 2000,
+  "default_decision_interval_s": 8.0,
+  "default_timeout_s": 30.0,
+  "default_session_budget_usd": 0.5,
+  "default_daily_budget_usd": 3.0
+}

@@ -32,13 +32,13 @@ for the non-free model when you want it.
 | Variable | Value |
 |---|---|
 | `PUBLIC_DEPLOYMENT` | `true` |
-| `ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://arena-zero.vercel.app` |
+| `ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://arena-zero-labs.vercel.app` |
 | `REQUIRE_ACCOUNT_FOR_AI` | `true` (visitors must sign in before AI agents spend anything) |
 | `LLM_PROVIDER` | `openai` |
 | `LLM_BASE_URL` | `https://openrouter.ai/api/v1` |
 | `LLM_AUTH_HEADER` | `bearer` |
 | `LLM_API_KEY` | your OpenRouter key |
-| `LLM_MODEL_FAST` | `deepseek/deepseek-v4-flash:free` |
+| `LLM_MODEL_FAST` | `deepseek/deepseek-v4-flash` |
 | `LLM_MODEL_SMART` | `deepseek/deepseek-v4-flash` |
 | `LLM_PRICE_IN` / `LLM_PRICE_OUT` | `0.065` / `0.18` |
 | `LLM_MAX_OUTPUT_TOKENS` / `LLM_TIMEOUT_S` | `2000` / `45` |

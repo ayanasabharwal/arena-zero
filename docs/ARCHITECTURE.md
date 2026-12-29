@@ -1,166 +1,92 @@
 # Arena Zero: Architecture
 
-Arena Zero is a simulated exchange for one synthetic asset (ZERO). Humans, rule-based bots and
-LLM agents all trade on the same central limit order book. A surveillance engine watches the
-event stream and polices manipulation and risk breaches, up to an automatic kill switch.
+Arena Zero is a simulated exchange for one synthetic asset, ZERO. Humans, rule-based bots and LLM agents all trade on the same central limit order book. A surveillance engine watches every event and stops manipulation and risk breaches, up to an automatic kill switch.
 
 ## 1. System overview
 
-```
-┌──────────────────────────────┐      REST (orders, control)      ┌───────────────────────────────────────────┐
-│ Next.js 14 frontend (Vercel) │ ───────────────────────────────▶ │ FastAPI backend (Railway, 1 worker)       │
-│  /        landing            │ ◀─────────────────────────────── │                                           │
-│  /s/[id]  trading screen     │      WebSocket (market data,     │  SessionManager                           │
-│  /new /arena /lab /results   │      account, alerts, clock)     │   └─ Session (one per game)               │
-└──────────────────────────────┘                                  │       ├─ MatchingEngine  (sync, atomic)   │
-                                                                  │       │    ├─ OrderBook (int ticks)       │
-                                                                  │       │    ├─ Accounts (avg-cost P&L)     │
-                                                                  │       │    └─ EventLog (append-only)      │
-                                                                  │       ├─ MarketData (1 s candles, volume) │
-                                                                  │       ├─ Bots (seeded RNG)                │
-                                                                  │       ├─ LLM agents (budget-capped)       │
-                                                                  │       └─ SurveillanceEngine (consumes log)│
-                                                                  │  SessionRunner (asyncio task per session) │
-                                                                  │  WsManager (broadcast per session)        │
-                                                                  └───────────────┬───────────────────────────┘
-                                                                                  │ when a session ends
-                                                                                  ▼
-                                                                  data/ on a volume (saved sessions, accounts,
-                                                                  agent memory, league, Lab results)
-```
+![Arena Zero system overview](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_overview.png)
 
-## 2. Design rules (from the spec, and how they are enforced)
+- **Web app** (Next.js on Vercel): the landing page, the trading screen, Arena Zero Play, Arena Zero Labs, and results and replay. Orders and controls go over REST; market data, account updates, alerts and the clock come back over a WebSocket.
+- **Exchange server** (FastAPI on Railway): one process holds every live session in memory. Each session has its own matching engine, bots, AI agents, surveillance, lock and clock.
+- **Outside agents** connect through a versioned `/v1` HTTP API or the Python SDK. The server never runs uploaded code.
+- **Model provider**: the AI agents call DeepSeek V4 Flash through OpenRouter, under a per-session and daily budget.
+- **Data volume**: finished sessions, accounts, agent memory, the league and Lab results are saved to disk, so results and replays survive a restart.
+
+## 2. How an order and an AI turn flow
+
+![Order flow and AI agent turn](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_flow.png)
+
+Every order, from a person, a bot or an AI agent, takes the same path:
+
+1. **Submit.** The order enters the session's matching engine. There is no other way to trade.
+2. **Risk checks.** Position limit, order size, price band, rate limit and kill switch. A rejected order is logged with its reason.
+3. **Match.** Price-time priority, with self-trade prevention. Each fill updates both accounts exactly.
+4. **Log.** Every command and every outcome is appended to the session's event log, in order.
+5. **Surveil.** Surveillance processes the new events after each command, never in the middle of a match. A critical alert triggers the kill switch, which cancels the participant's orders and blocks them.
+
+An AI agent turn wraps that path:
+
+1. **Read** the market snapshot and the agent's own account, under the session lock.
+2. **Check the budget.** The worst-case cost of the call must fit the session and daily caps, or the agent switches to its rule-based fallback.
+3. **Think.** One model call with the six tool schemas, made without holding the lock, so a slow model never freezes the market.
+4. **Act.** Each tool call is validated and then goes through steps 1 to 5 like any human order.
+5. **Record.** An `agent_decision` event (rationale, tool calls and results, tokens, cost, latency) goes into the event log, and the full prompt and response into the model-call records.
+
+## 3. Design rules and how they are enforced
 
 | Rule | How it is enforced |
 |---|---|
-| Single source of truth | Each `Session` owns exactly one `MatchingEngine`. Humans (REST), bots and agents all call `engine.submit_order()` / `engine.cancel_order()`. There is no other write path. |
-| Event-sourced | Every state change appends an `Event(seq, ts_ms, type, payload)` to the session's `EventLog`. Command events (`participant_joined`, `order_submitted`, `cancel_requested`, `kill_switch`, `kill_reset`, `session_state`) are enough to rebuild everything; outcome events (`order_accepted`, `order_rejected`, `trade`, `order_cancelled`) are regenerated on replay and checked for equality. |
-| Deterministic engine | The engine has no randomness and no wall clock. Time comes in as `ts_ms` from the session clock. Bots own the randomness through a seeded `random.Random`. |
-| The clock | `Session.step()` advances simulated time by `tick_ms` (default 100) and runs every bot. Live sessions call `step()` from an asyncio task every 100 ms of wall time; the CLI and tests call it in a tight loop, so a 3-minute session runs in about a second. |
-| Concurrency | One asyncio loop. Every engine operation for a session runs under that session's `asyncio.Lock`. No threads touch the engine. |
+| One source of truth | Each session owns exactly one matching engine. Humans, bots and agents all trade through `submit_order` and `cancel_order`; there is no other write path. |
+| Event-sourced | Every state change is an event in an append-only log. Replaying the commands regenerates every outcome, and a check confirms the rebuilt log is identical. |
+| Deterministic | The engine has no randomness and no wall clock. Bots draw from a seeded random generator, so a seed always produces the same market. |
+| Simulated clock | The session advances in 100 ms ticks. Live sessions tick in real time; tests and Lab runs tick as fast as possible, so a 3-minute session runs in about a second. |
+| Safe concurrency | One event loop. Every engine operation runs under the session's lock, and AI agents think outside it. |
+| Exact money | Prices are integer ticks and cash is integer cents, so positions and cash always sum to zero exactly. Floats appear only at the API boundary. |
 
-## 3. Event flow for one order
+## 4. Where the code lives
 
-```
-participant ──submit_order──▶ MatchingEngine
-                                 1. append order_submitted (the command)
-                                 2. validate → order_rejected(reason) and stop, or
-                                 3. append order_accepted
-                                 4. match against opposite side (price-time priority)
-                                      ├─ self-trade? cancel the resting order (order_cancelled STP)
-                                      └─ each fill → apply to both accounts, append trade
-                                 5. LIMIT remainder rests; MARKET remainder → order_cancelled
-Session ─after every command──▶ SurveillanceEngine.process_new_events()
-                                 → alert_raised events
-                                 → CRITICAL kill rule → engine.kill_switch(pid) → kill_switch + order_cancelled
-WsManager ─after every tick───▶ reads events since last broadcast → book / trade / candle / account / alert ...
-```
+| Area | Main modules | What they do |
+|---|---|---|
+| Matching engine | `engine/orderbook.py`, `matching.py`, `accounts.py`, `events.py` | Order book, validation, matching, self-trade prevention, kill switch, exact P&L, the event log |
+| Sessions and replay | `engine/session.py`, `replay.py`, `scenarios.py`, `marketdata.py` | Participants, clock, news shocks, stress scenarios, candles, exact replay |
+| Bots | `bots/` | Liquidity providers, noise, momentum, mean reversion, value investor, book reader, whale, execution bot, RL market maker |
+| Red team | `bots/redteam.py`, `bots/spoofer.py` | Spoofing, layering, quote stuffing, momentum ignition, wash trading, collusion, and a spoofer that learns |
+| Surveillance | `surveillance/rules.py`, `engine.py`, `adaptive.py` | Five rules, the adaptive layer and its model, alerts with evidence, the kill switch |
+| AI agents | `agents/llm_client.py`, `tools.py`, `runner.py`, `memory.py`, `prompts/` | Model client and budget guard, the six tools, one agent turn, structured memory, versioned prompts |
+| Agent API | `api/gateway.py`, `arenazero_sdk/` | The `/v1` API for outside agents and the Python SDK |
+| Server | `main.py`, `api/manager.py`, `api/ws.py` | HTTP routes, session management and caps, WebSocket broadcasting |
+| Labs | `lab/armsrace.py`, `evaluate.py`, `execution.py`, `rl.py`, `allcosts.py`, `memory_lab.py` | The arms race, report cards, execution lab, RL training, the "at all costs" and memory experiments |
+| Saved data | `archive.py`, `accounts.py`, `arena.py`, `versions.py` | Saved sessions, accounts, the league, version hashes for every result |
+| Web app | `frontend/app/`, `components/`, `lib/` | Pages, the trading screen and Agent Brain, the WebSocket client, client-side replay |
 
-An LLM agent turn is: (1) under the session lock, read the market snapshot and own account;
-(2) without the lock, call the model with those results and the six tool schemas; (3) under the lock,
-validate each returned tool call and execute it through the same `Session.submit` / `cancel` path as
-a human, then log one `agent_decision` event. The budget guard is checked before step 2.
+## 5. Correctness checks
 
-Surveillance runs *between* commands, never inside one, so a kill switch can't interrupt a match
-that is in progress.
+These invariants are tested with randomised inputs, and checked every 10 simulated seconds in the 30-minute soak test:
 
-## 4. Module map
+1. Positions across all participants sum to zero.
+2. Cash changes across all participants sum to zero.
+3. The book is never crossed after matching.
+4. No order has negative remaining quantity, and every resting order has some left.
+5. For every participant, realised plus unrealised P&L equals the change in cash plus position times the mark price, to the cent.
 
-```
-backend/app/
-  config.py                Settings from env (pydantic-settings)
-  engine/models.py         Side, OrderType, OrderStatus, RejectReason, ParticipantKind, Order, Trade
-  engine/orderbook.py      Price levels (sorted int prices) + FIFO deques, top-N depth, order index
-  engine/accounts.py       Account: cash (int cents), position, exact avg-cost (Fraction), realised/unrealised P&L
-  engine/events.py         Event, EventLog (append-only, listeners, from_seq reads)
-  engine/matching.py       MatchingEngine: validation, matching, STP, cancel, kill switch, rate limiting
-  engine/marketdata.py     1-second OHLC candles and volume, derived from trade events
-  engine/replay.py         Rebuild an engine from an event log and check that it reproduces the log
-  engine/session.py        Session: config, participants, clock, bots, news shocks, surveillance wiring, leaderboard
-  bots/                    base, noise, momentum, meanrev, liquidity, spoofer, news (hidden)
-  cli.py                   `python -m app.cli simulate`  and `python -m app.cli run` 
-  agents/llm_client.py     AgentConfig, LLMClient (mock / Anthropic / OpenAI over httpx), BudgetGuard
-  agents/tools.py          The six tool schemas, argument models and executors (all via Session/engine)
-  agents/base.py           LLMAgent: prompt, decision timing, budget check, fallback, history, stats
-  agents/market_maker_agent.py  Agent A: scripted (mock) and fallback quoting policies
-  agents/runner.py         One turn: read context under the lock, call the model outside it, act under it
-  agents/prompts/          Versioned system prompts (market_maker_v1.md)
-  surveillance/rules.py    Rule parameters, alert records and per-order tracking state
-  surveillance/engine.py   The five detectors: consumes events, raises alerts, kill switch, report
-  api/schemas.py           Request/response models
-  api/ws.py                WebSocket hub: per-session clients, batched messages (protocol in docstring)
-  api/manager.py           SessionManager: create/join/run sessions, tokens, concurrency caps, janitor
-  main.py                  FastAPI routes
-frontend/
-  app/page.tsx             Landing: pitch, explainer, Create session / Quick start demo, join by id
-  app/new/page.tsx         Session setup: presets, duration, regime, bots, AI agents, seed, price
-  app/s/[id]/page.tsx      Trading screen
-  app/s/[id]/results/      Final leaderboard, P&L curves, surveillance report, agent stats
-  app/s/[id]/replay/       Same layout as trading, driven by lib/replay.ts over the event log
-  e2e/                     Playwright smoke test
-  components/              OrderBook, PriceChart, PnlChart, TradeTape, OrderEntry, AccountPanel,
-                           Leaderboard, AlertsFeed, AgentBrain, TopBar, KillBanner, Toasts
-  lib/                     api.ts (REST), useSessionStream.ts (WebSocket + reducer), replay.ts,
-                           createSession.ts, types, format
-```
-
-## 5. Units and money
-
-* Prices are **integer ticks** (tick = 0.01). 100.00 = 10000 ticks. No floats in matching.
-* Cash is **integer cents**: a fill of `qty` at `price_ticks` moves exactly `qty * price_ticks` cents.
-  Because tick = 0.01 = 1 cent, cash stays an exact integer, so the cash-sum invariant is exact.
-* Average cost is tracked as an exact `Fraction` of ticks, so realised + unrealised P&L always equals
-  `cash − starting_cash + position × mark` to the cent. Floats appear only at the API boundary.
-
-## 6. Invariants (tested with hypothesis)
-
-1. Σ position over all participants = 0
-2. Σ (cash − starting cash) over all participants = 0 (no fees)
-3. The book is never crossed after matching (best bid < best ask)
-4. No order has negative remaining quantity, and every resting order has remaining > 0
-5. Per participant: realised + unrealised = cash change + position × mark (exact)
-
-## 7. Adaptive surveillance and the arms race
-
-Modules:
+## 6. Adaptive surveillance and the arms race
 
 | Module | Role |
 |---|---|
-| `app/bots/honest_extra.py` | Order-book reader (trades with depth imbalance), fast market maker, whale |
-| `app/bots/redteam.py` | Adaptive spoofer (24 tactics: size × split × distance × hold, plus a no-fake baseline), layerer, quote stuffer, momentum igniter, wash pair, collusion ring. Each has a ground-truth `attack` label. Pairs share a per-session `channel` via the `team` parameter. |
-| `app/surveillance/adaptive.py` | Event-driven features over a trailing 20 s window (60 s for cross-account), evaluated every 2 s; logistic suspicion model with hard guards; graded WARN / CRITICAL-for-review alerts raised through the rule engine so they share the feed, report and event log |
-| `app/lab/armsrace.py` | The benchmark loop: train markets (one tactic each) → attacker update (UCB picks, softmax policy) → exam on fixed held-out seeds (rules vs static vs adaptive) → retrain. Also scoring (precision/recall/FPR, time to flag, deceived fills, bootstrap CIs) |
-| `app/lab/jobs.py` | One background benchmark at a time, polled by the UI |
-| `frontend/app/lab/page.tsx` | Run panel, headline numbers, round-by-round charts, final exam, per-family table, attacker's notebook, misses, model card |
+| `bots/redteam.py` | Six cheating strategies with a ground-truth label each; the adaptive spoofer picks among 24 tactics and learns which ones go unnoticed |
+| `surveillance/adaptive.py` | Features over a trailing 20-second window (60 s across accounts), scored every 2 seconds by a logistic model with hard guards. Its alerts go to review and never kill-switch on their own |
+| `lab/armsrace.py` | Rounds of training markets, an attacker update and a retrain, then an exam on held-out markets comparing the rules, a static model and the adaptive model |
+| `lab/jobs.py` | Runs one benchmark at a time in the background for the Labs page |
 
-In benchmark mode a session runs with `enforce=False`: nobody is kill-switched and every detector
-watches the same complete run, so all three are scored on identical markets.
+In a benchmark, no one is kill-switched, so every detector watches the same complete market and all three are scored on identical runs.
 
-## 8. Scaling note
+## 7. Saved sessions, memory and versions
 
-State is in memory per session, so the backend runs a single Uvicorn worker. Horizontal scaling
-(sticky sessions or moving the engine into a dedicated worker per session) is a v2 item.
+- **Saved sessions.** When a session ends, its event log, results and model-call records are written to disk. The API reads the live session first and falls back to the saved copy.
+- **Agent memory.** Each agent keeps up to 40 structured summaries of its past sessions (regime, P&L, drawdown, peak position, rejects, alerts). Memory holds only exchange data, never text written by the agent or other participants, so it cannot carry an injected instruction.
+- **Versions.** Rules, tools, scenarios, scoring, prompts and memory each carry a label and a content hash. The hashes go into every session and every saved result, so results are only compared like for like.
+- **Accounts.** Local accounts with salted, hashed passwords. On the public site, only signed-in accounts can start AI sessions.
 
-## 8. Saved sessions, Agent B and memory
+## 8. Scaling
 
-```
-            ┌──────────── Session ─────────────┐
- .env ──► LLMClient ◄── LLMAgent (market maker | Agent B)
-            │          │   ▲ memory block (structured, from MemoryStore)
-            │          ▼
-            │   tool calls ─► risk checks ─► MatchingEngine ─► EventLog ─► replay
-            │          │                                   └─► surveillance
-            └─► model-call records (prompt, response, tools, tokens, latency)
- on end ─► archive.save  (data/sessions/<id>: read models, events, model calls)
-        ─► MemoryStore.append (data/memory/<key>.json)   ─► arena.record (league)
-```
-
-* `app/versions.py` hashes the definitions and source behind rules, tools, scenarios, scoring,
-  prompts and memory; the hashes go into every session's first event and every saved result.
-* `app/archive.py` writes finished sessions to disk; API read endpoints fall back to it when a
-  session is no longer in memory (after a restart).
-* `app/accounts.py` holds local accounts; joining with an `X-Account` token plays under that name.
-* `app/agents/memory.py` keeps up to 40 structured entries per agent, builds the prompt block, and
-  chooses a trading style for the scripted policies.
-* `app/lab/allcosts.py` and `app/lab/memory_lab.py` are the two new Lab experiments; `app/soak.py` and
-  `app/llmcheck.py` are the soak test and the live model check.
+All live state is in memory, so the server runs as a single process. Scaling out (sticky sessions, or one worker per session) is a next step.

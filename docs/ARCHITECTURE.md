@@ -2,9 +2,11 @@
 
 Arena Zero is a simulated exchange for one synthetic asset, ZERO. Humans, rule-based bots and LLM agents all trade on the same central limit order book. A surveillance engine watches every event and stops manipulation and risk breaches, up to an automatic kill switch.
 
+> **The core idea:** every order, from a person, a bot or an AI agent, goes through the same engine, the same risk checks and the same surveillance. An AI agent gets no back door.
+
 ## 1. System overview
 
-![Arena Zero system overview](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_overview.png)
+![Arena Zero system overview](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_overview.gif)
 
 - **Web app** (Next.js on Vercel): the landing page, the trading screen, Arena Zero Play, Arena Zero Labs, and results and replay. Orders and controls go over REST; market data, account updates, alerts and the clock come back over a WebSocket.
 - **Exchange server** (FastAPI on Railway): one process holds every live session in memory. Each session has its own matching engine, bots, AI agents, surveillance, lock and clock.
@@ -14,7 +16,7 @@ Arena Zero is a simulated exchange for one synthetic asset, ZERO. Humans, rule-b
 
 ## 2. How an order and an AI turn flow
 
-![Order flow and AI agent turn](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_flow.png)
+![Order flow and AI agent turn](https://raw.githubusercontent.com/ayanasabharwal/arena-zero/main/docs/img/architecture_flow.gif)
 
 Every order, from a person, a bot or an AI agent, takes the same path:
 

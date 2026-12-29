@@ -14,7 +14,8 @@ Design decisions are recorded in [`docs/DECISIONS.md`](../DECISIONS.md).
 
 | What | Used for | Notes |
 |---|---|---|
-| HKUST Generative AI API (OpenAI-compatible) | The AI agents' decisions when `LLM_PROVIDER=openai` | Models are set in `.env` (`LLM_MODEL_FAST`, `LLM_MODEL_SMART`). The key is never in the repo. |
+| OpenRouter, model DeepSeek V4 Flash (`deepseek/deepseek-v4-flash`) | The AI agents' decisions on the public site | Set through Railway environment variables. Capped at $0.10 per session and $1 per day. The key is never in the repo. |
+| HKUST Generative AI API (OpenAI-compatible) | The AI agents' decisions in local development | Models are set in `.env` (`LLM_MODEL_FAST`, `LLM_MODEL_SMART`). The key is never in the repo. |
 | Mock provider (built in) | Default; tests and the shipped Lab results | A fixed script, no network, no cost. |
 
 No market data is used: every price comes from the simulation.
@@ -27,7 +28,7 @@ Ruff (MIT), Black (MIT).
 
 Frontend (TypeScript): Next.js (MIT), React and React DOM (MIT), TradingView Lightweight Charts
 (Apache-2.0; its attribution logo appears on the price chart), Tailwind CSS (MIT), PostCSS and
-Autoprefixer (MIT), TypeScript (Apache-2.0). Development: ESLint (MIT), Prettier (MIT), Playwright
+Autoprefixer (MIT), TypeScript (Apache-2.0), Fontsource Inter and Space Grotesk (SIL Open Font Licence). Development: ESLint (MIT), Prettier (MIT), Playwright
 (Apache-2.0).
 
 Versions: minimums in `backend/requirements*.txt`, exact pins in `frontend/package.json`.

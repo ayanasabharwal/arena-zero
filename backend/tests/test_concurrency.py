@@ -1,4 +1,4 @@
-"""Milestone 6: concurrency and race conditions.
+"""Concurrency and race conditions.
 
 Many clients at once against a running session (real clock, AI agent thinking outside the lock),
 races at every cap (agents per session, sessions per server), and parallel writes to the files the

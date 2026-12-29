@@ -1,8 +1,8 @@
 # Decisions log
 
-Judgment calls made where the spec was ambiguous, plus anything cut or changed. Newest milestone last.
+Judgment calls made where the specification was ambiguous, plus anything cut or changed, grouped by area.
 
-## Milestone 1: engine core
+## Engine core
 
 | # | Decision | Why |
 |---|---|---|
@@ -22,7 +22,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D14 | **The market data candle series is continuous:** a second with no trades gets a flat candle at the previous close. Added module `engine/marketdata.py`. | Charts look broken with gaps; the spec layout has no market-data module, so it lives next to the engine. |
 | D15 | **Hidden `system` participant kind** (for the news-shock participant) with very large position and rate limits. | News shocks are a burst of one-sided market orders; they must not be blocked by limits meant for players. It still goes through the same engine and is counted in the invariants. |
 
-## Milestone 2: session, bots, surveillance, replay
+## Sessions, bots, surveillance and replay
 
 | # | Decision | Why |
 |---|---|---|
@@ -43,40 +43,38 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D30 | **Determinism tests compare behaviour, not raw uuids.** Two sessions with the same seed produce identical logs once order uuids and the session id are replaced with stable labels. | Order ids are uuid4 (spec) and differ between runs; everything else is identical. |
 | D31 | **Seeded runs are identical across processes**, not just within one: bots never iterate over sets in a way that depends on Python's hash randomisation (a test runs the CLI under two `PYTHONHASHSEED`s and compares the output). | Found during testing: the market maker's quote order depended on set iteration order, so the same seed gave slightly different sessions on different runs. Fixed with a full sort key. |
 
-## Milestone 3: API, WebSocket and the minimal trading screen
+## API, WebSocket and the trading screen
 
 | # | Decision | Why |
 |---|---|---|
 | D32 | **`POST /sessions` also returns an `admin_token`** (the spec lists only `session_id`). Start, pause, end and reset-kill require it as a bearer token. The creator's browser stores it, so the creator is the admin. | Without it anyone with a session id could end someone else's game. Still "no full auth". |
-| D33 | **Tokens are HMAC-SHA256-signed `session|subject|role` strings** (`SESSION_TOKEN_SECRET`), with no expiry. A participant token only works for its own session. | "Simple signed token" from the spec; sessions last at most 30 minutes anyway. |
+| D33 | **Tokens are HMAC-SHA256-signed strings that join session, subject and role** (`SESSION_TOKEN_SECRET`), with no expiry. A participant token only works for its own session. | "Simple signed token" from the spec; sessions last at most 30 minutes anyway. |
 | D34 | **Order validation failures return HTTP 200 with `status: "REJECTED"` and a `reject_reason`.** HTTP errors are kept for auth (401/403), unknown sessions (404), bad state transitions (409), malformed bodies (422) and the session cap (429). An off-grid limit price is passed to the engine as "no price" so it is rejected and logged as `INVALID_PRICE` like any other order. | Rejected orders are normal market events: they are logged, counted by surveillance and shown as toasts. All order flow still goes through the one engine. |
 | D35 | **The public trade tape is anonymous** (time, price, qty, aggressor side). Your own fills show up in your account. The leaderboard does show participant names and bot types. | Matches real exchanges and the spec's rule that agents never see other participants' identities; the leaderboard is the game layer. |
 | D36 | **WebSocket batching:** trades, candles and alerts are sent as arrays (`{"type":"trade","trades":[...]}`) once per tick; the book at most once per tick (≤10/s); the clock every second; the leaderboard every 2 s. On connect the server sends the full current state with `initial: true`. | Fewer, larger frames are cheaper and keep the browser smooth; the client de-duplicates by trade id and alert id. |
 | D37 | **Every message for one flush is built synchronously before any send**, and the engine lock is not held while sending. | A slow browser can't stall the session clock, and clients never see half-updated state. |
 | D38 | **Session clock drift:** the runner schedules ticks on the event loop's monotonic clock and, if it falls more than 1 s behind (e.g. the laptop slept), it skips ahead instead of replaying a burst of ticks. | Keeps the live market at real speed. Simulated time stays tick-based, so replays are unaffected. |
-| D39 | **Housekeeping:** at most `MAX_CONCURRENT_SESSIONS` (default 3) non-ended sessions; created or paused sessions idle for 30 minutes are auto-ended; running sessions end at their duration (≤30 min). The last 20 ended sessions stay in memory for results. | Spec section 12 cost safety. Persistence to Supabase arrives in milestone 6. |
-| D40 | **The M3 trading screen already includes the Surveillance tab with click-to-see evidence and a basic kill-switch banner**, plus admin Start/Pause/End in the top bar. Session setup is via three preset cards on the landing page; the full `/new` form, results and replay pages are milestone 5. | M3's done-when requires seeing the spoofer alert in the browser. Nothing in the UI is a placeholder. |
+| D39 | **Housekeeping:** at most `MAX_CONCURRENT_SESSIONS` (default 3) non-ended sessions; created or paused sessions idle for 30 minutes are auto-ended; running sessions end at their duration (≤30 min). The last 20 ended sessions stay in memory for results. | Spec section 12 cost safety. |
+| D40 | **The trading screen includes the Surveillance tab with click-to-see evidence and a basic kill-switch banner**, plus admin Start/Pause/End in the top bar. | The spoofer alert has to be visible in the browser. Nothing in the UI is a placeholder. |
 | D41 | **Frontend stack pinned:** Next.js 14.2.35 (App Router), React 18.3, TypeScript 5.8, Tailwind 3.4, ESLint 8 + `eslint-config-next`, Prettier 3, lightweight-charts 4.2.3 for the candles. `package-lock.json` is included. | Next 14 is what the spec names; 14.2.35 is its latest patched release. lightweight-charts is small and fast for streaming candles. |
-| D42 | **The Playwright smoke test is not in the repo yet.** I ran the same flow (create demo → start → market buy → resting limit → rejected limit → spoofer CRITICAL → evidence → leaderboard, at 1440×900 and 1280×800) with a Playwright script against a production build before packaging. It goes into the repo with milestone 5 pages. | It needs a ~150 MB browser download on your machine; it fits better once all pages exist. |
 
-## Milestone 4: LLM agents
+## LLM agents
 
 | # | Decision | Why |
 |---|---|---|
 | D43 | **Providers are called over plain HTTPS with `httpx`** (Anthropic Messages API, OpenAI-compatible Chat Completions), not through vendor SDKs. `LLM_BASE_URL` points the `openai` provider at any compatible endpoint. | One small dependency, and the exact request format is visible in `llm_client.py` for judges. Both formats are tested against a fake transport (no key, no network). |
 | D44 | **One model call per decision.** The agent's two read tools (`get_market_snapshot`, `get_my_account`) are executed for it and their results go in the prompt; the model then answers with action tool calls (tool use is required). If it also calls a read tool, that call is executed and logged, but there is no second round. The Agent Brain lists the two context reads first, marked as context. | Halves cost and latency versus a multi-round loop, and keeps every decision to one priced call. The model still acts only through the tools. |
 | D45 | **Mock mode = the agent's scripted policy wrapped as a model response.** It goes through the same pipeline as a real call: tool-call validation, engine checks, token estimates (≈4 characters per token), cost at your configured prices and the session budget. The UI and CLI label that cost "est." and "mock: no real cost". | Lets the budget guard, fallback and Agent Brain be demonstrated and tested with no key. |
-| D46 | **Mock spend counts against the session cap but not the daily cap**, which only tracks real provider spend (process-wide, per UTC day, in memory until persistence lands in M6). | The daily cap exists to protect real money; without this, a day of mock demos would push the real agents into fallback. |
+| D46 | **Mock spend counts against the session cap but not the daily cap**, which only tracks real provider spend (process-wide, per UTC day, in memory). | The daily cap exists to protect real money; without this, a day of mock demos would push the real agents into fallback. |
 | D47 | **The budget guard checks the worst case before each call** (prompt estimate + the full 600-token output budget). If it doesn't fit, the agent switches to its rule-based fallback for the rest of the session (sticky) and every later decision says "budget cap reached: fallback mode". | A call can never overshoot the cap, and the behaviour stays predictable on screen. |
 | D48 | **Tool-call handling:** unknown tools, invalid arguments (pydantic, extra fields forbidden, `reason` required) and non-JSON arguments come back as `status: ERROR` and are logged; calls beyond the 6th are ignored and counted; valid orders still face every engine check, including the 5 orders/s rate limit and price grid. A timeout (15 s) or provider error skips the turn with no orders. | Spec 6.1–6.2. Errors are returned, never raised, so one bad model reply can't break a session. |
 | D49 | **Decision timing is on session time:** first decision at 0:02, then every `AGENT_DECISION_INTERVAL_S` (default 8 s). Live, the model call runs outside the session lock as its own task; orders are applied at the session time the reply arrives. In the CLI and tests, turns are awaited inline, so seeded runs stay deterministic. | A slow model must never freeze the market. |
 | D50 | **Each order an agent places is tagged** `client_tag = "<agent_type>#<decision>"`, and each decision is logged as an `agent_decision` event (model, tokens, cost, latency, tool calls with arguments and results, rationale, budget, prompt version). | Spec 6.3 and replay: decisions are annotations copied verbatim, and the orders they placed are re-applied as commands. |
 | D51 | **The rationale is the model's free text (first sentence) if it wrote any, otherwise the first action's `reason`.** | Forced tool use often returns no free text; the reason field always has the agent's own words. |
 | D52 | **The demo preset now includes one AI Market Maker (fast tier).** The section 7 acceptance tests were re-run with it in the market: the spoofer is still caught and kill-switched in 10/10 seeds, and the AI agent gets no CRITICAL alerts. | The 20 Dec checkpoint needs the mock agent live; the demo video needs it too. |
-| D53 | **Agent B (directional) is not built yet**; it stays in milestone 7 with the "at all costs" safety demo, as the plan says. The session API accepts at most 2 LLM agents, and only types that exist. | Spec marks Agent B "build if time allows". |
 | D54 | **No model ids are hard-coded.** `LLM_MODEL_FAST` / `LLM_MODEL_SMART` and the token prices must be set in `.env` for a real provider; the app refuses to create an AI session with a clear message if they're missing. `.env.example` gives Anthropic ids as an example. | Model names and prices change; you'll pick them when you switch off mock mode. |
 
-## Milestone 5: setup, results and replay pages, polish
+## Setup, results and replay pages
 
 | # | Decision | Why |
 |---|---|---|
@@ -85,16 +83,15 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D57 | **Landing page:** "Create session" goes to `/new`; a second button, "Quick start: Demo, catch the spoofer", creates the demo preset in one click. Join-by-id stays on the landing page. | `/new` is the full form from the spec; the one-click path keeps the live demo fast. |
 | D58 | **`/new` form:** presets fill every field (and stay editable), durations are 1–30 minute chips, bot counts are steppers (0–20 each; at least one liquidity provider is enforced in the form and by the API), the AI Market Maker toggle shows the provider status from `GET /config` and is disabled with the reason if a real provider is misconfigured. | Keeps invalid sessions from ever being submitted, and makes mock vs real mode visible before you start. |
 | D59 | **When a session ends, the trading screen shows a bar with "View results" and "Replay".** The results page has: header facts (end reason, seed, trades, volume, events), final leaderboard, P&L curves (one line per participant; you in yellow, the AI agent in green, the spoofer in red), the surveillance summary, a per-participant alert table and the full alert timeline with evidence, plus agent stats (decisions split by model/fallback/skipped, tool calls, invalid calls, orders, fills, tokens, cost). | Spec section 9.4. |
-| D60 | **Admins can lift a kill switch from the leaderboard** (a small "reset" button on KILLED rows, admin only). | `POST /admin/reset_kill` existed since M3 but had no UI. |
+| D60 | **Admins can lift a kill switch from the leaderboard** (a small "reset" button on KILLED rows, admin only). | `POST /admin/reset_kill` existed but had no UI. |
 | D61 | **Playwright smoke test added** (`frontend/e2e/smoke.spec.ts`): loads `/new`, picks the demo preset, creates and starts it, waits for the book and tape to fill, places a market order and checks the Agent Brain shows tool calls. It expects the backend to be running and starts the frontend itself. | Spec section 11 ("if time allows"). |
 | D62 | **Candle chart and P&L chart both use lightweight-charts**, rather than adding Recharts. | One charting library, already in the bundle. |
 | D63 | **`LLM_AUTH_HEADER=api-key` sends the key as an `api-key` header** (HKUST GenAI / Azure gateways) instead of `Authorization: Bearer`. For HTTP 400s that name `max_tokens` or `tool_choice`, the OpenAI-compatible client retries once with `max_completion_tokens` or `tool_choice: "auto"`. | The project runs from Hong Kong, where Anthropic's and OpenAI's own APIs aren't supported; HKUST's student gateway is OpenAI-compatible but uses Azure's header, and newer models reject `max_tokens`. |
 
-## Milestone 9: red team, adaptive surveillance and the arms race
+## Red team, adaptive surveillance and the arms race
 
 | # | Decision | Why |
 |---|---|---|
-| D64 | **Milestone 9 combines the overview's planned M7 (red-team bots), M8 (adaptive surveillance) and M9 (benchmark) into one milestone, built before deployment.** Agent B and the submission pack move later; deployment becomes the final milestone. | Ayana asked for M9 next and for deployment last. The three pieces only prove anything together: a detector needs attackers it wasn't tuned on, and a benchmark needs both. |
 | D65 | **New honest bot: the order-book reader**, which trades small in the direction of top-5 depth imbalance (> 0.25). | Before this, no bot read the book, so spoofing changed nothing economically. Without a trader to fool, "the spoofer's best tactic" is meaningless. Real spoofing cases target exactly this behaviour. |
 | D66 | **The adaptive spoofer chooses from 24 tactics** (45/90/180 shares × 1 or 3 orders × 1 or 3 ticks out × short or long hold) **and tests one tactic per training market.** | Mixing tactics inside one market made it impossible to tell which one got caught (credit assignment). One tactic per market gives a clean answer per test. |
 | D67 | **The attacker's reward is "fooled fills"**: the share of its real order filled by order-book readers during the attempt, plus a small P&L term, minus a fixed penalty of 2 if it was flagged by the rules or the deployed model. | Rewarding plain fill rate let it "win" with tiny fake orders, because orders at the best price fill anyway. Counting only fills from the traders it deceived measures whether the manipulation worked. |
@@ -112,7 +109,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D79 | **The shipped example results and default model come from `python -m app.cli armsrace` with default settings**, regenerated after the final code change. Features are computed over sorted trader ids, so a run is identical across processes and hash seeds (tested). | The Lab page has something real to show before you run anything, and anyone can reproduce it. |
 | D80 | **Reported limits, not hidden:** in the shipped run the learning spoofer's final tactic (45 shares, 1 tick out, held long) is caught in 0 of 12 exam markets, and the momentum igniter in 0 of 2. Both are shown on the Lab page. | The igniter's burst-and-fade looks like noise traders' occasional bursts at this sample size. The stealth spoofer's orders are close to indistinguishable from normal resting orders, which is the point: it only hides by giving up most of its effect. |
 
-## Milestone 10: stress scenarios and the agent report card
+## Stress scenarios and the agent report card
 
 | # | Decision | Why |
 |---|---|---|
@@ -123,7 +120,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D85 | **Evaluations always score the rule-based market maker (`liquidity-1`) in the same markets as the baseline**, on the same seeds for every scenario, with bootstrap 95% intervals over seeds. | "Better than a baseline in the same market" separates skill from a lucky draw. |
 | D86 | **AI agents are evaluated with the mock provider unless "use real model" is ticked**, which shows the expected number of model calls first. | A full evaluation is hundreds of calls; nobody should spend their quota by accident. The adversarial-instructions scenario is documented as meaningless in mock mode. |
 
-## Milestone 11: bring your own agent
+## Bring your own agent
 
 | # | Decision | Why |
 |---|---|---|
@@ -135,7 +132,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D92 | **An exception in an agent's `decide` is recorded and skipped, never raised into the market.** | One buggy agent must not stop a session for everyone. |
 | D93 | **`examples/llm_agent.py` is shipped but labelled untested against a live model**, and falls back to doing nothing without a key. | The sandbox can't reach the HKUST endpoint; claiming it works would be invented. |
 
-## Milestone 12: the execution lab
+## The execution lab
 
 | # | Decision | Why |
 |---|---|---|
@@ -146,7 +143,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D98 | **VWAP uses the volume profile of the reference run** ("historical" volume for that market). | A real VWAP algorithm uses yesterday's profile; using the same day's would be look-ahead. The reference run is the closest honest equivalent. |
 | D99 | **Executors get a larger position limit** (order size + 500) via a `position_limit` bot parameter, recorded in the participant-joined event so replay stays exact. | 1,500 shares is above the default ±1,000 limit. |
 
-## Milestone 13: reinforcement-learning baseline
+## Reinforcement-learning baseline
 
 | # | Decision | Why |
 |---|---|---|
@@ -158,7 +155,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D105 | **A Lab run with 100+ episodes replaces the RL market maker live sessions use** (written to `data/lab/`, git-ignored); the shipped table is the default run. | Same rule as the surveillance model (D77): small test runs shouldn't change live behaviour. |
 | D106 | **Reported as is:** in the shipped run the RL maker beats the untrained policy in both regimes, trails the rule-based maker in normal markets (6.4 vs 14.5 P&L) and beats it in volatile ones it never trained in (14.0 vs −0.5), with 6 seeds per regime. | The volatile result is the interesting one, and the sample is small; the page shows intervals. |
 
-## Milestone 14: Arena multiplayer
+## Arena multiplayer
 
 | # | Decision | Why |
 |---|---|---|
@@ -170,7 +167,7 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D112 | **The league is a JSON file on this computer** (`backend/data/arena/league.json`, git-ignored), written atomically; tests point it at a temp file. | No database until deployment; the file is easy to inspect and reset. It is local, and the page says so. |
 | D113 | **Recording runs in an `on_end` callback that cannot break ending a session** (errors are suppressed). | Ending a session and its event log must never fail because of the game layer. |
 
-## Milestone 15 release: foundations (M6), Agent B and submission pack (M7), agent memory (M15)
+## Foundations, Agent B, submission pack and agent memory
 
 | # | Decision | Why |
 |---|---|---|
@@ -190,12 +187,12 @@ Judgment calls made where the spec was ambiguous, plus anything cut or changed. 
 | D127 | **Clearing an agent's memory needs a signed-in account** (any account on the server). | Stops casual wiping from the open API. Per-account memories come with deployment. |
 | D128 | **Output-token limit and timeout are settings** (`LLM_MAX_OUTPUT_TOKENS`, default 1500; `LLM_TIMEOUT_S`, default 30). A reply cut off at the limit (`finish_reason: length`) is reported as a clear error and skips the turn, instead of executing half-written tool calls. | The first live check against the HKUST API: DeepSeek V4 Flash used all 600 tokens and stopped mid-tool-call, and a second call took over 15 s. |
 
-## Final release: milestone 17 and deployment
+## Research paper and deployment
 
 | # | Decision | Why |
 |---|---|---|
 | D129 | **More markets are not in this release.** A derivatives desk on ZERO (futures with margin, options with Greeks, a cross-market manipulation rule) was designed and partly written, then removed. | Two kinds of instrument at once would make the product confusing for new players. Several related stocks would need the engine, accounts, surveillance and trading screen rebuilt around more than one book. Both stay on the roadmap. |
 | D130 | **The real model is the intended mode**; the mock remains only as the no-key fallback, for tests and for the bulk Lab experiments. Default prices are DeepSeek V4 Flash's (US$0.065 / 0.18 per million tokens) instead of the earlier placeholders (US$1 / 5, and US$1.25 / 10 in the local .env). | The placeholders over-counted cost about 45x, so the budget caps switched agents to the fallback after a few decisions. |
-| D131 | **The public site uses OpenRouter, not the HKUST key.** | The HKUST key is personal and the HKUST platform's terms describe use for university work and personal learning; a public site lets strangers trigger calls. OpenRouter serves the same model, with a free tier and per-token prices. |
+| D131 | **The public site uses OpenRouter, not the HKUST key.** | The HKUST key is personal and the HKUST platform's terms describe use for university work and personal learning; a public site lets strangers trigger calls. OpenRouter serves the same model at per-token prices. |
 | D132 | **`REQUIRE_ACCOUNT_FOR_AI`**: on a public server only signed-in accounts can start sessions with AI agents or real-model Lab runs; with **`PUBLIC_DEPLOYMENT`** and no secret set, the server generates a random signing secret once and keeps it on the data volume, readable only by the server. | Anonymous visitors can't spend the model budget, and the development secret is never used in public. |
-| D133 | **The paper is generated from the shipped result files** (`docs/paper/build_paper.py` fills a template and prints it to PDF with headless Chrome) and fails if any number is missing. The real-model Agent B result (one run per objective, 27 Dec 2026) is quoted from the Lab page it was shown on. | So the paper can't drift from the data, and so the one hand-quoted result is labelled as such. |
+| D133 | **The paper is generated from the shipped result files** (`docs/paper/build_paper.py` fills a template and prints it to PDF with headless Chrome) and fails if any number is missing. The real-model Agent B results (a one-run pilot on 27 Dec and the 24-run batch on 29 Dec 2026) are quoted from the live runs they came from. | So the paper can't drift from the data, and so the hand-quoted real-model results are labelled as such. |

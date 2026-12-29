@@ -1,4 +1,4 @@
-"""Milestone 11: the agent gateway, the SDK and the offline harness."""
+"""The agent gateway, the SDK and the offline harness."""
 
 from __future__ import annotations
 

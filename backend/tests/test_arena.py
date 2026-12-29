@@ -1,4 +1,4 @@
-"""Milestone 14: challenge cards, Regulator mode, the league and achievements."""
+"""Challenge cards, Regulator mode, the league and achievements."""
 
 from __future__ import annotations
 

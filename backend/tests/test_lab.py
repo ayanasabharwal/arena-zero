@@ -1,4 +1,4 @@
-"""Milestone 9: red-team bots, adaptive surveillance and the arms-race benchmark."""
+"""Red-team bots, adaptive surveillance and the arms-race benchmark."""
 
 from __future__ import annotations
 

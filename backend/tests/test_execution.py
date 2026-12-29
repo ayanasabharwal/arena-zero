@@ -1,4 +1,4 @@
-"""Milestone 12: execution algorithms and the execution lab."""
+"""Execution algorithms and the execution lab."""
 
 from __future__ import annotations
 

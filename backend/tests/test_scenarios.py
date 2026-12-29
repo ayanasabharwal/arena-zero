@@ -1,4 +1,4 @@
-"""Milestone 10: stress scenarios, report cards and evaluations."""
+"""Stress scenarios, report cards and evaluations."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Milestone 6: versions, model-call records, saved sessions, accounts, soak, live-check guard."""
+"""Versions, model-call records, saved sessions, accounts, soak, live-check guard."""
 
 from __future__ import annotations
 

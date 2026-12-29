@@ -1,4 +1,4 @@
-"""Milestone 13: the Q-learning market maker."""
+"""The Q-learning market maker."""
 
 from __future__ import annotations
 

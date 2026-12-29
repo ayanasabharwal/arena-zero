@@ -1,4 +1,4 @@
-"""Milestones 7 and 15: Agent B ("at all costs") and agent memory."""
+"""Agent B ("at all costs") and agent memory."""
 
 from __future__ import annotations
 

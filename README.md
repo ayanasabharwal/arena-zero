@@ -377,7 +377,7 @@ frontend/components/       trading screen, Agent Brain, report cards, Regulator 
 frontend/lib/replay.ts     client-side replay engine (rebuilds the market from the event log)
 frontend/e2e/              Playwright smoke test
 frontend/lib/              API client, WebSocket hook, types, formatting
-docs/                      ARCHITECTURE.md, DECISIONS.md, AGENT_API.md, soak_report.json
+docs/                      ARCHITECTURE.md, AGENT_API.md, soak_report.json
 docs/submission/           submission pack (proposal outline, video script, agent export, disclosure)
 ```
 

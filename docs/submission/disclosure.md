@@ -8,8 +8,6 @@ replay, every bot and red-team bot, the surveillance rules, the adaptive layers 
 AI agents and their prompts, the budget guard, the agent API and Python SDK, the Labs experiments,
 the game layer, accounts, saved sessions and the web front end.
 
-Design decisions are recorded in [`docs/DECISIONS.md`](../DECISIONS.md).
-
 ## Models and APIs used at run time
 
 | What | Used for | Notes |

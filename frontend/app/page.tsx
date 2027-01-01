@@ -28,14 +28,14 @@ export default function Landing() {
   const account = useAccount();
 
   useEffect(() => {
-    setName(lastDisplayName() || "Trader");
+    setName(lastDisplayName() || "Player");
     api
       .presets()
       .then(setPresets)
       .catch(() => setBackendDown(true));
   }, []);
 
-  const displayName = () => account?.username ?? (name.trim().slice(0, 32) || "Trader");
+  const displayName = () => account?.username ?? (name.trim().slice(0, 32) || "Player");
 
   const quickDemo = async () => {
     const demo = presets.find((p) => p.id === "demo");

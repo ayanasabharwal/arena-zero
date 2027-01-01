@@ -17,6 +17,7 @@ interface Props {
   session: SessionClock | null;
   adminToken: string | undefined;
   connection: ConnectionStatus;
+  onHelp?: () => void;
 }
 
 const STATUS_CLASS: Record<string, string> = {
@@ -27,7 +28,7 @@ const STATUS_CLASS: Record<string, string> = {
 };
 
 /** Session name, clock, regime, connection state and admin controls. */
-export function TopBar({ sessionId, session, adminToken, connection }: Props) {
+export function TopBar({ sessionId, session, adminToken, connection, onHelp }: Props) {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
 
@@ -82,6 +83,15 @@ export function TopBar({ sessionId, session, adminToken, connection }: Props) {
         </span>
       )}
       <div className="ml-auto flex items-center gap-4">
+        {onHelp && (
+          <button
+            type="button"
+            onClick={onHelp}
+            className="rounded px-2 py-0.5 text-[11px] font-semibold text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+          >
+            How to play
+          </button>
+        )}
         <span className="font-mono text-lg tabular-nums text-ink-100" title="Time remaining">
           {session ? fmtClock(session.remaining_ms) : "—:—"}
         </span>

@@ -180,7 +180,7 @@ export default function NewSession() {
   const [presets, setPresets] = useState<Preset[]>([]);
   const [config, setConfig] = useState<PublicConfig | null>(null);
   const [active, setActive] = useState<string | null>(null);
-  const [displayName, setDisplayName] = useState("Trader");
+  const [displayName, setDisplayName] = useState("Player");
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState<FormState>({
     name: "My session",
@@ -206,7 +206,7 @@ export default function NewSession() {
   const [cards, setCards] = useState<Record<string, { label: string; goal: string }>>({});
 
   useEffect(() => {
-    setDisplayName(lastDisplayName() || "Trader");
+    setDisplayName(lastDisplayName() || "Player");
     api
       .presets()
       .then((list) => {

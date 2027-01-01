@@ -35,7 +35,7 @@ export default function Arena() {
 
   useEffect(() => {
     const n = lastDisplayName();
-    setName(n || "Trader");
+    setName(n || "Player");
     refreshRooms();
     const t = setInterval(refreshRooms, 3000);
     arenaApi

@@ -305,6 +305,10 @@ class LLMClient:
             headers = {"Authorization": f"Bearer {self.config.api_key}"}
         base = (self.config.base_url or OPENAI_URL).rstrip("/")
         url = f"{base}/chat/completions"
+        if "openrouter.ai" in base:
+            # A trading turn needs a quick tool call, not long hidden reasoning: thinking-mode
+            # replies took up to ~20 s. OpenRouter ignores this for models without a switch.
+            body["reasoning"] = {"enabled": False}
         try:
             data = await self._post(url, headers, body)
         except LLMError as exc:
@@ -313,7 +317,9 @@ class LLMClient:
             text = str(exc)
             if not text.startswith("HTTP 400"):
                 raise
-            if "max_tokens" in text:
+            if "reasoning" in text and "reasoning" in body:
+                body.pop("reasoning")
+            elif "max_tokens" in text:
                 body["max_completion_tokens"] = body.pop("max_tokens")
             elif "tool_choice" in text:
                 body["tool_choice"] = "auto"

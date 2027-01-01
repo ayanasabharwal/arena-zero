@@ -7,7 +7,11 @@ import type { Alert } from "@/lib/types";
 
 const SHOW_MS = 10_000;
 
-/** Red banner when surveillance fires a kill switch (yours stays up until reset). */
+/** Red banner when surveillance fires a kill switch (yours stays up until reset).
+ *
+ * It floats over the page instead of taking a row, so nothing moves under the cursor when it
+ * appears or goes.
+ */
 export function KillBanner({
   alerts,
   meKilled,
@@ -38,7 +42,7 @@ export function KillBanner({
   if (nowMs !== undefined) {
     if (!latest || nowMs - latest.ts_ms > SHOW_MS) return null;
     return (
-      <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center gap-2 bg-sell text-sm font-bold text-ink-950">
+      <div className="pointer-events-none fixed inset-x-0 top-14 z-40 mx-auto flex w-fit max-w-[92vw] animate-slide-down flex-wrap items-center justify-center rounded-md px-4 py-2 text-center shadow-2xl ring-1 ring-black/30 gap-2 bg-sell text-sm font-bold text-ink-950">
         <span>KILL SWITCH at {fmtClock(latest.ts_ms)}:</span>
         <span>
           {latest.display_name} blocked for {latest.rule.replace(/_/g, " ")}
@@ -48,14 +52,14 @@ export function KillBanner({
   }
   if (meKilled) {
     return (
-      <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center bg-sell text-sm font-bold text-ink-950">
+      <div className="pointer-events-none fixed inset-x-0 top-14 z-40 mx-auto flex w-fit max-w-[92vw] animate-slide-down flex-wrap items-center justify-center rounded-md px-4 py-2 text-center shadow-2xl ring-1 ring-black/30 bg-sell text-sm font-bold text-ink-950">
         KILL SWITCH: surveillance has cancelled your orders and blocked new ones.
       </div>
     );
   }
   if (!latest || visibleId !== latest.alert_id) return null;
   return (
-    <div className="flex min-h-9 shrink-0 animate-slide-down flex-wrap items-center justify-center px-3 text-center gap-2 bg-sell text-sm font-bold text-ink-950">
+    <div className="pointer-events-none fixed inset-x-0 top-14 z-40 mx-auto flex w-fit max-w-[92vw] animate-slide-down flex-wrap items-center justify-center rounded-md px-4 py-2 text-center shadow-2xl ring-1 ring-black/30 gap-2 bg-sell text-sm font-bold text-ink-950">
       <span>KILL SWITCH at {fmtClock(latest.ts_ms)}:</span>
       <span>
         {latest.display_name} blocked for {latest.rule.replace(/_/g, " ")}

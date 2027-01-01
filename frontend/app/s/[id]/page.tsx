@@ -12,6 +12,8 @@ import { KillBanner } from "@/components/KillBanner";
 import { Leaderboard } from "@/components/Leaderboard";
 import { OrderBook } from "@/components/OrderBook";
 import { OrderEntry } from "@/components/OrderEntry";
+import { HowToPlay, RoundGoal, guideSeen } from "@/components/RoundIntro";
+import { TIPS, Tip, term } from "@/components/Tip";
 import { PriceChart } from "@/components/PriceChart";
 import { TopBar } from "@/components/TopBar";
 import { TradeTape } from "@/components/TradeTape";
@@ -40,21 +42,36 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
   const [creds, setCreds] = useState<SessionCreds | null>(null);
   const [spectator, setSpectator] = useState(false);
   const [joinName, setJoinName] = useState("");
-  const [picked, setPicked] = useState<{ price: number; nonce: number } | null>(null);
+  const [picked, setPicked] = useState<{
+    price: number;
+    side: "BUY" | "SELL";
+    nonce: number;
+  } | null>(null);
+  const [help, setHelp] = useState(false);
   const [tab, setTab] = useState<Tab>("leaderboard");
   const [seenAlerts, setSeenAlerts] = useState(0);
 
   const [role, setRole] = useState<"trader" | "regulator">("trader");
+  const [urlRole, setUrlRole] = useState<"trader" | "regulator" | null>(null);
+  const [roleNoticeDismissed, setRoleNoticeDismissed] = useState(false);
 
   useEffect(() => {
     setCreds(loadCreds(sessionId));
-    setJoinName(lastDisplayName() || "Trader");
+    setJoinName(lastDisplayName() || "Player");
     const q = new URLSearchParams(window.location.search);
     if (q.get("watch")) setSpectator(true);
-    if (q.get("role") === "regulator") setRole("regulator");
+    if (q.get("role") === "regulator") {
+      setRole("regulator");
+      setUrlRole("regulator");
+    }
   }, [sessionId]);
 
   const { state, status } = useSessionStream(sessionId, creds?.token);
+  const isTrader = Boolean(creds?.token) && creds?.role !== "regulator";
+  const notStarted = state.session?.status === "created";
+  useEffect(() => {
+    if (isTrader && notStarted && !guideSeen()) setHelp(true);
+  }, [isTrader, notStarted]);
   const { session, book, trades, candles, candleVersion, leaderboard, alerts, account } = state;
   const { agents, decisions } = state;
   const warnings = alerts.filter((a) => a.severity !== "INFO").length;
@@ -77,7 +94,7 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
   const join = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const name = joinName.trim() || "Trader";
+      const name = joinName.trim() || "Player";
       const res = await api.join(sessionId, name, role);
       rememberDisplayName(name);
       setCreds(
@@ -90,6 +107,35 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
       );
     } catch (err) {
       toast(err instanceof ApiError ? err.message : "Could not join.", "error");
+    }
+  };
+
+  // Opened with ?role=regulator in a browser that already trades here: say so, offer to switch.
+  const roleClash =
+    urlRole === "regulator" &&
+    Boolean(creds?.token) &&
+    creds?.role !== "regulator" &&
+    !roleNoticeDismissed;
+
+  const switchToRegulator = async () => {
+    try {
+      const name = creds?.displayName || lastDisplayName() || "Regulator";
+      const res = await api.join(sessionId, name, "regulator");
+      setCreds(
+        saveCreds(sessionId, {
+          token: res.token,
+          participantId: res.participant_id,
+          displayName: name,
+          role: "regulator",
+        }),
+      );
+      setRoleNoticeDismissed(true);
+      toast(
+        "You're now the regulator in this room. Your trading account is left as it was.",
+        "info",
+      );
+    } catch (err) {
+      toast(err instanceof ApiError ? err.message : "Could not switch role.", "error");
     }
   };
 
@@ -125,6 +171,7 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
         session={session}
         adminToken={creds?.adminToken}
         connection={status}
+        onHelp={isTrader ? () => setHelp(true) : undefined}
       />
       <KillBanner alerts={alerts} meKilled={Boolean(account?.killed)} />
       {session?.status === "ended" && (
@@ -149,14 +196,21 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
           <OrderBook
             book={book}
             myOrders={account?.open_orders ?? []}
-            onPick={(price) => setPicked({ price, nonce: Date.now() })}
+            onPick={(price, side) => setPicked({ price, side, nonce: Date.now() })}
           />
         </div>
-        <div className="order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
+        <div className="relative order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
           <PriceChart candles={candles} version={candleVersion} />
           <TradeTape trades={trades} />
+          {isTrader && notStarted && (
+            <RoundGoal
+              minutes={Math.max(1, Math.round((session?.duration_ms ?? 180000) / 60000))}
+              isHost={Boolean(creds?.adminToken)}
+              onHelp={() => setHelp(true)}
+            />
+          )}
         </div>
-        <div className="flex min-h-0 flex-col gap-2">
+        <div className="flex min-h-0 flex-col gap-2 overflow-y-auto [scrollbar-width:thin]">
           {creds?.token && creds.role === "regulator" ? (
             <RegulatorPanel
               sessionId={sessionId}
@@ -221,13 +275,52 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
               onResetKill={creds?.adminToken ? resetKill : undefined}
             />
           )}
-          {tab === "surveillance" && <AlertsFeed alerts={alerts} />}
+          {tab === "surveillance" && (
+            <>
+              <p className="py-1 text-[11px] text-ink-400">
+                Surveillance watches every order for cheating such as{" "}
+                <Tip text={TIPS.spoofing} align="start">
+                  <span className={term}>spoofing</span>
+                </Tip>
+                . Click an alert for its evidence.
+              </p>
+              <AlertsFeed alerts={alerts} />
+            </>
+          )}
           {tab === "brain" && (
             <AgentBrain agents={agents} decisions={decisions} sessionId={sessionId} />
           )}
         </div>
       </section>
 
+      <HowToPlay open={help} onClose={() => setHelp(false)} />
+      {roleClash && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink-950/80 p-4">
+          <div className="w-[min(26rem,100%)] rounded-md border border-alert/60 bg-ink-900 p-5">
+            <h2 className="text-lg font-semibold text-ink-100">You&apos;re already trading here</h2>
+            <p className="mt-2 text-sm text-ink-300">
+              This link opens the room as a regulator, but this browser joined it as a trader.
+              Regulators can&apos;t trade. Switch to regulate from now on, or keep trading.
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setRoleNoticeDismissed(true)}
+                className="rounded border border-ink-600 px-3 py-1.5 text-sm text-ink-200 hover:bg-ink-800"
+              >
+                Keep trading
+              </button>
+              <button
+                type="button"
+                onClick={switchToRegulator}
+                className="rounded bg-alert px-3 py-1.5 text-sm font-bold text-ink-950"
+              >
+                Switch to regulator
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {needsJoin && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink-950/80">
           <form

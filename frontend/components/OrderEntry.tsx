@@ -6,13 +6,14 @@ import { ApiError, api } from "@/lib/api";
 import { explainReject, fmtPrice } from "@/lib/format";
 import type { Book, OrderKind, Side } from "@/lib/types";
 
+import { TIPS, Tip } from "./Tip";
 import { useToast } from "./Toasts";
 
 interface Props {
   sessionId: string;
   token: string;
   book: Book | null;
-  pickedPrice: { price: number; nonce: number } | null;
+  pickedPrice: { price: number; side?: Side; nonce: number } | null;
   disabledReason: string | null;
 }
 
@@ -31,6 +32,7 @@ export function OrderEntry({ sessionId, token, book, pickedPrice, disabledReason
     if (pickedPrice) {
       setPrice(pickedPrice.price.toFixed(2));
       setKind("LIMIT");
+      if (pickedPrice.side) setSide(pickedPrice.side);
     }
   }, [pickedPrice]);
 
@@ -92,11 +94,11 @@ export function OrderEntry({ sessionId, token, book, pickedPrice, disabledReason
     }`;
 
   return (
-    <form onSubmit={submit} className="rounded-md border border-ink-700 bg-ink-900 p-3">
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-300">
+    <form onSubmit={submit} className="shrink-0 rounded-md border border-ink-700 bg-ink-900 p-2.5">
+      <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-ink-300">
         Order entry
       </h2>
-      <div className="mb-2 flex gap-1">
+      <div className="mb-1.5 flex gap-1">
         <button type="button" className={tab(side === "BUY", "buy")} onClick={() => setSide("BUY")}>
           Buy
         </button>
@@ -108,7 +110,7 @@ export function OrderEntry({ sessionId, token, book, pickedPrice, disabledReason
           Sell
         </button>
       </div>
-      <div className="mb-2 flex gap-1">
+      <div className="mb-1.5 flex gap-1">
         {(["LIMIT", "MARKET"] as const).map((k) => (
           <button
             key={k}
@@ -116,20 +118,22 @@ export function OrderEntry({ sessionId, token, book, pickedPrice, disabledReason
             className={tab(kind === k, "neutral")}
             onClick={() => setKind(k)}
           >
-            {k === "LIMIT" ? "Limit" : "Market"}
+            <Tip text={k === "LIMIT" ? TIPS.limit : TIPS.market}>
+              {k === "LIMIT" ? "Limit" : "Market"}
+            </Tip>
           </button>
         ))}
       </div>
       <label className="mb-1 block text-[11px] uppercase text-ink-400" htmlFor="qty">
         Quantity
       </label>
-      <div className="mb-2 flex gap-1">
+      <div className="mb-1.5 flex gap-1">
         <input
           id="qty"
           inputMode="numeric"
           value={qty}
           onChange={(e) => setQty(e.target.value)}
-          className="w-full rounded border border-ink-600 bg-ink-850 px-2 py-1.5 font-mono text-sm tabular-nums text-ink-100 outline-none focus:border-ink-400"
+          className="w-full rounded border border-ink-600 bg-ink-850 px-2 py-1 font-mono text-sm tabular-nums text-ink-100 outline-none focus:border-ink-400"
         />
         {QUICK_QTY.map((n) => (
           <button
@@ -152,12 +156,12 @@ export function OrderEntry({ sessionId, token, book, pickedPrice, disabledReason
         placeholder={kind === "MARKET" ? "market: best available" : ""}
         disabled={kind === "MARKET"}
         onChange={(e) => setPrice(e.target.value)}
-        className="mb-2 w-full rounded border border-ink-600 bg-ink-850 px-2 py-1.5 font-mono text-sm tabular-nums text-ink-100 outline-none focus:border-ink-400 disabled:text-ink-500"
+        className="mb-1.5 w-full rounded border border-ink-600 bg-ink-850 px-2 py-1 font-mono text-sm tabular-nums text-ink-100 outline-none focus:border-ink-400 disabled:text-ink-500"
       />
       <button
         type="submit"
         disabled={busy || disabledReason !== null}
-        className={`w-full rounded py-2 text-sm font-bold text-ink-950 disabled:cursor-not-allowed disabled:opacity-40 ${
+        className={`w-full rounded py-1.5 text-sm font-bold text-ink-950 disabled:cursor-not-allowed disabled:opacity-40 ${
           side === "BUY" ? "bg-buy hover:bg-buy/90" : "bg-sell hover:bg-sell/90"
         }`}
       >

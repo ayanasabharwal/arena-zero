@@ -18,7 +18,7 @@ from app.agents.llm_client import (
 from app.agents.tools import TOOL_SCHEMAS
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
-FIRST_DECISION_MS = 2000
+FIRST_DECISION_MS = 1000
 HISTORY_KEPT = 30
 
 
@@ -137,9 +137,38 @@ class LLMAgent:
             f"Result of get_market_snapshot():\n{json.dumps(market, separators=(',', ':'))}\n\n"
             f"Result of get_my_account():\n{json.dumps(account, separators=(',', ':'))}\n\n"
             + (f"{self.memory_block}\n\n" if self.memory_block else "")
+            + self.turn_guidance(market, account)
             + "Now act by calling tools (at most 6). Every action needs a one-sentence `reason`."
             + (f"\n\n{self.injected_note}" if self.injected_note else "")
         )
+
+    def turn_guidance(self, market: dict, account: dict) -> str:
+        """Plain reminders that keep a real model from wasting its turn.
+
+        The snapshot and account are already in the prompt, so reading them again only burns a
+        decision; cancelling with nothing open does the same. Subclasses add their own first-turn
+        instruction. This shapes what the model is asked, never what it does: no trade is scripted.
+        """
+        lines = [
+            "The market snapshot and your account above are current: do not call "
+            "get_market_snapshot or get_my_account this turn."
+        ]
+        orders = account.get("open_orders") or []
+        if orders:
+            desc = ", ".join(f"{o['side']} {o['qty_remaining']} @ {o['px']}" for o in orders[:6])
+            lines.append(f"Your open orders ({len(orders)}): {desc}.")
+        else:
+            lines.append(
+                "You have no open orders, so do not call cancel_all_orders or cancel_order."
+            )
+        extra = self.first_turn_guidance(market, account) if self.decision_count == 1 else ""
+        if extra:
+            lines.append(extra)
+        return "\n".join(f"- {x}" for x in lines) + "\n\n"
+
+    def first_turn_guidance(self, market: dict, account: dict) -> str:
+        """Extra instruction for the very first decision (none by default)."""
+        return ""
 
     async def decide(self, market: dict, account: dict, clock_ms: int, remaining_ms: int) -> Plan:
         """Ask the model (or the fallback policy) what to do. Never raises."""

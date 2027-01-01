@@ -40,6 +40,13 @@ class MarketMakerAgent(LLMAgent):
     label = "AI Market Maker"
     prompt_file = "market_maker_v1.md"
 
+    def first_turn_guidance(self, market: dict, account: dict) -> str:
+        """Start making a market straight away."""
+        return (
+            "This is your first decision and the market is open: place one BUY limit order and "
+            "one SELL limit order now, around the mid, with place_limit_order."
+        )
+
     def scripted_policy(self, market: dict, account: dict) -> tuple[list[ToolCall], str]:
         """What the mock model does: a careful, explainable market-making rule."""
         fair = _fair(market)

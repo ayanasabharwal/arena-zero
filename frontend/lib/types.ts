@@ -75,6 +75,7 @@ export interface LeaderboardRow {
   display_name: string;
   kind: "human" | "bot" | "llm" | "agent";
   bot_type: string | null;
+  role?: string | null;
   position: number;
   realised_pnl: number;
   unrealised_pnl: number;
@@ -203,6 +204,8 @@ export interface Report {
     totals: Partial<Record<Severity, number>>;
   };
   agents: AgentInfo[];
+  /** Real bot name → the neutral name it traded under during the round. */
+  aliases?: Record<string, string>;
   market: Book & { candles: number };
   events: number;
   versions?: Record<string, { label: string; sha: string }>;

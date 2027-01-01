@@ -125,7 +125,7 @@ export default function Results({ params }: { params: { id: string } }) {
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-300">
           Final leaderboard
         </h2>
-        <Leaderboard rows={report.leaderboard} me={me} />
+        <Leaderboard rows={report.leaderboard} me={me} aliases={report.aliases} />
       </section>
 
       <section className={`${card} mt-4`}>

@@ -842,6 +842,7 @@ class Session:
                 "display_name": a.display_name,
                 "kind": a.kind.value,
                 "bot_type": a.meta.get("bot_type"),
+                "role": a.meta.get("role"),
                 "position": a.position,
                 "realised_pnl": round(float(a.realised) / 100, 2),
                 "unrealised_pnl": round(float(a.unrealised(mark)) / 100, 2),
@@ -895,6 +896,12 @@ class Session:
             "pnl_history": self.pnl_history,
             "surveillance": self.surveillance.report(),
             "agents": [a.describe() for a in self.agents],
+            # The neutral names the bots traded under while the round was live (see api/mask.py).
+            "aliases": (
+                dict(getattr(getattr(self, "_public_mask", None), "names", {}) or {})
+                if self.status == "ended"
+                else {}
+            ),
             "market": {
                 **self.engine.market_snapshot(5),
                 "candles": len(self.market_data.candles),

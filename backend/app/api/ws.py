@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 
 from fastapi import WebSocket
 
+from app.api.mask import public
 from app.engine.events import EventType
 from app.engine.session import Session
 
@@ -71,15 +72,19 @@ class WsHub:
         """Register a client and send it the full current state."""
         client = Client(ws, participant_id)
         s = self.session
-        await ws.send_json({"type": "session", **s.clock()})
-        await ws.send_json(book_view(s))
+
+        async def send(msg: dict) -> None:
+            await ws.send_json(public(s, msg))
+
+        await send({"type": "session", **s.clock()})
+        await send(book_view(s))
         trades = [trade_view(t.to_dict()) for t in list(s.engine.recent_trades)[-INITIAL_TRADES:]]
-        await ws.send_json({"type": "trade", "trades": trades, "initial": True})
-        await ws.send_json(
+        await send({"type": "trade", "trades": trades, "initial": True})
+        await send(
             {"type": "candle", "candles": s.market_data.last(INITIAL_CANDLES), "initial": True}
         )
-        await ws.send_json({"type": "leaderboard", "rows": s.leaderboard()})
-        await ws.send_json(
+        await send({"type": "leaderboard", "rows": s.leaderboard()})
+        await send(
             {
                 "type": "alert",
                 "alerts": [a.to_dict() for a in s.surveillance.alerts],
@@ -88,9 +93,9 @@ class WsHub:
         )
         decisions = [d for a in s.agents for d in a.history]
         decisions.sort(key=lambda d: d["decision"])
-        await ws.send_json(self._agents_message(decisions, initial=True))
+        await send(self._agents_message(decisions, initial=True))
         if participant_id:
-            await ws.send_json(self._account_message(participant_id))
+            await send(self._account_message(participant_id))
         self.clients.append(client)
         return client
 
@@ -166,7 +171,7 @@ class WsHub:
         All messages are built synchronously first, so a slow client never sees a half-updated
         session; only the sends await.
         """
-        messages = [json.dumps(m) for m in self.pending()]
+        messages = [json.dumps(public(self.session, m)) for m in self.pending()]
         if not self.clients:
             return
         outbox = [
@@ -174,7 +179,7 @@ class WsHub:
                 client,
                 messages
                 + (
-                    [json.dumps(self._account_message(client.participant_id))]
+                    [json.dumps(public(self.session, self._account_message(client.participant_id)))]
                     if client.participant_id
                     else []
                 ),

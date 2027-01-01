@@ -5,6 +5,7 @@ import { explainReject, fmtInt, fmtMoney, fmtPrice, fmtSigned, pnlClass } from "
 import type { Account } from "@/lib/types";
 
 import { useToast } from "./Toasts";
+import { TIPS, Tip, term } from "./Tip";
 
 interface Props {
   sessionId: string;
@@ -25,22 +26,32 @@ export function AccountPanel({ sessionId, token, account }: Props) {
     }
   };
 
-  const stat = (label: string, value: string, cls = "text-ink-100") => (
-    <div className="flex flex-col">
-      <span className="text-[10px] uppercase text-ink-400">{label}</span>
-      <span className={`font-mono text-sm tabular-nums ${cls}`}>{value}</span>
+  const stat = (label: string, value: string, cls = "text-ink-100", tip?: string) => (
+    <div className="flex min-w-0 flex-col">
+      <span className="text-[10px] uppercase text-ink-400">
+        {tip ? (
+          <Tip text={tip} align="start">
+            <span className={term}>{label}</span>
+          </Tip>
+        ) : (
+          label
+        )}
+      </span>
+      <span className={`truncate font-mono text-[13px] tabular-nums ${cls}`}>{value}</span>
     </div>
   );
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col rounded-md border border-ink-700 bg-ink-900 p-3">
-      <h2 className="mb-2 truncate text-xs font-semibold uppercase tracking-wider text-ink-300">
+    <section className="flex min-h-[150px] flex-1 flex-col rounded-md border border-ink-700 bg-ink-900 p-2.5">
+      <h2 className="mb-1.5 truncate text-xs font-semibold uppercase tracking-wider text-ink-300">
         My account {account ? `· ${account.display_name}` : ""}
       </h2>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-1">
         {stat(
           "Position",
           account ? `${account.position > 0 ? "+" : ""}${fmtInt(account.position)}` : "—",
+          "text-ink-100",
+          TIPS.position,
         )}
         {stat("Avg cost", account && account.position !== 0 ? fmtPrice(account.avg_cost) : "—")}
         {stat("Cash", fmtMoney(account?.cash))}
@@ -48,6 +59,7 @@ export function AccountPanel({ sessionId, token, account }: Props) {
           "Total P&L",
           account ? fmtSigned(account.total_pnl) : "—",
           pnlClass(account?.total_pnl ?? 0),
+          TIPS.pnl,
         )}
         {stat(
           "Realised",
@@ -60,7 +72,7 @@ export function AccountPanel({ sessionId, token, account }: Props) {
           pnlClass(account?.unrealised_pnl ?? 0),
         )}
       </div>
-      <h3 className="mb-1 mt-3 text-[11px] uppercase text-ink-400">
+      <h3 className="mb-0.5 mt-2 text-[11px] uppercase text-ink-400">
         Open orders ({account?.open_orders.length ?? 0})
       </h3>
       <div className="min-h-0 flex-1 overflow-y-auto font-mono text-[12px] tabular-nums">

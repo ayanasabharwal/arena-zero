@@ -5,7 +5,7 @@ import { rememberDisplayName, saveCreds } from "./storage";
 
 /** Returns the new session id. The creator becomes the admin and a participant. */
 export async function createAndJoin(body: CreateSessionBody, displayName: string): Promise<string> {
-  const name = displayName.trim().slice(0, 32) || "Trader";
+  const name = displayName.trim().slice(0, 32) || "Player";
   const { session_id, admin_token } = await api.createSession(body);
   const joined = await api.join(session_id, name);
   rememberDisplayName(name);

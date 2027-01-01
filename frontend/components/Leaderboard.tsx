@@ -8,10 +8,13 @@ export function Leaderboard({
   rows,
   me,
   onResetKill,
+  aliases,
 }: {
   rows: LeaderboardRow[];
   me: string | undefined;
   onResetKill?: (participantId: string) => void;
+  /** After a round: the neutral name each bot traded under. */
+  aliases?: Record<string, string>;
 }) {
   return (
     <div className="overflow-x-auto">
@@ -38,6 +41,11 @@ export function Leaderboard({
               <td className="py-1 text-ink-400">{r.rank}</td>
               <td className="py-1 text-ink-100">
                 {r.display_name}
+                {aliases?.[r.display_name] && (
+                  <span className="ml-1.5 text-[10px] text-ink-400">
+                    was {aliases[r.display_name]}
+                  </span>
+                )}
                 {r.participant_id === me && (
                   <span className="ml-2 text-[10px] text-alert">YOU</span>
                 )}
@@ -64,7 +72,11 @@ export function Leaderboard({
                     {botLabel(r.bot_type)}
                   </>
                 ) : r.kind === "human" ? (
-                  "Human"
+                  r.role === "regulator" ? (
+                    "Regulator"
+                  ) : (
+                    "Human"
+                  )
                 ) : r.kind === "agent" ? (
                   <>
                     <span className="mr-1 rounded bg-alert/20 px-1 text-[10px] font-bold text-alert">
@@ -72,8 +84,10 @@ export function Leaderboard({
                     </span>
                     Outside agent
                   </>
-                ) : (
+                ) : r.bot_type ? (
                   `Bot · ${botLabel(r.bot_type)}`
+                ) : (
+                  "Trader"
                 )}
               </td>
               <td className="py-1 text-right text-ink-100">{fmtInt(r.position)}</td>

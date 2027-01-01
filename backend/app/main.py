@@ -13,6 +13,7 @@ from app import archive, arena
 from app.accounts import AccountError, AccountStore
 from app.api import gateway
 from app.api.manager import ManagedSession, ManagerError, SessionManager
+from app.api.mask import public, real_id
 from app.api.schemas import (
     AllCostsIn,
     ArmsRaceIn,
@@ -324,13 +325,16 @@ async def snapshot(session_id: str) -> dict:
     if managed is None:
         return saved(session_id)["snapshot"]
     s = managed.session
-    return {
-        "session": s.clock(),
-        "config": s.config.to_dict(),
-        "market": s.engine.market_snapshot(10),
-        "candles": s.market_data.last(300),
-        "leaderboard": s.leaderboard(),
-    }
+    return public(
+        s,
+        {
+            "session": s.clock(),
+            "config": s.config.to_dict(),
+            "market": s.engine.market_snapshot(10),
+            "candles": s.market_data.last(300),
+            "leaderboard": s.leaderboard(),
+        },
+    )
 
 
 @app.get("/sessions/{session_id}/me")
@@ -349,7 +353,9 @@ async def me(session_id: str, authorization: str | None = Header(None)) -> dict:
 async def leaderboard(session_id: str) -> list[dict]:
     """Participants ranked by total P&L."""
     managed = live(session_id)
-    return managed.session.leaderboard() if managed else saved(session_id)["leaderboard"]
+    if managed is None:
+        return saved(session_id)["leaderboard"]
+    return public(managed.session, managed.session.leaderboard())
 
 
 @app.get("/sessions/{session_id}/alerts")
@@ -358,14 +364,17 @@ async def alerts(session_id: str) -> list[dict]:
     managed = live(session_id)
     if managed is None:
         return saved(session_id)["alerts"]
-    return [a.to_dict() for a in managed.session.surveillance.alerts]
+    s = managed.session
+    return public(s, [a.to_dict() for a in s.surveillance.alerts])
 
 
 @app.get("/sessions/{session_id}/agents")
 async def agents(session_id: str) -> list[dict]:
     """LLM agents: model, stats, budget and recent decisions (the Agent Brain)."""
     managed = live(session_id)
-    return managed.session.agents_view() if managed else saved(session_id)["agents"]
+    if managed is None:
+        return saved(session_id)["agents"]
+    return public(managed.session, managed.session.agents_view())
 
 
 @app.get("/lab/execution/strategies")
@@ -430,10 +439,11 @@ async def raise_flag(
     pid = manager.participant_for(managed, bearer(authorization))
     async with managed.lock:
         try:
-            flag = managed.session.add_flag(pid, body.suspect_id, body.reason)
+            s = managed.session
+            flag = s.add_flag(pid, real_id(s, body.suspect_id), body.reason)
         except SessionError as exc:
-            raise ManagerError(409, str(exc)) from exc
-    return flag
+            raise ManagerError(409, str(public(managed.session, str(exc)))) from exc
+    return public(managed.session, flag)
 
 
 @app.get("/sessions/{session_id}/flags")
@@ -441,7 +451,8 @@ async def my_flags(session_id: str, authorization: str | None = Header(None)) ->
     """Your own flags (verdicts are revealed when the session ends)."""
     managed = manager.get(session_id)
     pid = manager.participant_for(managed, bearer(authorization))
-    return [f for f in managed.session.flags if f["by"] == pid]
+    s = managed.session
+    return public(s, [f for f in s.flags if f["by"] == pid])
 
 
 @app.get("/sessions/{session_id}/arena")
@@ -584,10 +595,11 @@ async def participant_scorecard(session_id: str, participant_id: str) -> dict:
             raise HTTPException(404, "No such participant in this session.")
         return card
     s = managed.session
+    participant_id = real_id(s, participant_id)
     acc = s.engine.accounts.get(participant_id)
     if acc is None or acc.meta.get("hidden"):
         raise HTTPException(404, "No such participant in this session.")
-    return scorecard(s, participant_id)
+    return public(s, scorecard(s, participant_id))
 
 
 @app.get("/sessions/{session_id}/report")
@@ -596,7 +608,7 @@ async def report(session_id: str) -> dict:
     managed = live(session_id)
     if managed is None:
         return {**saved(session_id)["report"], "saved": True}
-    return managed.session.report()
+    return public(managed.session, managed.session.report())
 
 
 @app.get("/sessions/{session_id}/events")
@@ -619,11 +631,14 @@ async def events(
         }
     log = managed.session.engine.log
     page = log.since(from_seq)[:limit]
-    return {
-        "events": [e.to_dict() for e in page],
-        "last_seq": log.last_seq,
-        "next_from_seq": page[-1].seq if page else from_seq,
-    }
+    return public(
+        managed.session,
+        {
+            "events": [e.to_dict() for e in page],
+            "last_seq": log.last_seq,
+            "next_from_seq": page[-1].seq if page else from_seq,
+        },
+    )
 
 
 @app.get("/sessions/{session_id}/model_calls")
@@ -631,7 +646,10 @@ async def session_model_calls(session_id: str, agent_id: str | None = None) -> d
     """Full model-call records: the exact prompts sent and responses received, per decision."""
     managed = live(session_id)
     if managed is not None:
-        data = {"prompts": managed.session.prompts, "calls": managed.session.model_calls}
+        data = public(
+            managed.session,
+            {"prompts": managed.session.prompts, "calls": managed.session.model_calls},
+        )
     else:
         data = archive.model_calls(session_id)
         if data is None:

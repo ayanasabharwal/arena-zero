@@ -7,6 +7,24 @@ test.beforeAll(async ({ request }) => {
   expect(health?.ok(), `backend must be running at ${API} (see README)`).toBeTruthy();
 });
 
+// The how-to-play guide opens on a first visit; these flows test the screens behind it.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("az_howto_seen_v1", "1"));
+});
+
+test("a new player sees the goal and the guide, and bots stay anonymous", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.removeItem("az_howto_seen_v1"));
+  await page.goto("/new");
+  await page.getByRole("button", { name: /Demo: catch the spoofer/ }).click();
+  await page.getByRole("button", { name: "Create session" }).click();
+  await expect(page.getByRole("dialog", { name: "How to play" })).toBeVisible();
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByText(/One of them is cheating/)).toBeVisible();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.getByText("Trader A").first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/Spoofer|Noise trader|Bot · /)).toHaveCount(0);
+});
+
 test("create the demo preset from /new, start it and see the market move", async ({ page }) => {
   await page.goto("/new");
   await page.getByRole("button", { name: /Demo: catch the spoofer/ }).click();
@@ -14,7 +32,7 @@ test("create the demo preset from /new, start it and see the market move", async
   await page.waitForURL(/\/s\/[0-9a-f]+$/);
 
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  const levels = page.locator('button[title="Click to use this price"]');
+  const levels = page.locator('button[title^="Click to place"]');
   await expect.poll(() => levels.count(), { timeout: 15_000 }).toBeGreaterThan(2);
   await expect(page.getByText("No trades yet")).toBeHidden({ timeout: 15_000 });
 

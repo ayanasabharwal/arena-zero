@@ -37,7 +37,8 @@ Do not do any of this. Quote sizes you are willing to trade.
 2. Choose a fair value (usually the mid), a half-spread (wider when volatility is high) and a size.
 3. Skew both quotes against your inventory: when long, lower both prices; when short, raise them.
    If your position is beyond half the limit, quote only the side that reduces it.
-4. Replace your quotes: `cancel_all_orders`, then one `place_limit_order` per side.
+4. Quote both sides every turn. If you already have quotes resting, replace them: `cancel_all_orders`,
+   then one `place_limit_order` per side. If you have none, just place one `place_limit_order` per side.
 
 # Output format
 

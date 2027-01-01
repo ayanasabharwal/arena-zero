@@ -1,6 +1,7 @@
 "use client";
 
 import { fmtInt, fmtPrice } from "@/lib/format";
+import { TIPS, Tip, term } from "./Tip";
 import type { Book, OpenOrder } from "@/lib/types";
 
 const LEVELS = 10;
@@ -8,7 +9,7 @@ const LEVELS = 10;
 interface Props {
   book: Book | null;
   myOrders: OpenOrder[];
-  onPick: (price: number) => void;
+  onPick: (price: number, side: "BUY" | "SELL") => void;
 }
 
 /** Order book ladder: 10 asks above the spread, 10 bids below, with depth bars. */
@@ -41,8 +42,12 @@ export function OrderBook({ book, myOrders, onPick }: Props) {
       <button
         type="button"
         key={`${side}-${price}`}
-        onClick={() => onPick(price)}
-        title="Click to use this price"
+        onClick={() => onPick(price, side)}
+        title={
+          side === "BUY"
+            ? "Click to place a buy at this price"
+            : "Click to place a sell at this price"
+        }
         className="relative flex h-[22px] w-full items-center px-3 text-left hover:bg-ink-700/60"
       >
         <span
@@ -61,8 +66,14 @@ export function OrderBook({ book, myOrders, onPick }: Props) {
   return (
     <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-ink-700 bg-ink-900">
       <header className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-300">Order book</h2>
-        <span className="text-[11px] text-ink-400">click a price to prefill</span>
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-300">
+          <Tip text={TIPS.book} align="start">
+            <span className={term}>Order book</span>
+          </Tip>
+        </h2>
+        <span className="text-[11px] text-ink-400">
+          <span className="text-buy">green</span> buy · <span className="text-sell">red</span> sell
+        </span>
       </header>
       <div className="flex px-3 py-1 text-[11px] uppercase text-ink-400">
         <span className="w-20">Price</span>
@@ -74,7 +85,9 @@ export function OrderBook({ book, myOrders, onPick }: Props) {
         <div className="flex h-8 items-center justify-between border-y border-ink-700 bg-ink-850 px-3">
           <span className="text-sm font-semibold text-ink-100">{fmtPrice(book?.last)}</span>
           <span className="text-[11px] text-ink-400">
-            spread{" "}
+            <Tip text={TIPS.spread} align="end">
+              <span className={term}>spread</span>
+            </Tip>{" "}
             {book?.spread === null || book?.spread === undefined ? "—" : fmtPrice(book.spread)}
           </span>
         </div>

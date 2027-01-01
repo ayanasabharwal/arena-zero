@@ -32,7 +32,9 @@ export function RegulatorPanel({
   }, [sessionId, token]);
 
   const flagged = new Set(flags.map((f) => f.suspect));
-  const candidates = rows.filter((r) => r.participant_id !== me && !flagged.has(r.participant_id));
+  const candidates = rows.filter(
+    (r) => r.participant_id !== me && r.role !== "regulator" && !flagged.has(r.participant_id),
+  );
 
   const submit = async () => {
     if (!suspect) return;

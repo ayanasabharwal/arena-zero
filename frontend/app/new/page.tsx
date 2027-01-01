@@ -642,7 +642,8 @@ export default function NewSession() {
             </p>
             {needsSignIn && (
               <p className="mt-3 rounded border border-alert/50 bg-alert/10 p-2 text-xs text-ink-100">
-                Guests can add the AI Market Maker. Agent B is a second real-model agent, so it needs an account.{" "}
+                Guests can add the AI Market Maker. Agent B is a second real-model agent, so it
+                needs an account.{" "}
                 <Link href="/" className="font-semibold text-alert underline">
                   Sign in on the home page
                 </Link>{" "}

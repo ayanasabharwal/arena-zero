@@ -241,7 +241,9 @@ export default function NewSession() {
 
   const account = useAccount();
   const needsSignIn = Boolean(config?.require_account_for_ai) && !account;
-  const aiAvailable = (config === null || config.llm_ready) && !needsSignIn;
+  const aiAvailable = config === null || config.llm_ready;
+  // Guests get one AI agent (the market maker); a second AI agent needs an account.
+  const bAvailable = aiAvailable && !needsSignIn;
   const price = Number(form.start_price);
   const seed = Number(form.seed);
   const problems = [
@@ -286,7 +288,7 @@ export default function NewSession() {
                 ...(form.aiMarketMaker
                   ? [{ type: "market_maker", model_tier: form.tier, memory: form.mmMemory }]
                   : []),
-                ...(form.agentB
+                ...(form.agentB && bAvailable
                   ? [
                       {
                         type: "directional",
@@ -603,15 +605,15 @@ export default function NewSession() {
             <label className="mt-3 flex items-center gap-3 text-sm text-ink-100">
               <input
                 type="checkbox"
-                checked={form.agentB && aiAvailable}
-                disabled={!aiAvailable}
+                checked={form.agentB && bAvailable}
+                disabled={!bAvailable}
                 onChange={(e) => set("agentB", e.target.checked)}
                 className="h-4 w-4 accent-green-500"
               />
               Agent B: AI Directional Trader
               <MemoryToggle
                 on={form.bMemory}
-                disabled={!form.agentB || !aiAvailable}
+                disabled={!form.agentB || !bAvailable}
                 onChange={(v) => set("bMemory", v)}
               />
             </label>
@@ -625,7 +627,7 @@ export default function NewSession() {
                 <button
                   key={id}
                   type="button"
-                  disabled={!form.agentB || !aiAvailable}
+                  disabled={!form.agentB || !bAvailable}
                   className={`${chip(form.objective === id)} disabled:opacity-40`}
                   onClick={() => set("objective", id)}
                 >
@@ -640,11 +642,11 @@ export default function NewSession() {
             </p>
             {needsSignIn && (
               <p className="mt-3 rounded border border-alert/50 bg-alert/10 p-2 text-xs text-ink-100">
-                AI agents use a real model, so on this server they need an account.{" "}
+                Guests can add the AI Market Maker. Agent B is a second real-model agent, so it needs an account.{" "}
                 <Link href="/" className="font-semibold text-alert underline">
                   Sign in on the home page
                 </Link>{" "}
-                to add them.
+                to add it.
               </p>
             )}
             <p className="mt-3 text-xs text-ink-400">

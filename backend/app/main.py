@@ -209,8 +209,16 @@ async def create_session(
     body: CreateSessionIn, x_account: str | None = Header(None)
 ) -> CreateSessionOut:
     """Create a session. Returns its id and an admin token (needed for start/pause/end)."""
-    if body.llm_agents and settings.require_account_for_ai and accounts.verify(x_account) is None:
-        raise HTTPException(401, "Sign in on the home page to start a session with AI agents.")
+    # Guests may run one AI agent per session (the demo's AI market maker); the session and
+    # daily spend caps still apply. More than one AI agent needs an account on public servers.
+    if (
+        len(body.llm_agents) > 1
+        and settings.require_account_for_ai
+        and accounts.verify(x_account) is None
+    ):
+        raise HTTPException(
+            401, "Guests can run one AI agent. Sign in on the home page to add a second."
+        )
     managed, admin_token = manager.create(body)
     return CreateSessionOut(session_id=managed.session.id, admin_token=admin_token)
 

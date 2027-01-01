@@ -310,13 +310,16 @@ def test_public_server_requires_an_account_for_ai_agents(client, monkeypatch):
 
     monkeypatch.setattr(main.settings, "require_account_for_ai", True)
     assert client.get("/config").json()["require_account_for_ai"] is True
-    assert client.post("/sessions", json=BODY).status_code == 401
+    two_ai = {**BODY, "llm_agents": [BODY["llm_agents"][0], {"type": "directional"}]}
+    assert client.post("/sessions", json=two_ai).status_code == 401
+    one_ai = {**BODY, "llm_agents": [BODY["llm_agents"][0]]}
+    assert client.post("/sessions", json=one_ai).status_code == 201
     bots_only = {**BODY, "llm_agents": []}
     assert client.post("/sessions", json=bots_only).status_code == 201
     token = client.post(
         "/auth/register", json={"username": "visitor1", "password": "password123"}
     ).json()["token"]
-    ok = client.post("/sessions", json=BODY, headers={"X-Account": token})
+    ok = client.post("/sessions", json=two_ai, headers={"X-Account": token})
     assert ok.status_code == 201
     real = {"seeds": 1, "duration_s": 60, "regimes": ["normal"], "use_real_model": True}
     assert client.post("/lab/allcosts", json=real).status_code == 401

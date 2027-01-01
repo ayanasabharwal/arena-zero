@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, useRef } from "react";
 
 import { AccountPanel } from "@/components/AccountPanel";
 import { AgentBrain } from "@/components/AgentBrain";
@@ -88,8 +88,16 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
   const { state, status } = useSessionStream(sessionId, creds?.token);
   const isTrader = Boolean(creds?.token) && creds?.role !== "regulator";
   const notStarted = state.session?.status === "created";
+  const autoHelp = useRef(false);
   useEffect(() => {
-    if (isTrader && notStarted && !guideSeen()) setHelp(true);
+    if (isTrader && notStarted && !guideSeen()) {
+      autoHelp.current = true;
+      setHelp(true);
+    } else if (!notStarted && autoHelp.current) {
+      // The guide opened by itself before the round; once the round is running it gets out of the way.
+      autoHelp.current = false;
+      setHelp(false);
+    }
   }, [isTrader, notStarted]);
   const { session, book, trades, candles, candleVersion, leaderboard, alerts, account } = state;
   const { agents, decisions } = state;

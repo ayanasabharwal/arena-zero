@@ -68,6 +68,7 @@ class CreateSessionIn(BaseModel):
     surveillance: Literal["rules", "adaptive"] = "adaptive"
     scenario: str = "baseline"
     challenges: list[str] = Field(default_factory=list, max_length=6)
+    regulator_mode: bool = False
 
 
 class EvalIn(BaseModel):

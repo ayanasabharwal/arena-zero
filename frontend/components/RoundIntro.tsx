@@ -144,10 +144,12 @@ export function RoundGoal({
   minutes,
   isHost,
   onHelp,
+  regulator = false,
 }: {
   minutes: number;
   isHost: boolean;
-  onHelp: () => void;
+  onHelp?: () => void;
+  regulator?: boolean;
 }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4">

@@ -137,6 +137,7 @@ class SessionManager:
             surveillance=body.surveillance,
             scenario=body.scenario,
             challenges=list(body.challenges),
+            regulator_mode=body.regulator_mode,
         )
         try:
             session = Session(

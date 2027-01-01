@@ -304,8 +304,7 @@ export default function Arena() {
               Points: finishing position {league.points.placement.slice(0, 5).join(" / ")}… (F1
               style, ranked against everyone including bots), +{league.points.card} per challenge
               card, regulators +100 for a cheater caught before surveillance, +50 after, −50 for an
-              honest trader. A critical surveillance alert voids that session&apos;s points. The
-              league lives on this computer (backend/data/arena).
+              honest trader. A critical surveillance alert voids that session&apos;s points.
             </p>
           )}
         </div>

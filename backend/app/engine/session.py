@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import dataclasses
+import random
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -102,6 +103,9 @@ class SessionConfig:
     surveillance: str = "adaptive"  # "rules" (layer 1 only) or "adaptive" (all five layers)
     scenario: str = "baseline"  # stress scenario, see app/engine/scenarios.py
     challenges: list[str] = field(default_factory=list)  # Arena challenge cards
+    # Regulator round: the cheater starts at a random time and surveillance's own alerts stay
+    # hidden from the browser until every regulator has made a guess (or the round ends).
+    regulator_mode: bool = False
 
     def to_dict(self) -> dict:
         """Serialise (stored in the first session event)."""
@@ -117,6 +121,7 @@ class SessionConfig:
             "surveillance": self.surveillance,
             "scenario": self.scenario,
             "challenges": list(self.challenges),
+            "regulator_mode": self.regulator_mode,
         }
 
 
@@ -309,7 +314,18 @@ class Session:
                 index += 1
                 per_type[spec.type] = n = per_type.get(spec.type, 0) + 1
                 pid = f"{spec.type}-{n}"
-                bot = cls(pid, seed=config.seed * 1000 + index, params=spec.params)
+                params = dict(spec.params)
+                if (
+                    config.regulator_mode
+                    and not cls.info.honest
+                    and "warmup_ticks" in cls.info.defaults
+                    and "warmup_ticks" not in params
+                ):
+                    # A cheater that always starts in the first few seconds is easy to call.
+                    # Start somewhere between 15 s and 110 s in, fixed by the session's seed.
+                    start_rng = random.Random(config.seed * 7919 + index)
+                    params["warmup_ticks"] = start_rng.randint(150, 1100)
+                bot = cls(pid, seed=config.seed * 1000 + index, params=params)
                 team = spec.params.get("team")
                 if team:
                     bot.channel = self.team_channels.setdefault(str(team), {})
@@ -856,9 +872,34 @@ class Session:
             for i, a in enumerate(rows)
         ]
 
+    def regulators(self) -> list[str]:
+        """Participant ids of the human regulators."""
+        return [
+            a.participant_id
+            for a in self.engine.accounts.values()
+            if a.meta.get("role") == "regulator"
+        ]
+
+    def alerts_hidden(self) -> bool:
+        """In a regulator round, surveillance's alerts stay hidden until every regulator has
+        flagged someone (or the round is over). Surveillance itself still runs as normal."""
+        if not self.config.regulator_mode or self.status == "ended":
+            return False
+        regs = self.regulators()
+        if not regs:
+            return True
+        return not all(any(f["by"] == r for f in self.flags) for r in regs)
+
+    def _summaries(self) -> dict:
+        from app.summary import summaries  # local: summary imports this module
+
+        return summaries(self)
+
     def clock(self) -> dict:
         """Session clock and state for the UI."""
         return {
+            "regulator_mode": self.config.regulator_mode,
+            "surveillance_hidden": self.alerts_hidden(),
             "session_id": self.id,
             "name": self.config.name,
             "status": self.status,
@@ -897,6 +938,7 @@ class Session:
             "surveillance": self.surveillance.report(),
             "agents": [a.describe() for a in self.agents],
             # The neutral names the bots traded under while the round was live (see api/mask.py).
+            "summaries": self._summaries() if self.status == "ended" else {},
             "aliases": (
                 dict(getattr(getattr(self, "_public_mask", None), "names", {}) or {})
                 if self.status == "ended"

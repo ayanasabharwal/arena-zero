@@ -18,6 +18,8 @@ interface Props {
   adminToken: string | undefined;
   connection: ConnectionStatus;
   onHelp?: () => void;
+  view?: "simple" | "pro";
+  onToggleView?: () => void;
 }
 
 const STATUS_CLASS: Record<string, string> = {
@@ -28,7 +30,15 @@ const STATUS_CLASS: Record<string, string> = {
 };
 
 /** Session name, clock, regime, connection state and admin controls. */
-export function TopBar({ sessionId, session, adminToken, connection, onHelp }: Props) {
+export function TopBar({
+  sessionId,
+  session,
+  adminToken,
+  connection,
+  onHelp,
+  view,
+  onToggleView,
+}: Props) {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
 
@@ -83,6 +93,16 @@ export function TopBar({ sessionId, session, adminToken, connection, onHelp }: P
         </span>
       )}
       <div className="ml-auto flex items-center gap-4">
+        {onToggleView && (
+          <button
+            type="button"
+            onClick={onToggleView}
+            title={view === "simple" ? "Show the full trading screen" : "Show the beginner screen"}
+            className="rounded border border-ink-600 px-2 py-0.5 text-[11px] font-semibold text-ink-200 hover:bg-ink-800"
+          >
+            {view === "simple" ? "Pro view" : "Simple view"}
+          </button>
+        )}
         {onHelp && (
           <button
             type="button"

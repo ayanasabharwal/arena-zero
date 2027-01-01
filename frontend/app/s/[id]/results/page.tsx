@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { RoundSummary } from "@/components/RoundSummary";
 import { ScoreCardView } from "@/components/ScoreCardView";
 import { arenaApi, type SessionArena } from "@/lib/arena";
 import { evalApi, type ScoreCard } from "@/lib/lab";
@@ -120,6 +121,8 @@ export default function Results({ params }: { params: { id: string } }) {
         {fmtInt(report.market.trade_count)} trades · volume {fmtInt(report.market.volume)} · last{" "}
         {fmtPrice(report.market.last)} · {fmtInt(report.events)} events logged
       </p>
+
+      {me && report.summaries?.[me] && <RoundSummary summary={report.summaries[me]} />}
 
       <section className={`${card} mt-6`}>
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-300">

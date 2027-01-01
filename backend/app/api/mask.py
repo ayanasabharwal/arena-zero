@@ -126,8 +126,31 @@ def hidden(session: Session) -> bool:
     return session.status != "ended"
 
 
+def _strip_alerts(obj):
+    """Remove surveillance's verdicts: alerts, alert counts and kill-switch marks."""
+    if isinstance(obj, dict):
+        if obj.get("type") == "alert":
+            return {**obj, "alerts": []}
+        out = {}
+        for k, v in obj.items():
+            if k == "alerts" and isinstance(v, int | float):
+                out[k] = 0
+            elif k in ("kill_switched", "killed_by_surveillance"):
+                out[k] = False
+            elif k == "surveillance" and isinstance(v, dict):
+                out[k] = {"hidden": True}
+            else:
+                out[k] = _strip_alerts(v)
+        return out
+    if isinstance(obj, list):
+        return [_strip_alerts(x) for x in obj if not (isinstance(x, dict) and "alert_id" in x)]
+    return obj
+
+
 def public(session: Session, obj):
     """What a browser may see of ``obj`` right now."""
+    if session.alerts_hidden():
+        obj = _strip_alerts(obj)
     return mask_for(session).apply(obj) if hidden(session) else obj
 
 

@@ -9,11 +9,17 @@ test.beforeAll(async ({ request }) => {
 
 // The how-to-play guide opens on a first visit; these flows test the screens behind it.
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem("az_howto_seen_v1", "1"));
+  await page.addInitScript(() => {
+    window.localStorage.setItem("az_howto_seen_v1", "1");
+    window.localStorage.setItem("az_view", "pro");
+  });
 });
 
 test("a new player sees the goal and the guide, and bots stay anonymous", async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.removeItem("az_howto_seen_v1"));
+  await page.addInitScript(() => {
+    window.localStorage.removeItem("az_howto_seen_v1");
+    window.localStorage.removeItem("az_view");
+  });
   await page.goto("/new");
   await page.getByRole("button", { name: /Demo: catch the spoofer/ }).click();
   await page.getByRole("button", { name: "Create session" }).click();
@@ -21,6 +27,7 @@ test("a new player sees the goal and the guide, and bots stay anonymous", async 
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(page.getByText(/One of them is cheating/)).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
+  await page.getByRole("button", { name: "Pro view" }).click();
   await expect(page.getByText("Trader A").first()).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText(/Spoofer|Noise trader|Bot · /)).toHaveCount(0);
 });
@@ -88,4 +95,19 @@ test("Agent B and memory: Lab results, an account, and the full prompt record", 
   await page.getByRole("button", { name: "prompt" }).first().click({ timeout: 20_000 });
   await expect(page.getByText("Prompt sent")).toBeVisible();
   await expect(page.getByText(/Result of get_market_snapshot/)).toBeVisible();
+});
+
+test("a beginner gets the simple view and can trade from it", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.removeItem("az_view"));
+  await page.goto("/new");
+  await page.getByRole("button", { name: /Demo: catch the spoofer/ }).click();
+  await page.getByRole("button", { name: "Create session" }).click();
+  await page.waitForURL(/\/s\/[0-9a-f]+$/);
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.getByText("Your profit")).toBeVisible();
+  await expect(page.getByText("No trades yet")).toHaveCount(0);
+  await page.getByRole("button", { name: "Buy 10", exact: true }).click({ timeout: 15_000 });
+  await expect(page.getByText(/Bought \d+/)).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: /Close my \d+ shares/ }).click();
+  await expect(page.getByText("You're flat")).toBeVisible({ timeout: 10_000 });
 });

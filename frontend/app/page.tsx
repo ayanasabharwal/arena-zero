@@ -37,14 +37,14 @@ export default function Landing() {
 
   const displayName = () => account?.username ?? (name.trim().slice(0, 32) || "Player");
 
-  const quickDemo = async () => {
+  const quickDemo = async (asRegulator = false) => {
     const demo = presets.find((p) => p.id === "demo");
     if (!demo) return;
-    setBusy("demo");
+    setBusy(asRegulator ? "regulator" : "demo");
     try {
       const id = await createAndJoin(
         {
-          name: demo.name,
+          name: asRegulator ? "Regulator round: find the cheater" : demo.name,
           duration_s: demo.duration_s,
           start_price: demo.start_price,
           regime: demo.regime,
@@ -52,9 +52,13 @@ export default function Landing() {
           surveillance: demo.surveillance,
           scenario: demo.scenario,
           llm_agents: demo.llm_agents,
-          seed: demo.seed,
+          // A solo regulator round gets a fresh market each time, so the cheater's timing and
+          // its alias can't be learned from a previous round.
+          seed: asRegulator ? undefined : demo.seed,
+          regulator_mode: asRegulator,
         },
         displayName(),
+        asRegulator ? "regulator" : "trader",
       );
       router.push(`/s/${id}`);
     } catch (err) {
@@ -132,10 +136,18 @@ export default function Landing() {
             <button
               type="button"
               disabled={busy !== null || !demoReady}
-              onClick={quickDemo}
+              onClick={() => quickDemo(false)}
               className="rounded-full bg-[#2BD67B] px-7 py-3.5 text-[15px] font-semibold text-[#06080C] shadow-[0_0_40px_-8px_rgba(43,214,123,0.8)] hover:bg-[#45E28E] disabled:opacity-50"
             >
               {busy === "demo" ? "Opening the market…" : "Try the live demo"}
+            </button>
+            <button
+              type="button"
+              disabled={busy !== null || !demoReady}
+              onClick={() => quickDemo(true)}
+              className="rounded-full border border-[#FFB020]/60 px-7 py-3.5 text-[15px] font-semibold text-[#FFB020] hover:border-[#FFB020] hover:bg-[#FFB020]/10 disabled:opacity-50"
+            >
+              {busy === "regulator" ? "Opening the market…" : "Play as Regulator"}
             </button>
             <Link
               href="/lab"
@@ -145,7 +157,8 @@ export default function Landing() {
             </Link>
           </div>
           <p className="hero-sub mt-5 text-sm text-ink-500 [animation-delay:520ms]">
-            Three minutes, a real AI market maker, and one spoofer to catch.
+            Three minutes, a real AI market maker, and one spoofer to catch. As regulator, spot it
+            before the computer does.
           </p>
           {backendDown && (
             <p className="mt-6 max-w-xl rounded-xl border border-[#FF5A5F]/40 bg-[#FF5A5F]/10 p-3 text-sm text-ink-100">
@@ -302,7 +315,7 @@ export default function Landing() {
                   <button
                     type="button"
                     disabled={busy !== null || !demoReady}
-                    onClick={quickDemo}
+                    onClick={() => quickDemo(false)}
                     className="rounded-full bg-[#2BD67B] px-6 py-3 text-sm font-semibold text-[#06080C] hover:bg-[#45E28E] disabled:opacity-40"
                   >
                     {busy === "demo"

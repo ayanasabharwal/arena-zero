@@ -5,6 +5,9 @@ export type OrderKind = "LIMIT" | "MARKET";
 export type Severity = "INFO" | "WARN" | "CRITICAL";
 
 export interface SessionClock {
+  regulator_mode?: boolean;
+  /** Regulator round: surveillance's alerts are withheld until every regulator has flagged. */
+  surveillance_hidden?: boolean;
   session_id: string;
   name: string;
   status: "created" | "running" | "paused" | "ended";
@@ -204,6 +207,8 @@ export interface Report {
     totals: Partial<Record<Severity, number>>;
   };
   agents: AgentInfo[];
+  /** One explanation card per human participant, once the round has ended. */
+  summaries?: Record<string, RoundSummary>;
   /** Real bot name → the neutral name it traded under during the round. */
   aliases?: Record<string, string>;
   market: Book & { candles: number };
@@ -243,3 +248,39 @@ export type ServerMessage =
   | { type: "alert"; alerts: Alert[]; initial?: boolean }
   | { type: "agent_decision"; agents: AgentInfo[]; decisions: AgentDecision[]; initial?: boolean }
   | { type: "pong" };
+
+export interface TradeTrip {
+  side: "long" | "short";
+  qty: number;
+  entry: number;
+  exit: number;
+  opened_s: number;
+  closed_s: number | null;
+  pnl: number;
+  open: boolean;
+}
+
+export interface RoundSummary {
+  me: {
+    name: string;
+    role: string;
+    pnl: number;
+    rank: number | null;
+    of: number;
+    position: number;
+    fills: number;
+  };
+  best_trade: TradeTrip | null;
+  worst_trade: TradeTrip | null;
+  trades: number;
+  cheaters: {
+    name: string;
+    alias: string | null;
+    attack: string;
+    how: string;
+    first_alert_s: number | null;
+    killed_s: number | null;
+  }[];
+  flags: { suspect_name: string; verdict: string; points: number }[];
+  tip: string;
+}

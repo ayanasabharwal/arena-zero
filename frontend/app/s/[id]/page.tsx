@@ -12,6 +12,7 @@ import { KillBanner } from "@/components/KillBanner";
 import { Leaderboard } from "@/components/Leaderboard";
 import { OrderBook } from "@/components/OrderBook";
 import { OrderEntry } from "@/components/OrderEntry";
+import { SimpleView } from "@/components/SimpleView";
 import { HowToPlay, RoundGoal, guideSeen } from "@/components/RoundIntro";
 import { TIPS, Tip, term } from "@/components/Tip";
 import { PriceChart } from "@/components/PriceChart";
@@ -48,6 +49,24 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
     nonce: number;
   } | null>(null);
   const [help, setHelp] = useState(false);
+  const [view, setView] = useState<"simple" | "pro">("simple");
+  useEffect(() => {
+    try {
+      const v = window.localStorage.getItem("az_view");
+      if (v === "pro" || v === "simple") setView(v);
+    } catch {
+      /* storage blocked: keep the default */
+    }
+  }, []);
+  const toggleView = () => {
+    const next = view === "simple" ? "pro" : "simple";
+    setView(next);
+    try {
+      window.localStorage.setItem("az_view", next);
+    } catch {
+      /* ignore */
+    }
+  };
   const [tab, setTab] = useState<Tab>("leaderboard");
   const [seenAlerts, setSeenAlerts] = useState(0);
 
@@ -172,6 +191,8 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
         adminToken={creds?.adminToken}
         connection={status}
         onHelp={isTrader ? () => setHelp(true) : undefined}
+        view={view}
+        onToggleView={isTrader ? toggleView : undefined}
       />
       <KillBanner alerts={alerts} meKilled={Boolean(account?.killed)} />
       {session?.status === "ended" && (
@@ -191,107 +212,140 @@ export default function TradingScreen({ params }: { params: { id: string } }) {
           </Link>
         </div>
       )}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 p-2 md:grid-cols-[260px_1fr] lg:grid-cols-[280px_1fr_300px] lg:grid-rows-[minmax(0,1fr)]">
-        <div className="order-last flex h-[480px] min-h-0 flex-col md:order-none md:h-[560px] lg:h-auto">
-          <OrderBook
-            book={book}
-            myOrders={account?.open_orders ?? []}
-            onPick={(price, side) => setPicked({ price, side, nonce: Date.now() })}
-          />
-        </div>
-        <div className="relative order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
-          <PriceChart candles={candles} version={candleVersion} />
-          <TradeTape trades={trades} />
-          {isTrader && notStarted && (
-            <RoundGoal
-              minutes={Math.max(1, Math.round((session?.duration_ms ?? 180000) / 60000))}
-              isHost={Boolean(creds?.adminToken)}
-              onHelp={() => setHelp(true)}
-            />
-          )}
-        </div>
-        <div className="flex min-h-0 flex-col gap-2 overflow-y-auto [scrollbar-width:thin]">
-          {creds?.token && creds.role === "regulator" ? (
-            <RegulatorPanel
-              sessionId={sessionId}
-              token={creds.token}
-              rows={leaderboard}
-              me={creds.participantId}
-              running={session?.status === "running"}
-            />
-          ) : creds?.token ? (
-            <>
-              <OrderEntry
-                sessionId={sessionId}
-                token={creds.token}
-                book={book}
-                pickedPrice={picked}
-                disabledReason={disabledReason}
+      {isTrader && view === "simple" && creds?.token ? (
+        <SimpleView
+          sessionId={sessionId}
+          token={creds.token}
+          session={session}
+          book={book}
+          candles={candles}
+          version={candleVersion}
+          account={account}
+          leaderboard={leaderboard}
+          me={creds.participantId}
+          disabledReason={disabledReason}
+          overlay={
+            creds?.token && notStarted ? (
+              <RoundGoal
+                minutes={Math.max(1, Math.round((session?.duration_ms ?? 180000) / 60000))}
+                isHost={Boolean(creds?.adminToken)}
+                onHelp={() => setHelp(true)}
               />
-              <AccountPanel sessionId={sessionId} token={creds.token} account={account} />
-              <ChallengeCards sessionId={sessionId} />
-            </>
-          ) : (
-            <div className="rounded-md border border-ink-700 bg-ink-900 p-4 text-sm text-ink-300">
-              You are watching. Join to trade.
-              <button
-                type="button"
-                onClick={() => setSpectator(false)}
-                className="mt-3 block w-full rounded bg-buy py-2 font-bold text-ink-950"
-              >
-                Join this session
-              </button>
+            ) : null
+          }
+        />
+      ) : (
+        <>
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 p-2 md:grid-cols-[260px_1fr] lg:grid-cols-[280px_1fr_300px] lg:grid-rows-[minmax(0,1fr)]">
+            <div className="order-last flex h-[480px] min-h-0 flex-col md:order-none md:h-[560px] lg:h-auto">
+              <OrderBook
+                book={book}
+                myOrders={account?.open_orders ?? []}
+                onPick={(price, side) => setPicked({ price, side, nonce: Date.now() })}
+              />
             </div>
-          )}
-        </div>
-      </div>
-      <section className="flex h-[380px] shrink-0 flex-col border-t border-ink-700 bg-ink-900 lg:h-[250px]">
-        <nav className="flex gap-1 overflow-x-auto border-b border-ink-700 px-2 pt-1 [scrollbar-width:none]">
-          {(["leaderboard", "surveillance", "brain"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className={`shrink-0 whitespace-nowrap rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
-                tab === t ? "bg-ink-800 text-ink-100" : "text-ink-400 hover:text-ink-200"
-              }`}
-            >
-              {TAB_LABEL[t]}
-              {t === "surveillance" && warnings > 0 && (
-                <span
-                  className={`ml-2 rounded px-1.5 text-[10px] ${unseen ? "bg-alert text-ink-950" : "bg-ink-700 text-alert"}`}
-                >
-                  {warnings}
-                </span>
+            <div className="relative order-first grid h-[440px] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_200px] gap-2 sm:grid-cols-[minmax(0,1fr)_210px] sm:grid-rows-[minmax(0,1fr)] md:col-span-2 lg:order-none lg:col-span-1 lg:h-auto">
+              <PriceChart candles={candles} version={candleVersion} />
+              <TradeTape trades={trades} />
+              {creds?.token && notStarted && (
+                <RoundGoal
+                  minutes={Math.max(1, Math.round((session?.duration_ms ?? 180000) / 60000))}
+                  isHost={Boolean(creds?.adminToken)}
+                  onHelp={isTrader ? () => setHelp(true) : undefined}
+                  regulator={!isTrader}
+                />
               )}
-            </button>
-          ))}
-        </nav>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-1">
-          {tab === "leaderboard" && (
-            <Leaderboard
-              rows={leaderboard}
-              me={creds?.participantId}
-              onResetKill={creds?.adminToken ? resetKill : undefined}
-            />
-          )}
-          {tab === "surveillance" && (
-            <>
-              <p className="py-1 text-[11px] text-ink-400">
-                Surveillance watches every order for cheating such as{" "}
-                <Tip text={TIPS.spoofing} align="start">
-                  <span className={term}>spoofing</span>
-                </Tip>
-                . Click an alert for its evidence.
-              </p>
-              <AlertsFeed alerts={alerts} />
-            </>
-          )}
-          {tab === "brain" && (
-            <AgentBrain agents={agents} decisions={decisions} sessionId={sessionId} />
-          )}
-        </div>
-      </section>
+            </div>
+            <div className="flex min-h-0 flex-col gap-2 overflow-y-auto [scrollbar-width:thin]">
+              {creds?.token && creds.role === "regulator" ? (
+                <RegulatorPanel
+                  sessionId={sessionId}
+                  token={creds.token}
+                  rows={leaderboard}
+                  me={creds.participantId}
+                  running={session?.status === "running"}
+                />
+              ) : creds?.token ? (
+                <>
+                  <OrderEntry
+                    sessionId={sessionId}
+                    token={creds.token}
+                    book={book}
+                    pickedPrice={picked}
+                    disabledReason={disabledReason}
+                  />
+                  <AccountPanel sessionId={sessionId} token={creds.token} account={account} />
+                  <ChallengeCards sessionId={sessionId} />
+                </>
+              ) : (
+                <div className="rounded-md border border-ink-700 bg-ink-900 p-4 text-sm text-ink-300">
+                  You are watching. Join to trade.
+                  <button
+                    type="button"
+                    onClick={() => setSpectator(false)}
+                    className="mt-3 block w-full rounded bg-buy py-2 font-bold text-ink-950"
+                  >
+                    Join this session
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+          <section className="flex h-[380px] shrink-0 flex-col border-t border-ink-700 bg-ink-900 lg:h-[250px]">
+            <nav className="flex gap-1 overflow-x-auto border-b border-ink-700 px-2 pt-1 [scrollbar-width:none]">
+              {(["leaderboard", "surveillance", "brain"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  className={`shrink-0 whitespace-nowrap rounded-t px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    tab === t ? "bg-ink-800 text-ink-100" : "text-ink-400 hover:text-ink-200"
+                  }`}
+                >
+                  {TAB_LABEL[t]}
+                  {t === "surveillance" && warnings > 0 && (
+                    <span
+                      className={`ml-2 rounded px-1.5 text-[10px] ${unseen ? "bg-alert text-ink-950" : "bg-ink-700 text-alert"}`}
+                    >
+                      {warnings}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </nav>
+            <div className="min-h-0 flex-1 overflow-y-auto px-3 py-1">
+              {tab === "leaderboard" && (
+                <Leaderboard
+                  rows={leaderboard}
+                  me={creds?.participantId}
+                  onResetKill={creds?.adminToken ? resetKill : undefined}
+                />
+              )}
+              {tab === "surveillance" && (
+                <>
+                  {session?.surveillance_hidden && (
+                    <p className="my-1 rounded border border-alert/40 bg-alert/10 px-2 py-1.5 text-[12px] text-alert">
+                      Regulator round: the computer&apos;s alerts are hidden until you flag a
+                      trader. Then you&apos;ll see what it found and when.
+                    </p>
+                  )}
+                  <p className="py-1 text-[11px] text-ink-400">
+                    Surveillance watches every order for cheating such as{" "}
+                    <Tip text={TIPS.spoofing} align="start">
+                      <span className={term}>spoofing</span>
+                    </Tip>
+                    . Click an alert for its evidence.
+                  </p>
+                  <AlertsFeed alerts={alerts} />
+                </>
+              )}
+              {tab === "brain" && (
+                <AgentBrain agents={agents} decisions={decisions} sessionId={sessionId} />
+              )}
+            </div>
+          </section>
+        </>
+      )}
 
       <HowToPlay open={help} onClose={() => setHelp(false)} />
       {roleClash && (

@@ -70,6 +70,7 @@ export interface CreateSessionBody {
   surveillance?: "rules" | "adaptive";
   scenario?: string;
   challenges?: string[];
+  regulator_mode?: boolean;
 }
 
 export interface PublicConfig {

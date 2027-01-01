@@ -54,7 +54,12 @@ export function AccountPanel({ sessionId, token, account }: Props) {
           TIPS.position,
         )}
         {stat("Avg cost", account && account.position !== 0 ? fmtPrice(account.avg_cost) : "—")}
-        {stat("Cash", fmtMoney(account?.cash))}
+        {stat(
+          "Cash",
+          account && Math.abs(account.cash) >= 1e6
+            ? `${(account.cash / 1e6).toFixed(3)}M`
+            : fmtMoney(account?.cash),
+        )}
         {stat(
           "Total P&L",
           account ? fmtSigned(account.total_pnl) : "—",

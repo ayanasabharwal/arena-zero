@@ -22,7 +22,7 @@ export function Tip({
       {children}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute ${pos} ${x} z-50 w-max max-w-[260px] rounded-md border border-ink-600 bg-ink-800 px-2.5 py-1.5 text-left text-[11px] font-normal normal-case leading-snug tracking-normal text-ink-100 opacity-0 shadow-lg transition-opacity duration-150 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100`}
+        className={`pointer-events-none absolute ${pos} ${x} z-50 w-max max-w-[260px] rounded-md border border-ink-600 bg-ink-800 px-2.5 py-1.5 text-left text-[11px] font-normal normal-case leading-snug tracking-normal text-ink-100 opacity-0 shadow-lg transition-opacity duration-150 group-hover/tip:opacity-100 group-hover/tip:delay-500 group-focus-within/tip:opacity-100`}
       >
         {text}
       </span>

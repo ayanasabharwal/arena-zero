@@ -87,7 +87,7 @@ export function ConnectAgent({ sessionId }: { sessionId: string }) {
             </div>
             <code className={`${code} mt-2`}>
               {`python arenazero.py my_agent.py ${sessionId}${
-                API_URL.includes("arena-zero-api.up.railway.app") ? "" : ` --url ${API_URL}`
+                API_URL.includes("arena-zero-production.up.railway.app") ? "" : ` --url ${API_URL}`
               }`}
             </code>
             <p className="mt-1 text-xs text-ink-400">

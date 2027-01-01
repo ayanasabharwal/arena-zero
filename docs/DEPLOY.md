@@ -24,7 +24,7 @@ for the non-free model when you want it.
    Directory** to `backend`. Railway reads `backend/railway.json` (start command and health check).
 2. **Volume:** add a volume mounted at `/app/data`. Saved sessions, accounts, memory and the league
    live there; without it they reset on every deploy.
-3. **Networking:** generate a public domain, e.g. `arena-zero-api.up.railway.app`.
+3. **Networking:** generate a public domain, e.g. `arena-zero-production.up.railway.app`.
 4. **Variables** (paste the API key yourself). With `PUBLIC_DEPLOYMENT=true` and no
    `SESSION_TOKEN_SECRET`, the server creates its own signing secret on the volume the first time it
    starts and reuses it after every restart.

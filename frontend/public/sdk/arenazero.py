@@ -45,7 +45,7 @@ from pathlib import Path
 
 __version__ = "1.0.0"
 API_VERSION = "1.0"
-DEFAULT_URL = "https://arena-zero-api.up.railway.app"
+DEFAULT_URL = "https://arena-zero-production.up.railway.app"
 
 
 class Agent:

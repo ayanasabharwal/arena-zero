@@ -247,7 +247,7 @@ class SessionManager:
         for managed in list(self.sessions.values()):
             s = managed.session
             if s.status in ("created", "paused") and now - managed.last_activity > limit:
-                await self.end(managed, "auto-ended after 30 minutes idle")
+                await self.end(managed, f"auto-ended after {limit // 60} minutes idle")
         self._trim_ended()
 
     def _trim_ended(self) -> None:

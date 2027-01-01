@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     public_deployment: bool = False
     max_session_duration_s: int = 1800
     tick_ms: int = 100
-    idle_session_timeout_s: int = 1800
+    idle_session_timeout_s: int = 600
     persistence: str = "memory"
     llm_provider: str = "mock"
     llm_api_key: str = ""

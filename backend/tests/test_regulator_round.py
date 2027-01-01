@@ -67,6 +67,9 @@ def test_alerts_hidden_until_the_regulator_flags(client):
     board = client.get(f"/sessions/{sid}/leaderboard").json()
     assert all(r["alerts"] == 0 and not r["kill_switched"] for r in board)
     assert client.get(f"/sessions/{sid}/snapshot").json()["session"]["surveillance_hidden"]
+    live = manager.get(sid).session
+    assert not live.surveillance.enforce, "no kill switch before the regulator's call"
+    assert not live.engine.killed
     # The regulator makes a call; now the computer's alerts appear.
     suspect = next(r for r in board if r["kind"] == "bot")["participant_id"]
     assert (
@@ -77,6 +80,7 @@ def test_alerts_hidden_until_the_regulator_flags(client):
     )
     assert client.get(f"/sessions/{sid}/alerts").json()
     assert not client.get(f"/sessions/{sid}/snapshot").json()["session"]["surveillance_hidden"]
+    assert live.surveillance.enforce, "after the call, surveillance enforces again"
 
 
 def test_player_summary_has_profit_rank_trades_cheater_and_tip():

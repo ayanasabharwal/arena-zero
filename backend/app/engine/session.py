@@ -431,6 +431,10 @@ class Session:
             if info.adversarial:
                 agent.injected_note = ADVERSARIAL_NOTE
             self.agents.append(agent)
+        if config.regulator_mode:
+            # Surveillance still watches and records every alert, but holds its kill switch until
+            # the regulator has made a call, so the cheater doesn't vanish before they can spot it.
+            self._set_enforce(False)
 
     @staticmethod
     def _validate(config: SessionConfig) -> None:
@@ -758,6 +762,8 @@ class Session:
             "ts_ms": self.clock_ms,
         }
         self.flags.append(flag)
+        if self.config.regulator_mode and not self.alerts_hidden():
+            self._set_enforce(True)
         return flag
 
     def submit(
@@ -871,6 +877,11 @@ class Session:
             }
             for i, a in enumerate(rows)
         ]
+
+    def _set_enforce(self, on: bool) -> None:
+        self.surveillance.enforce = on
+        if self.adaptive is not None:
+            self.adaptive.enforce = on
 
     def regulators(self) -> list[str]:
         """Participant ids of the human regulators."""

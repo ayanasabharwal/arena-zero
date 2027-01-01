@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import dataclasses
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from app.agents import AGENT_TYPES, LLMAgent
@@ -547,17 +548,24 @@ class Session:
             return False
         return True
 
-    def run_to_end(self) -> None:
-        """Start (if needed) and run every tick with no sleeping. Used by the CLI and tests."""
-        asyncio.run(self.run_to_end_async())
+    def run_to_end(self, on_agent_turn: Callable[[Session], None] | None = None) -> None:
+        """Start (if needed) and run every tick with no sleeping. Used by the CLI and tests.
 
-    async def run_to_end_async(self) -> None:
+        ``on_agent_turn`` (optional) is called after each LLM agent decision, e.g. for progress.
+        """
+        asyncio.run(self.run_to_end_async(on_agent_turn))
+
+    async def run_to_end_async(
+        self, on_agent_turn: Callable[[Session], None] | None = None
+    ) -> None:
         """Async version: LLM agent turns are awaited inline, so runs are deterministic."""
         if self.status in ("created", "paused"):
             self.start()
         while self.step():
             for agent in self.due_agents():
                 await agent_turn(self, agent)
+                if on_agent_turn is not None:
+                    on_agent_turn(self)
 
     # ---- LLM agents ----------------------------------------------------------------------------
     def due_agents(self) -> list[LLMAgent]:

@@ -64,7 +64,16 @@ def run_custom(
     session = build(cfg, seed, agent_config)
     agent = session.agents[0]
     say(0.05, f"Trading {cfg.duration_s // 60} min of market with {agent.model}")
-    session.run_to_end()
+    total_ms = max(1, session.duration_ms)
+
+    def tick(s: Session) -> None:
+        a = s.agents[0]
+        say(
+            0.05 + 0.88 * min(1.0, s.clock_ms / total_ms),
+            f"{s.clock_ms // 1000}s of {total_ms // 1000}s · decision {a.stats['decisions']}",
+        )
+
+    session.run_to_end(tick)
     say(0.95, "Scoring")
     pid = AGENT_PID
     rejects: Counter = Counter()

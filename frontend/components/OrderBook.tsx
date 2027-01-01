@@ -59,7 +59,7 @@ export function OrderBook({ book, myOrders, onPick }: Props) {
   };
 
   return (
-    <section className="flex h-full flex-col rounded-md border border-ink-700 bg-ink-900">
+    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-ink-700 bg-ink-900">
       <header className="flex items-center justify-between border-b border-ink-700 px-3 py-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-300">Order book</h2>
         <span className="text-[11px] text-ink-400">click a price to prefill</span>
@@ -69,7 +69,7 @@ export function OrderBook({ book, myOrders, onPick }: Props) {
         <span className="flex-1 text-right">Qty</span>
         <span className="w-4" />
       </div>
-      <div className="font-mono text-[13px] tabular-nums">
+      <div className="min-h-0 flex-1 overflow-hidden font-mono text-[13px] tabular-nums">
         {askRows.map((l, i) => row(l, "SELL", i))}
         <div className="flex h-8 items-center justify-between border-y border-ink-700 bg-ink-850 px-3">
           <span className="text-sm font-semibold text-ink-100">{fmtPrice(book?.last)}</span>

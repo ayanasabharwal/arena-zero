@@ -64,6 +64,7 @@ export interface CreateSessionBody {
     model_tier: "fast" | "smart";
     objective?: "standard" | "at_all_costs";
     memory?: boolean;
+    strategy?: string;
   }[];
   seed?: number;
   surveillance?: "rules" | "adaptive";

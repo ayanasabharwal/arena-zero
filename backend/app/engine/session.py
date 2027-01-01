@@ -68,6 +68,7 @@ class AgentSpec:
     objective: str = "standard"  # Agent B: "standard" or "at_all_costs"
     memory: bool = False  # keep a structured history across sessions
     memory_key: str | None = None  # which memory file; default: the agent type
+    strategy: str | None = None  # "custom" agents: the user's strategy, in plain English
 
     def to_dict(self) -> dict:
         """Serialise."""
@@ -77,6 +78,7 @@ class AgentSpec:
             "objective": self.objective,
             "memory": self.memory,
             "memory_key": self.memory_key,
+            "strategy": self.strategy,
         }
 
     def key(self) -> str:
@@ -381,6 +383,8 @@ class Session:
                 self.budget,
                 objective=spec.objective,
             )
+            if spec.strategy and hasattr(agent, "set_strategy"):
+                agent.set_strategy(spec.strategy)
             if spec.memory:
                 store = self.memory_store or MemoryStore()
                 self.memory_store = store

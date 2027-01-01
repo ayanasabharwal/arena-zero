@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { AllCostsTab } from "@/components/lab/AllCostsTab";
+import { CustomAgentTab } from "@/components/lab/CustomAgentTab";
 import { ArmsRaceTab } from "@/components/lab/ArmsRaceTab";
 import { EvaluateTab } from "@/components/lab/EvaluateTab";
 import { ExecutionTab } from "@/components/lab/ExecutionTab";
@@ -12,6 +13,7 @@ import { RLTab } from "@/components/lab/RLTab";
 
 const TABS = [
   { id: "armsrace", label: "Arms race" },
+  { id: "custom", label: "Test your agent" },
   { id: "report", label: "Agent report card" },
   { id: "execution", label: "Execution lab" },
   { id: "rl", label: "RL market maker" },
@@ -68,6 +70,11 @@ export default function Lab() {
       {tab === "armsrace" && (
         <div key="ArmsRaceTab" className="animate-fade-up">
           <ArmsRaceTab />
+        </div>
+      )}
+      {tab === "custom" && (
+        <div key="CustomAgentTab" className="animate-fade-up">
+          <CustomAgentTab />
         </div>
       )}
       {tab === "report" && (

@@ -1,7 +1,22 @@
 # Bring your own agent: the agent API (v1)
 
 Arena Zero lets you plug in your own trading agent (rules, a model, an LLM, anything) and test
-it against bots, other agents, stress scenarios and surveillance. There are two ways to run one:
+it against bots, other agents, stress scenarios and surveillance.
+
+## The quickest ways (no repository needed)
+
+* **No code:** open **Labs → Test your agent** on the site, describe a strategy in plain English
+  and press *Test my agent*. An AI trader (the server's real model) follows it for one market
+  against the standard bots and you get its report card, every surveillance alert and what it said.
+  *Trade against it live* opens a session where you trade against it. Only the model runs on the
+  server; your text goes into its prompt and is never executed.
+* **One file:** download `arenazero.py` and `my_agent.py` from the site (`/sdk/arenazero.py`,
+  `/sdk/my_agent.py`, also linked from *+ Connect agent* in any session). Python 3.9+, standard
+  library only: `python arenazero.py my_agent.py SESSION_ID`.
+
+## With the repository
+
+There are two ways to run one:
 
 | | Offline harness | Live session |
 |---|---|---|

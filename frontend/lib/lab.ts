@@ -550,3 +550,34 @@ export const memoryApi = {
   start: (p: { agent: string; sessions: number; repeats: number; duration_s: number }) =>
     call<{ id: string }>("/lab/memory", { method: "POST", body: JSON.stringify(p) }),
 };
+
+// ---- test your own agent (plain-English strategy, real model) ---------------------
+
+export interface CustomResults {
+  kind: "custom";
+  created_wall: string;
+  elapsed_s: number;
+  strategy: string;
+  regime: string;
+  duration_s: number;
+  seed: number;
+  provider: string;
+  model: string;
+  scorecard: ScoreCard;
+  rejects: Record<string, number>;
+  alerts: { t: number; rule: string; severity: string; explanation: string }[];
+  killed: boolean;
+  stats: Record<string, number>;
+  decisions: {
+    t: number;
+    mode: string;
+    text: string;
+    calls: { tool: string; args: Record<string, unknown>; status?: string }[];
+  }[];
+  notes: string[];
+}
+
+export const customApi = {
+  start: (p: { strategy: string; regime: string; duration_s: number; use_real_model: boolean }) =>
+    call<{ id: string }>("/lab/custom", { method: "POST", body: JSON.stringify(p) }),
+};

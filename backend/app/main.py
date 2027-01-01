@@ -19,6 +19,7 @@ from app.api.schemas import (
     AuthIn,
     CreateSessionIn,
     CreateSessionOut,
+    CustomAgentIn,
     EvalIn,
     ExecIn,
     FlagIn,
@@ -701,6 +702,25 @@ async def start_allcosts(body: AllCostsIn, x_account: str | None = Header(None))
         return res
 
     return lab.start_job("allcosts", body.model_dump(), fn)
+
+
+@app.post("/lab/custom", status_code=202)
+async def start_custom(body: CustomAgentIn, x_account: str | None = Header(None)) -> dict:
+    """Test an AI agent that follows the user's own strategy, in the background."""
+    from app.lab.custom import CustomConfig, run_custom
+
+    cfg = CustomConfig(**body.model_dump())
+    agent_config = settings.agent_config()
+    if cfg.use_real_model and settings.require_account_for_ai and not accounts.verify(x_account):
+        raise HTTPException(401, "Sign in on the home page to test your agent with the real model.")
+    if cfg.use_real_model and agent_config.validate({"fast"}):
+        raise HTTPException(422, agent_config.validate({"fast"}))
+
+    def fn(progress):
+        return run_custom(cfg, progress, agent_config)
+
+    # The strategy is the user's own text: keep it out of the job listing's config echo.
+    return lab.start_job("custom", {**body.model_dump(), "strategy": "(hidden)"}, fn)
 
 
 @app.post("/lab/memory", status_code=202)

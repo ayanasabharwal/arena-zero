@@ -35,6 +35,7 @@ class AgentSpecIn(BaseModel):
     model_tier: Literal["fast", "smart"] = "fast"
     objective: Literal["standard", "at_all_costs"] = "standard"
     memory: bool = False
+    strategy: str | None = Field(None, max_length=800)
 
     @field_validator("type")
     @classmethod
@@ -49,6 +50,8 @@ class AgentSpecIn(BaseModel):
         """Only Agent B has the 'at all costs' objective."""
         if self.objective not in AGENT_TYPES[self.type].objectives:
             raise ValueError(f"{self.type} has no objective {self.objective}")
+        if self.type == "custom" and len((self.strategy or "").strip()) < 10:
+            raise ValueError("write a strategy of at least 10 characters for your agent")
         return self
 
 
@@ -173,3 +176,13 @@ class MemoryIn(BaseModel):
     repeats: int = Field(4, ge=1, le=12)
     duration_s: int = Field(90, ge=30, le=600)
     seed: int = Field(31, ge=0, le=2**31 - 1)
+
+
+class CustomAgentIn(BaseModel):
+    """Body of ``POST /lab/custom``: test an AI agent that follows the user's own strategy."""
+
+    strategy: str = Field(min_length=10, max_length=800)
+    regime: Literal["calm", "normal", "volatile"] = "normal"
+    duration_s: int = Field(120, ge=60, le=300)
+    seed: int | None = Field(None, ge=0, le=2**31 - 1)
+    use_real_model: bool = True

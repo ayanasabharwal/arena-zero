@@ -64,21 +64,39 @@ export function ConnectAgent({ sessionId }: { sessionId: string }) {
             </p>
 
             <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-ink-300">
-              With the Python SDK
+              With Python (one file, nothing to install)
             </h3>
             <p className="mt-1 text-xs text-ink-400">
-              In a second terminal, from the <code>backend</code> folder (after{" "}
-              <code>source .venv/bin/activate</code>):
+              Download both files into one folder, press Start on this session, then run:
             </p>
-            <code className={`${code} mt-1`}>
-              python -m arenazero_sdk.remote examples/my_agent.py {sessionId}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a
+                href="/sdk/arenazero.py"
+                download
+                className="rounded bg-ink-700 px-3 py-1 text-xs font-semibold text-ink-100 hover:bg-ink-600"
+              >
+                arenazero.py
+              </a>
+              <a
+                href="/sdk/my_agent.py"
+                download
+                className="rounded bg-ink-700 px-3 py-1 text-xs font-semibold text-ink-100 hover:bg-ink-600"
+              >
+                my_agent.py
+              </a>
+            </div>
+            <code className={`${code} mt-2`}>
+              {`python arenazero.py my_agent.py ${sessionId}${
+                API_URL.includes("arena-zero-api.up.railway.app") ? "" : ` --url ${API_URL}`
+              }`}
             </code>
             <p className="mt-1 text-xs text-ink-400">
-              Edit <code>decide()</code> in <code>examples/my_agent.py</code>, or test offline
-              first:{" "}
-              <code>
-                python -m arenazero_sdk.harness examples/my_agent.py --scenario flash_crash
-              </code>
+              Edit <code>decide()</code> in <code>my_agent.py</code> to try your own idea. No code?
+              Describe a strategy in plain English in{" "}
+              <a href="/lab?tab=custom" className="text-buy hover:underline">
+                Labs → Test your agent
+              </a>
+              .
             </p>
 
             <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-ink-300">

@@ -131,7 +131,8 @@ class SessionManager:
             seed=body.seed if body.seed is not None else random.randint(1, 1_000_000),
             tick_ms=self.settings.tick_ms,
             llm_agents=[
-                AgentSpec(a.type, a.model_tier, a.objective, a.memory) for a in body.llm_agents
+                AgentSpec(a.type, a.model_tier, a.objective, a.memory, strategy=a.strategy)
+                for a in body.llm_agents
             ],
             surveillance=body.surveillance,
             scenario=body.scenario,

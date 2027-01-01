@@ -32,7 +32,7 @@ for the non-free model when you want it.
 | Variable | Value |
 |---|---|
 | `PUBLIC_DEPLOYMENT` | `true` |
-| `ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://arena-zero-labs.vercel.app` |
+| `ALLOWED_ORIGINS` | your Vercel URL, e.g. `https://arena-zero-exchange.vercel.app` |
 | `REQUIRE_ACCOUNT_FOR_AI` | `true` (visitors must sign in before AI agents spend anything) |
 | `LLM_PROVIDER` | `openai` |
 | `LLM_BASE_URL` | `https://openrouter.ai/api/v1` |

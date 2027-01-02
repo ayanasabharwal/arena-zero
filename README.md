@@ -396,3 +396,5 @@ docs/submission/           submission pack (proposal outline, video script, agen
 
 MIT © 2026 Ayana Sabharwal. The chart uses TradingView's lightweight-charts (Apache-2.0), which
 shows its attribution logo as its licence requires.
+
+Live site: https://arena-zero-exchange.vercel.app
